@@ -50,6 +50,10 @@ const examples: { workflow: Workflow; status: string }[] = [
   align-items: center;
   gap: var(--space-2);
   margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
 }
 
 .badges h3 {
@@ -60,8 +64,10 @@ const examples: { workflow: Workflow; status: string }[] = [
 
 .example {
   margin-bottom: var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
 }
 
 .caption {

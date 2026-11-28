@@ -123,14 +123,15 @@ function describedBy(field: UserFormField, hintId?: string): string | undefined 
 <template>
   <section class="user-form">
     <RouterLink
+      class="back-link"
       :to="original ? { name: 'admin-user', params: { id: original.id } } : { name: 'admin-users' }"
     >
       {{ original ? t('users.backToAccount') : t('users.backToList') }}
     </RouterLink>
 
-    <h1>{{ mode === 'edit' ? t('users.editHeading') : t('users.createHeading') }}</h1>
+    <h1 class="page-title">{{ mode === 'edit' ? t('users.editHeading') : t('users.createHeading') }}</h1>
 
-    <p v-if="loading" role="status">{{ t('common.loading') }}</p>
+    <p v-if="loading" class="state-message" role="status">{{ t('common.loading') }}</p>
 
     <ApiErrorMessage v-else-if="loadError" :error="loadError">
       <button type="button" @click="load">{{ t('common.retry') }}</button>
@@ -250,52 +251,27 @@ function describedBy(field: UserFormField, hintId?: string): string | undefined 
 
 <style scoped>
 .user-form {
-  max-width: 36rem;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin-bottom: var(--space-3);
+  max-width: 44rem;
 }
 
 .roles {
-  margin: 0 0 var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
 }
 
 .roles legend {
-  font-weight: 600;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
 }
 
 .roles .field-error {
   flex-basis: 100%;
-}
-
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-input[aria-invalid='true'] {
-  border-color: var(--color-alert);
-}
-
-.field-error {
-  margin: 0;
-  color: var(--color-alert);
-}
-
-.hint {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
 }
 </style>

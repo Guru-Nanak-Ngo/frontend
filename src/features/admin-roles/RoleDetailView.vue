@@ -107,24 +107,26 @@ async function save(): Promise<void> {
 
 <template>
   <section>
-    <RouterLink :to="{ name: 'admin-roles' }">{{ t('rolesAdmin.backToList') }}</RouterLink>
+    <RouterLink class="back-link" :to="{ name: 'admin-roles' }">{{ t('rolesAdmin.backToList') }}</RouterLink>
 
-    <p v-if="loading" role="status">{{ t('common.loading') }}</p>
+    <p v-if="loading" class="state-message" role="status">{{ t('common.loading') }}</p>
 
     <ApiErrorMessage v-else-if="loadError" :error="loadError">
       <button type="button" @click="load">{{ t('common.retry') }}</button>
     </ApiErrorMessage>
 
     <template v-else-if="role">
-      <div class="heading-row">
-        <h1>{{ roleLabel(role.name, role.label) }}</h1>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">{{ roleLabel(role.name, role.label) }}</h1>
+          <p v-if="role.description" class="page-intro">{{ role.description }}</p>
+          <p class="page-intro">{{ t('rolesAdmin.usersWithRole', { count: role.users_count ?? '?' }) }}</p>
+        </div>
         <StatusBadge
           :label="role.is_system ? t('rolesAdmin.system') : t('rolesAdmin.custom')"
           :tone="role.is_system ? 'neutral' : 'warning'"
         />
       </div>
-      <p v-if="role.description" class="muted">{{ role.description }}</p>
-      <p class="muted">{{ t('rolesAdmin.usersWithRole', { count: role.users_count ?? '?' }) }}</p>
 
       <p v-if="block === 'no_permission'" class="info">{{ t('rolesAdmin.blocked.noPermission') }}</p>
       <p v-else-if="block === 'super_admin_role'" class="info">{{ t('rolesAdmin.blocked.superAdminRole') }}</p>
@@ -194,48 +196,22 @@ async function save(): Promise<void> {
 </template>
 
 <style scoped>
-.heading-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.muted,
-.info {
-  color: var(--color-text-muted);
-}
-
 .group {
-  margin: 0 0 var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
 }
 
 .group legend {
-  font-weight: 600;
-}
-
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.checkbox:has(input:disabled) {
-  color: var(--color-text-muted);
-}
-
-.warning {
-  margin: var(--space-3) 0;
-  padding: var(--space-2) var(--space-3);
-  border-left: 4px solid var(--color-warning);
-  background: var(--color-warning-surface);
-  color: var(--color-warning);
+  padding: 0 var(--space-2);
+  color: var(--color-brand-dark);
+  font-size: var(--font-size-sm);
+  font-weight: 750;
 }
 
 .warning p,
@@ -243,37 +219,23 @@ async function save(): Promise<void> {
   margin: 0;
 }
 
-.notice {
-  padding: var(--space-2) var(--space-3);
-  border-left: 4px solid var(--color-success);
-  background: var(--color-success-surface);
-  color: var(--color-success);
-}
-
-.buttons {
-  display: flex;
-  gap: var(--space-2);
-}
-
-button.secondary {
-  background: transparent;
-  color: var(--color-brand);
-}
-
 .confirm {
   margin-top: var(--space-4);
-  padding: var(--space-3);
-  border: 2px solid var(--color-warning);
-  border-radius: var(--radius);
+  padding: var(--space-4);
+  border: 1px solid var(--color-warning);
+  border-left-width: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--color-warning-surface);
 }
 
 .confirm h2 {
-  margin-top: 0;
-  font-size: 1.125rem;
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-lg);
 }
 
 .confirm h3 {
-  margin: var(--space-2) 0 0;
-  font-size: 1rem;
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-warning);
 }
 </style>

@@ -147,8 +147,12 @@ onBeforeUnmount(() => {
 
 <template>
   <section>
-    <h1>{{ t('audit.heading') }}</h1>
-    <p class="intro">{{ t('audit.intro') }}</p>
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">{{ t('audit.heading') }}</h1>
+        <p class="page-intro">{{ t('audit.intro') }}</p>
+      </div>
+    </div>
 
     <div v-if="actorFilter || subjectFilter" class="link-filter" role="status">
       <span>{{ actorFilter ? t('audit.filteredByActor') : t('audit.filteredBySubject') }}</span>
@@ -194,9 +198,9 @@ onBeforeUnmount(() => {
       <button type="button" @click="load">{{ t('common.retry') }}</button>
     </ApiErrorMessage>
 
-    <p v-else-if="loading && !entries.length" role="status">{{ t('common.loading') }}</p>
+    <p v-else-if="loading && !entries.length" class="state-message" role="status">{{ t('common.loading') }}</p>
 
-    <p v-else-if="!entries.length" role="status">{{ t('audit.empty') }}</p>
+    <p v-else-if="!entries.length" class="state-message" role="status">{{ t('audit.empty') }}</p>
 
     <template v-else>
       <p class="total" role="status">{{ t('audit.total', { total: pagination?.total ?? entries.length }) }}</p>
@@ -301,62 +305,34 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.intro,
-.muted,
-.total {
-  color: var(--color-text-muted);
-}
-
 .link-filter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface-muted);
-  border-radius: var(--radius);
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-bottom: var(--space-2);
-}
-
-.filters label {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  border-color: var(--color-brand-tint);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  font-size: var(--font-size-sm);
 }
 
 .filters .request-id {
-  flex: 1 1 14rem;
+  flex: 2 1 14rem;
 }
 
-.field-error {
-  color: var(--color-alert);
+.total {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
 }
 
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-  text-align: left;
-  vertical-align: top;
-}
-
-table[aria-busy='true'] {
-  opacity: 0.6;
+.table-wrap table {
+  min-width: 44rem;
 }
 
 .details-row > td {
@@ -365,18 +341,21 @@ table[aria-busy='true'] {
 
 .changes {
   margin-bottom: var(--space-3);
-  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
 }
 
 .meta {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--space-1) var(--space-3);
+  grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
   margin: 0;
+  font-size: var(--font-size-sm);
 }
 
 .meta dt {
-  font-weight: 600;
+  color: var(--color-text-muted);
+  font-weight: 650;
 }
 
 .meta dd {
@@ -385,10 +364,5 @@ table[aria-busy='true'] {
 
 .wrap {
   overflow-wrap: anywhere;
-}
-
-button.secondary {
-  background: transparent;
-  color: var(--color-brand);
 }
 </style>

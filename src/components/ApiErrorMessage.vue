@@ -28,20 +28,12 @@ const requestId = computed(() =>
 </template>
 
 <style scoped>
-.api-error {
-  margin: var(--space-3) 0;
-  padding: var(--space-2) var(--space-3);
-  border-left: 4px solid var(--color-alert);
-  background: var(--color-alert-surface);
-  color: var(--color-alert);
-}
-
 .api-error p {
   margin: 0;
 }
 
 .request-id {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
 }
 </style>

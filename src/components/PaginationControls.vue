@@ -14,6 +14,7 @@ function go(page: number) {
   <nav class="pagination" :aria-label="t('common.pagination')">
     <button
       type="button"
+      class="secondary"
       :disabled="disabled || pagination.current_page <= 1"
       @click="go(pagination.current_page - 1)"
     >
@@ -24,6 +25,7 @@ function go(page: number) {
     </span>
     <button
       type="button"
+      class="secondary"
       :disabled="disabled || (pagination.last_page !== null && pagination.current_page >= pagination.last_page)"
       @click="go(pagination.current_page + 1)"
     >
@@ -33,10 +35,7 @@ function go(page: number) {
 </template>
 
 <style scoped>
-.pagination {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
+.pagination button {
+  min-width: 6.5rem;
 }
 </style>

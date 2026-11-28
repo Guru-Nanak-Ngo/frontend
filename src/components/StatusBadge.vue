@@ -12,17 +12,30 @@ defineProps<{
 
 <style scoped>
 .status-badge {
-  display: inline-block;
-  padding: 0 var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
   border: 1px solid currentColor;
-  border-radius: var(--radius);
-  font-size: 0.875rem;
-  font-weight: 600;
+  border-radius: 999px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
   white-space: nowrap;
+  box-shadow: var(--shadow-1);
+}
+
+.status-badge::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .tone-neutral {
   color: var(--color-text-muted);
+  background: var(--color-surface-muted);
 }
 
 .tone-success {

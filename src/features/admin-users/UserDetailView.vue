@@ -127,30 +127,34 @@ async function confirmDelete(): Promise<void> {
 
 <template>
   <section>
-    <RouterLink :to="{ name: 'admin-users' }">{{ t('users.backToList') }}</RouterLink>
+    <RouterLink class="back-link" :to="{ name: 'admin-users' }">{{ t('users.backToList') }}</RouterLink>
 
-    <p v-if="loading && !user" role="status">{{ t('common.loading') }}</p>
+    <p v-if="loading && !user" class="state-message" role="status">{{ t('common.loading') }}</p>
 
     <ApiErrorMessage v-else-if="loadError" :error="loadError">
       <button type="button" @click="load">{{ t('common.retry') }}</button>
     </ApiErrorMessage>
 
     <template v-else-if="user">
-      <div class="heading-row">
-        <h1>{{ user.name }}</h1>
-        <StatusBadge
-          :label="t(`users.status.${user.status}`)"
-          :tone="user.status === 'active' ? 'success' : 'alert'"
-        />
-        <RouterLink v-if="canEdit" class="button" :to="{ name: 'admin-user-edit', params: { id: user.id } }">
-          {{ t('users.actions.edit') }}
-        </RouterLink>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">{{ user.name }}</h1>
+        </div>
+        <div class="buttons">
+          <StatusBadge
+            :label="t(`users.status.${user.status}`)"
+            :tone="user.status === 'active' ? 'success' : 'alert'"
+          />
+          <RouterLink v-if="canEdit" class="button" :to="{ name: 'admin-user-edit', params: { id: user.id } }">
+            {{ t('users.actions.edit') }}
+          </RouterLink>
+        </div>
       </div>
 
       <p v-if="notice" class="notice" role="status">{{ notice }}</p>
       <ApiErrorMessage v-if="actionError" :error="actionError" />
 
-      <dl class="details">
+      <dl class="definition-list">
         <dt>{{ t('users.fields.email') }}</dt>
         <dd>{{ user.email }}</dd>
         <dt>{{ t('users.fields.phone') }}</dt>
@@ -238,58 +242,28 @@ async function confirmDelete(): Promise<void> {
 </template>
 
 <style scoped>
-.heading-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.details {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--space-1) var(--space-3);
-}
-
-.details dt {
-  font-weight: 600;
-}
-
-.details dd {
-  margin: 0;
-}
-
 .panel {
   margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
 }
 
 .panel h2 {
-  margin-top: 0;
-  font-size: 1.125rem;
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-lg);
 }
 
 fieldset {
-  border: 0;
-  padding: 0;
-  margin: 0 0 var(--space-2);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-}
-
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
 }
 
 .confirm {
-  margin-top: var(--space-3);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   max-width: 32rem;
 }
 
@@ -299,26 +273,10 @@ fieldset {
   gap: var(--space-1);
 }
 
-.confirm-buttons {
-  display: flex;
-  gap: var(--space-2);
-}
-
 .history-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-}
-
-.hint,
-.info {
-  color: var(--color-text-muted);
-}
-
-.notice {
-  padding: var(--space-2) var(--space-3);
-  border-left: 4px solid var(--color-success);
-  background: var(--color-success-surface);
-  color: var(--color-success);
+  margin-top: var(--space-4);
 }
 </style>

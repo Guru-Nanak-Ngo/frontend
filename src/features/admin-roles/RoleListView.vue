@@ -41,10 +41,14 @@ onMounted(load)
 
 <template>
   <section>
-    <h1>{{ t('rolesAdmin.heading') }}</h1>
-    <p class="muted">{{ t('rolesAdmin.intro') }}</p>
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">{{ t('rolesAdmin.heading') }}</h1>
+        <p class="page-intro">{{ t('rolesAdmin.intro') }}</p>
+      </div>
+    </div>
 
-    <p v-if="loading" role="status">{{ t('common.loading') }}</p>
+    <p v-if="loading" class="state-message" role="status">{{ t('common.loading') }}</p>
 
     <ApiErrorMessage v-else-if="error" :error="error">
       <button type="button" @click="load">{{ t('common.retry') }}</button>
@@ -83,7 +87,7 @@ onMounted(load)
         </table>
       </div>
 
-      <section v-if="matrix" aria-labelledby="matrix-heading">
+      <section v-if="matrix" class="matrix-section" aria-labelledby="matrix-heading">
         <h2 id="matrix-heading">{{ t('rolesAdmin.matrixHeading') }}</h2>
         <p class="muted">{{ t('rolesAdmin.matrixIntro') }}</p>
         <div class="table-wrap">
@@ -118,45 +122,58 @@ onMounted(load)
 </template>
 
 <style scoped>
-.muted {
-  color: var(--color-text-muted);
-}
-
 .table-wrap {
-  overflow-x: auto;
   margin-bottom: var(--space-4);
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+.table-wrap table {
+  min-width: 42rem;
 }
 
-th,
-td {
-  padding: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-  text-align: left;
-  vertical-align: top;
+.matrix-section {
+  margin-top: var(--space-5);
+}
+
+.matrix-section h2 {
+  margin-bottom: var(--space-1);
 }
 
 .matrix .role-col {
-  font-size: 0.875rem;
-  min-width: 6rem;
+  font-size: var(--font-size-sm);
+  min-width: 6.5rem;
 }
 
 .matrix .module-row th {
-  background: var(--color-surface-muted);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  font-size: var(--font-size-sm);
 }
 
 .matrix .permission {
-  font-weight: normal;
+  font-weight: 500;
   padding-left: var(--space-4);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text);
+  white-space: normal;
 }
 
 .matrix .cell {
   text-align: center;
   color: var(--color-success);
-  font-weight: 700;
+  font-size: var(--font-size-lg);
+}
+
+.matrix thead th:first-child,
+.matrix tbody th[scope='row'] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-surface);
+}
+
+.matrix thead th:first-child {
+  z-index: 2;
+  background: var(--color-surface-muted);
 }
 </style>

@@ -87,15 +87,20 @@ async function signOut() {
 <style scoped>
 .app-header {
   --focus-color: var(--color-accent);
-  background: var(--color-brand-dark);
+  position: sticky;
+  top: 0;
+  z-index: 20;
   color: var(--color-brand-contrast);
-  box-shadow: 0 2px 8px rgba(6, 33, 180, 0.25);
+  background:
+    radial-gradient(30rem 12rem at 12% -4rem, rgba(31, 102, 251, 0.75), transparent 70%),
+    linear-gradient(120deg, var(--color-brand) 0%, var(--color-brand-dark) 58%, var(--color-brand-deep) 100%);
+  box-shadow: 0 10px 30px rgba(4, 22, 131, 0.22);
 }
 
 .header-inner {
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) clamp(var(--space-3), 3vw, var(--space-4));
 }
 
 .header-top {
@@ -104,6 +109,7 @@ async function signOut() {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
+  min-height: 3.5rem;
 }
 
 .accent-bar {
@@ -114,13 +120,20 @@ async function signOut() {
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
   color: inherit;
   text-decoration: none;
 }
 
 .brand:hover {
   color: inherit;
+}
+
+.brand :deep(.brand-emblem) {
+  width: 2.75rem;
+  height: 2.75rem;
+  filter: drop-shadow(0 2px 6px rgba(4, 22, 131, 0.4));
 }
 
 .brand-text {
@@ -131,13 +144,13 @@ async function signOut() {
 
 .brand-name {
   font-weight: 800;
-  font-size: 1.0625rem;
+  font-size: var(--font-size-lg);
   letter-spacing: 0.01em;
 }
 
 .brand-sub {
-  font-size: 0.75rem;
-  opacity: 0.85;
+  font-size: var(--font-size-sm);
+  opacity: 0.82;
 }
 
 .menu {
@@ -146,32 +159,40 @@ async function signOut() {
   gap: var(--space-1);
   margin-top: var(--space-2);
   padding-top: var(--space-2);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .menu a {
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
   border-radius: 999px;
   color: var(--color-brand-contrast);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
 }
 
 .menu a:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
   color: var(--color-brand-contrast);
 }
 
 .menu a.active {
   background: var(--color-accent);
+  border-color: var(--color-accent);
   color: var(--color-accent-contrast);
+  font-weight: 750;
 }
 
 .header-end {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin-left: auto;
 }
 
@@ -180,21 +201,23 @@ async function signOut() {
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius);
+  border-radius: 999px;
   color: inherit;
   text-decoration: none;
 }
 
 .user:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: inherit;
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
   background: var(--color-accent);
   color: var(--color-accent-contrast);
@@ -208,8 +231,8 @@ async function signOut() {
 }
 
 .user-name {
-  font-weight: 600;
-  font-size: 0.9375rem;
+  font-weight: 650;
+  font-size: var(--font-size-sm);
 }
 
 .user-role {
@@ -217,11 +240,13 @@ async function signOut() {
   opacity: 0.85;
 }
 
-.sign-out {
-  min-height: 2.25rem;
-  border-color: rgba(255, 255, 255, 0.7);
-  background: transparent;
+.sign-out,
+.locale select {
+  min-height: 2.5rem;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--color-brand-contrast);
+  box-shadow: none;
 }
 
 .sign-out:hover:not(:disabled) {
@@ -231,40 +256,61 @@ async function signOut() {
 }
 
 .locale select {
-  min-height: 2.25rem;
-  border-color: rgba(255, 255, 255, 0.5);
-  background: transparent;
-  color: var(--color-brand-contrast);
+  padding-inline: var(--space-2);
 }
 
 .locale select option {
   color: var(--color-text);
 }
 
-main {
-  padding: var(--space-5) var(--space-3);
-}
-
-main > :deep(section),
-main > :deep(div) {
-  max-width: var(--content-max);
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .skip-link {
   position: absolute;
   left: var(--space-2);
   top: var(--space-2);
-  z-index: 10;
-  padding: var(--space-2);
+  z-index: 30;
+  padding: var(--space-2) var(--space-3);
   background: var(--color-surface);
   color: var(--color-text);
 }
 
+@media (max-width: 56rem) {
+  .menu {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @media (max-width: 40rem) {
+  .header-inner {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .brand :deep(.brand-emblem) {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .brand-sub,
   .user-text {
     display: none;
+  }
+
+  .header-end {
+    gap: var(--space-1);
+  }
+
+  .sign-out {
+    padding-inline: var(--space-2);
+  }
+
+  .menu a {
+    padding: var(--space-2) var(--space-3);
   }
 }
 </style>
