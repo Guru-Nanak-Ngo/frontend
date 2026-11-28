@@ -42,6 +42,8 @@ It isn't one of the ten staff and patient roles, and it isn't in the backend yet
 
 ## Permissions per role
 
+> **Backend update (`dd3c4fd`, 2026-11-29):** the backend added `departments`, `schedules` and `payments` modules, and many more `appointments` actions (`approve`, `check_in`, `start`, `complete`, `mark_no_show`, `reschedule`). The table below shows only the earlier modules. For the authoritative, current list, see `backend/docs/roles-permissions.md` or call `GET /api/v1/roles/matrix`. The roles editor screen reads it live.
+
 **Live** permissions exist in the backend today. **New** permissions are proposed in [backend-rbac-proposal.md](backend-rbac-proposal.md). Until the backend ships a new permission, the matching screen stays hidden.
 
 | Role | Live (today) | New (proposed) |
