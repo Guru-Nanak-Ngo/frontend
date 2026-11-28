@@ -1,50 +1,58 @@
 # Roles and Permissions
 
-## Two role lists that don't match yet
+**Status:** Adopted by the front end on 2026-11-28. Waiting for the backend to add `supervisor` and the new modules (see [backend-rbac-proposal.md](backend-rbac-proposal.md)).
 
-`CLAUDE.md` defines **seven** front-end roles. The backend (`config/rbac.php`) defines **nine**. Until the team agrees on one list (open question Q1), the front end **must not branch on role names**. Build menus and guards from the `permissions` array returned by `/auth/login` and `/auth/me`:
+We use the backend's role keys, plus one new role: `supervisor`. This list covers the seven original front-end roles and the nine backend roles.
 
-```ts
-const can = (p: string) => auth.permissions.includes(p)
-```
+## The ten roles
 
-The server still enforces every permission. Hiding a button isn't security, so every screen also handles `403`.
+| # | Role key | Old front-end name | Main job | Logs in to web app |
+| --- | --- | --- | --- | --- |
+| 1 | `super_admin` | part of `admin` | IT/system owner. Full access, manages other admins | yes |
+| 2 | `hospital_admin` | `admin` | Staff accounts, roles, settings, reports, audit logs. Read-only on clinical data | yes |
+| 3 | `supervisor` **(new)** | `supervisor` | Theatre scheduling, inventory, shift cover. Confirms cover suggestions | yes |
+| 4 | `receptionist` | `front_office` | Registration, SHA lookup, duplicate flags, appointments, queue tokens, invoices | yes |
+| 5 | `nurse` | `nurse` | Triage, vitals, nursing notes, ward | yes |
+| 6 | `doctor` | `doctor` | Consultations, notes, diagnoses, prescriptions, lab, imaging and theatre requests. **Only for visits assigned to them or covered by them** | yes |
+| 7 | `lab_technician` | `lab_tech` | Lab **and imaging**: samples, results, verification, release | yes |
+| 8 | `pharmacist` | `pharmacy` | Dispensing and pharmacy stock | yes |
+| 9 | `accountant` | none | Billing, fee clearance, refunds, financial reports | yes |
+| 10 | `patient` | none | Self-service through mobile and the voice agent. Own records only | **no** |
 
-| CLAUDE.md role | Closest backend role | Gap |
+## Design rules
+
+1. **Permissions, not role names.** Menus, routes and buttons check `permissions` from `/auth/me`:
+   ```ts
+   const can = (p: string) => auth.permissions.includes(p)
+   ```
+   The server enforces every permission. Every screen also handles `403`.
+2. **Combine roles instead of creating hybrid roles.** A user can hold several roles. For example, a ward in-charge is `nurse` + `supervisor`, and a cashier at reception is `receptionist` + `accountant`.
+3. **Covering is a scope, not a role.** A covering doctor gets access through an assignment or cover record that the backend policy checks. It is never a temporary role.
+4. **Imaging belongs to `lab_technician`** for now. A separate `radiographer` role can be added later by editing `config/rbac.php` only.
+5. **`patient` never logs in here.** If a user whose only role is `patient` logs in to the web app, show the access-denied screen.
+6. **Labels come from i18n.** The UI shows `roles.<key>` from `en.json` / `sw.json`, never the raw key.
+
+## Permissions per role
+
+**Live** permissions exist in the backend today. **New** permissions are proposed in [backend-rbac-proposal.md](backend-rbac-proposal.md). Until the backend ships a new permission, the matching screen stays hidden.
+
+| Role | Live (today) | New (proposed) |
 | --- | --- | --- |
-| `front_office` | `receptionist` | Name differs |
-| `nurse` | `nurse` | Matches |
-| `doctor` | `doctor` | The backend has no "assigned or covered visits only" scope yet |
-| `lab_tech` | `lab_technician` | Name differs. Imaging isn't modelled yet |
-| `pharmacy` | `pharmacist` | Name differs |
-| `supervisor` | none | Missing: theatre scheduling, inventory, shift cover |
-| `admin` | `hospital_admin` (and `super_admin`) | The backend splits admin in two |
-| none | `accountant` | Not in CLAUDE.md |
-| none | `patient` | Self-service on mobile and web. Not a staff role |
+| `super_admin` | `*` | `*` |
+| `hospital_admin` | `users.*`, `roles.*`, `settings.*`, `reports.*`, patient and appointment management, `*.view`, `audit_logs.view` | none needed: `*.view` already covers the new modules |
+| `supervisor` | none (role doesn't exist yet) | `theatre.*`, `inventory.*`, `shifts.*`, plus `patients.view`, `appointments.view`, `visits.view`, `pharmacy.view`, `reports.view` |
+| `receptionist` | patients (view, create, update), appointments (all except `_own`), billing (view, create, update) | `visits.view`, `visits.create`, `visits.update`, `patient_links.view`, `patient_links.create` |
+| `nurse` | patients (view, create, update), `appointments.view`, medical_records (view, create, update), `prescriptions.view`, `lab_orders.view` | `vitals.*`, `visits.view`, `visits.update`, `patient_links.view`, `patient_links.create` |
+| `doctor` | patients (view, create, update), appointments (view, create, update), `medical_records.*` (not `_own`), prescriptions (view, create, update, delete), lab_orders (view, create, update), `reports.view` | `visits.view`, `visits.update`, `vitals.view`, `imaging.view`, `imaging.create`, `theatre.view`, `theatre.request`, `patient_links.view` |
+| `lab_technician` | `patients.view`, `lab_orders.view`, `lab_orders.update`, `lab_orders.record_results` | `imaging.view`, `imaging.update`, `imaging.record_results` |
+| `pharmacist` | `patients.view`, `prescriptions.view`, `prescriptions.dispense`, `pharmacy.*` | none |
+| `accountant` | `patients.view`, `appointments.view`, `pharmacy.view`, `billing.*` (not `_own`), `reports.*` | `visits.view` |
+| `patient` | `*_own` actions only | none |
 
-## Backend permission modules
+There is deliberately **no merge permission**. `patient_links` can only flag and link records (flag, never merge).
 
-Permission names are `<module>.<action>`. An action ending in `_own` means the user may act only on their own records.
+For the full live matrix, see `backend/docs/roles-permissions.md` or call `GET /api/v1/roles/matrix`.
 
-| Module | Actions |
-| --- | --- |
-| `users` | view, create, update, delete, suspend, assign_roles |
-| `roles` | view, update |
-| `patients` | view, create, update, delete, view_own, update_own |
-| `appointments` | view, create, update, cancel, view_own, create_own, cancel_own |
-| `medical_records` | view, create, update, delete, view_own |
-| `prescriptions` | view, create, update, delete, dispense, view_own |
-| `lab_orders` | view, create, update, delete, record_results, view_own |
-| `pharmacy` | view, create, update, delete |
-| `billing` | view, create, update, delete, refund, view_own |
-| `reports` | view, export |
-| `audit_logs` | view |
-| `settings` | view, update |
+## Demo logins
 
-For the full role × permission matrix, see `backend/docs/roles-permissions.md`, or call `GET /api/v1/roles/matrix`.
-
-## Rules for the UI
-
-- Re-fetch `/auth/me` on app start and after a role change. Permissions can change between sessions.
-- A missing permission hides the menu entry. A `403` from the server shows the access-denied state.
-- Doctors see vitals and notes only for visits assigned to or covered by them (CLAUDE.md). The backend doesn't enforce this yet (Q2), so the UI must not assume it is enforced.
+The backend seeds one fictional login per role (see [getting-started.md](getting-started.md)). There is no `supervisor` login until the backend adds the role. The proposal asks for `supervisor@gurunanak.test`.

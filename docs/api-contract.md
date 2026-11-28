@@ -115,6 +115,6 @@ Nothing below exists in the backend. Each entry lists only what `CLAUDE.md` alre
 | P7 | DHA records | Read-only prior records with source and date. A separate audited "import item" action | Never merged automatically |
 | P8 | Vitals and notes | Scoped to visits assigned to or covered by the doctor. `403` otherwise | Matches the `_own` permission pattern? (Q2) |
 | P9 | Lab, imaging | Lab order steps (values in CLAUDE.md) and `allowed_actions` | `lab_orders.*` permissions exist, endpoints don't |
-| P10 | Theatre, inventory, shift cover | Theatre steps (values in CLAUDE.md). Cover suggestions are proposals that staff confirm | Needs a `supervisor` role (Q1) |
+| P10 | Theatre, inventory, shift cover | Theatre steps (values in CLAUDE.md). Cover suggestions are proposals that staff confirm | `supervisor` role proposed in [backend-rbac-proposal.md](backend-rbac-proposal.md) |
 | P11 | Audit logs | List view for admins | `audit_logs.view` exists. `backend/docs/README.md` links `audit-logs.md`, but the file is missing |
 | P12 | Confirmation audit | Every automated proposal (duplicate, drafted note, cover) records the confirming user | Probably a field on each confirm action (Q7) |

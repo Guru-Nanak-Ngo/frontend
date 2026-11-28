@@ -6,7 +6,8 @@ Start here if you are new to the front end. Project rules are in [`../CLAUDE.md`
 | --- | --- |
 | [getting-started.md](getting-started.md) | Run the front end against a local copy of the backend |
 | [api-contract.md](api-contract.md) | Endpoints the front end may call: what is **live** now and what is only **proposed** |
-| [roles.md](roles.md) | Front-end roles compared with backend roles, and how permissions drive the UI |
+| [roles.md](roles.md) | The ten agreed roles, their permissions, and how permissions drive the UI |
+| [backend-rbac-proposal.md](backend-rbac-proposal.md) | Copy-ready `config/rbac.php` changes for the backend team (adds `supervisor` and new modules) |
 | [open-questions.md](open-questions.md) | Decisions waiting on the backend owner or the team. Check it before building a feature |
 
 ## Related repositories

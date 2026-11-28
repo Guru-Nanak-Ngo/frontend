@@ -6,7 +6,7 @@ Raised 2026-11-28, after reviewing the backend at commit `45c5dad`.
 
 | # | Question | Owner | Blocks |
 | --- | --- | --- | --- |
-| Q1 | **Which role list is canonical?** CLAUDE.md has 7 roles (`front_office`, `nurse`, `doctor`, `lab_tech`, `pharmacy`, `supervisor`, `admin`). The backend has 9 (`super_admin`, `hospital_admin`, `doctor`, `nurse`, `receptionist`, `pharmacist`, `lab_technician`, `accountant`, `patient`). There is no `supervisor` role, and the backend adds `accountant` and `patient`. See [roles.md](roles.md) | Team + backend | Navigation, role-specific screens |
+| Q1 | ~~Which role list is canonical?~~ **Decided 2026-11-28:** ten roles, using the backend keys plus a new `supervisor` role. See [roles.md](roles.md). **Next:** the backend applies [backend-rbac-proposal.md](backend-rbac-proposal.md) | Backend | `supervisor` screens (until applied) |
 | Q2 | How will "doctor sees only assigned or covered visits" be enforced? A new `_own`-style permission, a policy, or a cover table? | Backend | Doctor, nurse screens |
 | Q3 | Will patients get their own resource (`/patients`, with a `PT-` number) separate from `users` with role `patient`? Today the seeder creates patients as user accounts | Backend | Registration, search, duplicate flagging |
 | Q4 | Deployment shape on the closed network: will the front end be served from the same origin as the API (reverse proxy `/api` → backend), or from a separate host using CORS? This decides `VITE_API_BASE_URL` and whether we need a Vite dev proxy | Team | Env config |

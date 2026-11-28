@@ -58,7 +58,7 @@ The backend seeder creates one account per role. Every password is `password`.
 | `accountant@gurunanak.test` | `accountant` |
 | `patient@gurunanak.test` | `patient` |
 
-These roles are not the same as the seven front-end roles in `CLAUDE.md`. See [roles.md](roles.md).
+These are the agreed role keys (see [roles.md](roles.md)). A `supervisor` login will be added once the backend applies [backend-rbac-proposal.md](backend-rbac-proposal.md). Remember that a `patient` login can't use this web app.
 
 The backend owns all seed and mock data. Don't add fixtures or mock patient data to this repo. Unit tests may use small inline objects, which must be obviously fictional.
 
