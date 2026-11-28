@@ -19,6 +19,14 @@ We use the backend's role keys, plus one new role: `supervisor`. This list cover
 | 9 | `accountant` | none | Billing, fee clearance, refunds, financial reports | yes |
 | 10 | `patient` | none | Self-service through mobile and the voice agent. Own records only | **no** |
 
+### Service accounts
+
+| Role key | Proposed by | Purpose | Signs in to the web app |
+| --- | --- | --- | --- |
+| `voice_agent` | voice-agent team (`voice-agent/docs/backend-requirements.md`) | Service account the voice agent uses to book appointments and record survey feedback | **no** |
+
+It isn't one of the ten staff and patient roles, and it isn't in the backend yet (Q12). The UI shows its label but never lets it sign in.
+
 ## Design rules
 
 1. **Permissions, not role names.** Menus, routes and buttons check `permissions` from `/auth/me`:
@@ -29,7 +37,7 @@ We use the backend's role keys, plus one new role: `supervisor`. This list cover
 2. **Combine roles instead of creating hybrid roles.** A user can hold several roles. For example, a ward in-charge is `nurse` + `supervisor`, and a cashier at reception is `receptionist` + `accountant`.
 3. **Covering is a scope, not a role.** A covering doctor gets access through an assignment or cover record that the backend policy checks. It is never a temporary role.
 4. **Imaging belongs to `lab_technician`** for now. A separate `radiographer` role can be added later by editing `config/rbac.php` only.
-5. **`patient` never logs in here.** If a user whose only role is `patient` logs in to the web app, show the access-denied screen.
+5. **`patient` and `voice_agent` never sign in here.** A user who holds only these roles gets the access-denied screen (`NON_WEB_ROLES` in `src/stores/auth.ts`).
 6. **Labels come from i18n.** The UI shows `roles.<key>` from `en.json` / `sw.json`, never the raw key.
 
 ## Permissions per role
