@@ -1,6 +1,7 @@
 # Hospital System: Front End
 
-Vue 3 + TypeScript + Vite + Pinia + Vue Router. See `CLAUDE.md` for project rules.
+Vue 3 + TypeScript + Vite + Pinia + Vue Router. See `CLAUDE.md` for project rules
+and [`docs/`](docs/README.md) for setup, the API contract, roles and open questions.
 
 ## Setup
 
