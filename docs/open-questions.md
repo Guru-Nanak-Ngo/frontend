@@ -2,7 +2,7 @@
 
 Questions for the backend owner or the team. Each one blocks or shapes front-end work. When a question is answered, write the answer and the date under it, then update the doc it affects.
 
-Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `383ed6c`, mobile `e7cd85e` and voice-agent `d1c912c` the same day.
+Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `383ed6c`, mobile `e7cd85e` and voice-agent `299a53d` the same day.
 
 | # | Question | Owner | Blocks |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked a
 | Q7 | How do we record "who confirmed" for automated proposals (duplicate link, drafted note, cover suggestion)? Is it implied by the token's user plus the audit log, or an explicit field? | Backend | P2, P10, P12 |
 | Q8 | ~~When is the audit log API coming?~~ **Answered 2026-11-28:** live in backend `a5113cc` (`/audit-logs`). See [api-contract.md](api-contract.md) | Backend | None |
 | Q9 | Contracts for P1–P12 in [api-contract.md](api-contract.md) (patients, visits, SHA lookup, terminology, DHA records, lab, theatre) | Backend | Every clinical module |
-| Q10 | The voice-agent docs assume **India**: `+91` phone numbers, the IST time zone (`+05:30`), languages `en`/`hi`/`pa`, calling hours in IST, and India's DPDP Act 2023 as the privacy law. Since `d1c912c` it also has a Hindi/Punjabi-first persona ("Vinita", opening with "Namaste"). This project is in **Nairobi** (`+254`, EAT `+03:00`, English and Kiswahili, Kenya's Data Protection Act 2019). Which is right? This affects shared patient fields, time handling and the privacy basis | Team + voice-agent | Patient registration, appointments |
+| Q10 | ~~Does the voice agent target India or Nairobi?~~ **Answered 2026-11-28:** voice-agent `299a53d` localised to Kenya: `+254` numbers, EAT (UTC+3), English and Kiswahili (`en`/`sw`), 999/112 emergency message, Kenya's Data Protection Act 2019 and the ODPC. The "Vinita" persona remains | Team + voice-agent | None |
 | Q11 | The voice agent proposes its own `/patients` shape (`name`, `phone`, `date_of_birth`, `gender`, `preferred_language`, `voice_calls_consent`) and an appointment `status` list (`booked`, `checked_in`, `completed`, `cancelled`, `no_show`) that differs from our visit statuses. Can the backend agree **one** patients and appointments contract for web, mobile and voice? | Backend + voice-agent | P1, P4 |
 | Q12 | The voice agent proposes an 11th role, `voice_agent` (service account). The web app treats it like `patient`: it can never sign in. Is that right? | Backend + voice-agent | None (handled) |
 | Q13 | Since `df11099`, the voice agent sends patient call audio to **ElevenLabs** (cloud speech-to-text and text-to-speech) and an LLM provider, and names the public hosted API as production. CLAUDE.md says closed network, with no runtime calls to outside services. Does the closed-network rule cover the whole system or only the web front end? If outside processors are allowed, who approves them under the Data Protection Act (consent, data residency, zero retention)? | Team | Production setup, privacy sign-off |
