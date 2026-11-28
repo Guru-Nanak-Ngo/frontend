@@ -47,6 +47,19 @@ const router = createRouter({
       meta: { permission: 'appointments.view' },
     },
     {
+      path: '/registration',
+      name: 'registration-queue',
+      component: () => import('@/features/registration/RegistrationQueueView.vue'),
+      meta: { permission: 'patients.register' },
+    },
+    {
+      path: '/patients/:id/register',
+      name: 'patient-register',
+      component: () => import('@/features/registration/RegisterPatientView.vue'),
+      props: true,
+      meta: { permission: 'patients.register' },
+    },
+    {
       path: '/patients',
       name: 'patients',
       component: () => import('@/features/patients/PatientListView.vue'),

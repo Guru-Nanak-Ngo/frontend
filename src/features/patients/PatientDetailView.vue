@@ -5,6 +5,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import { archivePatient, getPatient, type Patient } from '@/api/patients'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
+import StatusBadge from '@/components/StatusBadge.vue'
 import { formatKenyanPhone } from '@/domain/phone'
 import { t } from '@/i18n'
 import { formatDateTime } from '@/i18n/format'
@@ -25,8 +26,12 @@ const confirmingArchive = ref(false)
 const archiving = ref(false)
 const archiveError = ref<unknown>(null)
 
+/** The ID document number (new `identification`, or legacy `national_id`). */
+const idNumber = computed(() => patient.value?.identification?.number ?? patient.value?.national_id ?? null)
+const idType = computed(() => patient.value?.identification?.type ?? (patient.value?.national_id ? 'national_id' : null))
+
 const maskedNationalId = computed(() => {
-  const id = patient.value?.national_id
+  const id = idNumber.value
   if (!id) return null
   return id.length <= 3 ? '•••' : `${'•'.repeat(id.length - 3)}${id.slice(-3)}`
 })
@@ -85,8 +90,20 @@ async function confirmArchive(): Promise<void> {
       <div class="page-head">
         <div>
           <h1 class="page-title">{{ t('patients.recordHeading') }}</h1>
+          <StatusBadge
+            v-if="patient.registration_status"
+            :label="t(`registration.status.${patient.registration_status}`)"
+            :tone="patient.registration_status === 'registered' ? 'success' : 'warning'"
+          />
         </div>
         <div class="buttons">
+          <RouterLink
+            v-if="patient.registration_status === 'provisional' && auth.can('patients.register')"
+            class="button"
+            :to="{ name: 'patient-register', params: { id: patient.id } }"
+          >
+            {{ t('registration.complete') }}
+          </RouterLink>
           <RouterLink
             v-if="auth.can('appointments.create')"
             class="button"
@@ -122,15 +139,26 @@ async function confirmArchive(): Promise<void> {
           <dl class="definition-list">
             <dt>{{ t('patients.fields.otherNames') }}</dt>
             <dd>{{ patient.other_names ?? t('common.none') }}</dd>
-            <dt>{{ t('patients.fields.nationalId') }}</dt>
+            <dt>{{ idType ? t(`registration.idTypes.${idType}`) : t('patients.fields.nationalId') }}</dt>
             <dd>
-              <template v-if="patient.national_id">
-                <span class="mono">{{ showNationalId ? patient.national_id : maskedNationalId }}</span>
+              <template v-if="idNumber">
+                <span class="mono">{{ showNationalId ? idNumber : maskedNationalId }}</span>
                 <button type="button" class="secondary small" @click="showNationalId = !showNationalId">
                   {{ showNationalId ? t('patients.hide') : t('patients.show') }}
                 </button>
               </template>
               <template v-else>{{ t('common.none') }}</template>
+            </dd>
+          </dl>
+        </section>
+
+        <section v-if="patient.coverages?.length" aria-labelledby="cover-heading">
+          <h2 id="cover-heading">{{ t('registration.cover') }}</h2>
+          <dl v-for="cover in patient.coverages" :key="cover.member_number" class="definition-list">
+            <dt>{{ cover.provider.toUpperCase() }}</dt>
+            <dd>
+              <span class="mono">{{ cover.member_number }}</span>
+              <StatusBadge :label="`${cover.scheme ?? ''} · ${cover.status}`" :tone="cover.status === 'active' ? 'success' : 'warning'" />
             </dd>
           </dl>
         </section>

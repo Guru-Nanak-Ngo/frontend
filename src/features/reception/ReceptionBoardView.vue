@@ -11,7 +11,7 @@ import { getBoard, runAppointmentAction, type Appointment, type Board } from '@/
 import { listDepartments, type Department } from '@/api/departments'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
-import { BOARD_TOTALS, quickActions, supportedActions } from '@/domain/appointments'
+import { BOARD_TOTALS, needsRegistration, quickActions, supportedActions } from '@/domain/appointments'
 import { t } from '@/i18n'
 import { formatDate, formatTime, hospitalToday } from '@/i18n/format'
 import { useAuthStore } from '@/stores/auth'
@@ -215,9 +215,20 @@ onBeforeUnmount(() => {
                 <AppointmentStatusBadge :status="appointment.status" />
               </div>
               <div
-                v-if="quickActions(appointment.allowed_actions).length || hasMoreActions(appointment)"
+                v-if="
+                  quickActions(appointment.allowed_actions).length ||
+                  hasMoreActions(appointment) ||
+                  needsRegistration(appointment.allowed_actions)
+                "
                 class="appt-actions"
               >
+                <RouterLink
+                  v-if="needsRegistration(appointment.allowed_actions) && appointment.patient"
+                  class="button small"
+                  :to="{ name: 'patient-register', params: { id: appointment.patient.id }, query: { appointment: appointment.id } }"
+                >
+                  {{ t('registration.registerPatient') }}
+                </RouterLink>
                 <button
                   v-for="action in quickActions(appointment.allowed_actions)"
                   :key="action"
@@ -443,7 +454,8 @@ onBeforeUnmount(() => {
   margin-top: var(--space-2);
 }
 
-button.small {
+button.small,
+.button.small {
   min-height: 2rem;
   padding: 0 var(--space-3);
   font-size: var(--font-size-sm);

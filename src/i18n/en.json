@@ -17,7 +17,8 @@
     "account": "My account",
     "roles": "Roles and permissions",
     "patients": "Patients",
-    "reception": "Reception board"
+    "reception": "Reception board",
+    "registration": "Registration"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -32,7 +33,8 @@
       "auditLogs": "Review sign-ins and changes.",
       "account": "Change your password or sign out everywhere.",
       "patients": "Search, register and update patient records.",
-      "reception": "Today's appointments and queues by doctor: approve, check in, start and complete."
+      "reception": "Today's appointments and queues by doctor: approve, check in, start and complete.",
+      "registration": "Register arriving patients: check duplicates, verify with SHA, complete KYC."
     }
   },
   "notFound": {
@@ -766,6 +768,112 @@
       "patient": "Choose the patient.",
       "department": "Choose a department.",
       "slot": "Choose a time slot."
+    }
+  },
+  "registration": {
+    "queueHeading": "Registration",
+    "queueIntro": "Patients due today whose record is still provisional. Register them before check-in.",
+    "queueEmptyToday": "Everyone due today is registered.",
+    "queueEmpty": "No provisional patients for {date}.",
+    "columns": {
+      "time": "Time",
+      "status": "Appointment",
+      "action": "Action"
+    },
+    "register": "Register",
+    "registerPatient": "Register patient",
+    "beforeCheckIn": "This patient's record is provisional. Complete registration before check-in.",
+    "heading": "Register patient",
+    "intro": "Check for an existing record, verify with SHA, then complete the patient's details.",
+    "backToQueue": "Back to registration",
+    "stepsLabel": "Registration steps",
+    "steps": {
+      "search": "Existing records",
+      "sha": "Verify with SHA",
+      "register": "Complete registration"
+    },
+    "status": {
+      "provisional": "Provisional",
+      "registered": "Registered"
+    },
+    "already": "This patient is already registered.",
+    "openRecord": "Open patient record",
+    "openRecordNewTab": "Open record (new tab)",
+    "complete": "Complete registration",
+    "cover": "Insurance cover",
+    "searching": "Checking for existing records…",
+    "noMatches": "No existing record matches this patient.",
+    "matchesIntro": "{count} existing record(s) may be the same person. Confirm with the patient before choosing.",
+    "score": "Match score {score} of 100",
+    "samePerson": "This is the same person: merge",
+    "noneMatch": "None of these is the patient: continue",
+    "continue": "Continue",
+    "mergeTitle": "Merge into {number}?",
+    "mergeBody": "The booking and anything else on provisional record {from} moves to {into}, and {from} is archived. Only do this if you have confirmed with the patient that it is the same person.",
+    "mergeConfirm": "Yes, merge now",
+    "shaIntro": "With the patient's consent, SHA sends a code to the phone registered with SHA. Ask the patient for it.",
+    "fields": {
+      "idType": "ID document",
+      "idNumber": "ID number",
+      "otp": "Code from SHA",
+      "crNumber": "SHA CR number",
+      "county": "County",
+      "subCounty": "Sub-county",
+      "membership": "SHA membership",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "other_names": "Other names",
+      "occupation": "Occupation",
+      "maritalStatus": "Marital status"
+    },
+    "idTypes": {
+      "national_id": "National ID",
+      "birth_certificate": "Birth certificate",
+      "alien_id": "Alien ID",
+      "refugee_id": "Refugee ID",
+      "passport": "Passport"
+    },
+    "marital": {
+      "single": "Single",
+      "married": "Married",
+      "divorced": "Divorced",
+      "widowed": "Widowed",
+      "separated": "Separated"
+    },
+    "sendCode": "Send code via SHA",
+    "sending": "Contacting SHA…",
+    "verify": "Verify code",
+    "startAgain": "Start again",
+    "withoutSha": "Register without SHA",
+    "codeSent": "Code sent to {phone}. It expires in 5 minutes.",
+    "registerManually": "Register manually",
+    "sha": {
+      "notFound": "No SHA member was found with this ID. Register the patient manually.",
+      "unavailable": "SHA can't be reached right now. Register the patient manually; SHA can be verified later.",
+      "codeRejected": "The code was not accepted. Check it with the patient, or start again.",
+      "existing": "This ID already belongs to {number} ({name}). If it is the same person, merge instead of registering again.",
+      "inactive": "SHA cover is not active for this member. You can still register the patient.",
+      "confirmWithPatient": "Read these details to the patient and confirm they are correct. Valid until {time}.",
+      "useDetails": "Details confirmed: continue",
+      "wrongDetails": "Details are wrong: register manually"
+    },
+    "fromSha": "From SHA",
+    "verifiedSha": "Verified with SHA",
+    "unverified": "Not verified with SHA",
+    "noId": "None (child)",
+    "idHint": "Required for patients aged 18 and over.",
+    "submit": "Complete registration",
+    "backToSha": "Back",
+    "done": "Patient {number} registered.",
+    "idTaken": "Another record is already registered with this ID. Check the records below and merge if it is the same person.",
+    "validation": {
+      "genderRequired": "Choose the sex.",
+      "dobRequired": "Enter the date of birth.",
+      "idTypeRequired": "Choose the ID document.",
+      "idRequiredAdult": "Patients aged 18 and over need an ID number.",
+      "countyRequired": "Enter the county.",
+      "kinNameRequired": "Enter the next of kin's name.",
+      "kinPhoneRequired": "Enter the next of kin's phone."
     }
   }
 }

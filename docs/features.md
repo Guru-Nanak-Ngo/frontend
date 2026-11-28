@@ -56,6 +56,33 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 - **Change password:** checks before sending (8+ characters, letters and numbers, different from the current one, confirmation matches). Production is stricter, and the server's message appears next to the field. You stay signed in here, and every other device is signed out. The password fields are cleared after every attempt.
 - **Sign out everywhere:** needs a confirm step. It signs out every device, including this one, then goes to sign in. If the call fails, you stay signed in and see the error, so you never believe other devices are signed out when they aren't.
 
+## Registration (`src/features/registration/`)
+
+Patients booked online or in the app arrive with a **provisional** record. Reception registers them (KYC) before check-in; the backend blocks check-in until then.
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/registration` | `patients.register` | `GET /registration/queue?date=` |
+| `/patients/:id/register` (optional `?appointment=<ULID>`) | `patients.register` (merge needs `patients.merge`) | `POST /registration/search`, `POST /registration/sha/consent`, `POST /registration/sha/verify`, `POST /patients/{id}/register`, `POST /patients/{id}/merge` |
+
+- **Queue:** the day's appointments whose patient is still provisional (today in Nairobi by default), each with **Register**. Registering from here returns to that appointment, where **Check in** now appears.
+- **Step 1, Existing records:** runs automatically with the provisional patient. Each match shows its **score (50–100)**, the backend's reasons ("Same identification number", "Similar name and same date of birth"…), DOB, phone and status. Scores of 80 or more are marked strong (red edge). **This is the same person: merge** opens a confirm step that explains what moves and what is archived. Only on **Yes, merge now** does it call merge (CLAUDE.md rule 3: staff-confirmed, provisional only, never automatic). Then it opens the existing record, or returns to the appointment. **None of these is the patient** continues. Search is a POST, so identifiers stay out of URLs.
+- **Step 2, Verify with SHA:** ID type and number → **Send code via SHA** → the code goes to the member's SHA phone (shown masked) → **Verify code** → the SHA details (CR number, name, DOB, ID, county, membership) for the patient to confirm. The states cover CLAUDE.md's list:
+  - **found:** verified;
+  - **ineligible:** membership not active, warned but registration is allowed;
+  - **not found:** `404`;
+  - **unavailable:** `503` or no network;
+  - **already on file:** "this ID already belongs to GNH-…", which offers merge.
+
+  Not found and unavailable lead straight to **Register manually**, so SHA problems never block registration.
+- **Step 3, Complete registration:**
+  - **With SHA:** identity comes from SHA as received. The backend ignores form values for these fields, so they're shown read-only with a **From SHA** badge. If they're wrong, **Details are wrong: register manually** switches to the manual form (Q20). Staff add next of kin (required), phone and optional details.
+  - **Manual:** a KYC form prefilled from the provisional record, marked **Not verified with SHA**. Name, sex, DOB, county, phone and next of kin are required. An ID document is required from age 18 (backend `adult_age`).
+- If registering fails because another record already has this ID (409), the page goes back to step 1 and searches by that ID, so staff can merge.
+- The patient record shows the registration status badge, **Complete registration** for provisional patients, the ID document (masked until Show) and **insurance cover** (SHA member number, scheme, status).
+- The reception board and appointment page show **Register patient** whenever `allowed_actions` contains `register`. Check-in only appears once the patient is registered.
+- SHA test IDs (backend mock, `docs/sha-mock.md`): ending in `0` = not on SHA; `00000000` = SHA down; ending in `9` = inactive cover; anything else = active. OTP `123456`.
+
 ## Reception board (`src/features/reception/`)
 
 | Route | Permission | Endpoints |

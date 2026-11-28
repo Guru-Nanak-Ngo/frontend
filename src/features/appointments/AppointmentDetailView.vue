@@ -13,7 +13,7 @@ import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
 import SlotPicker from '@/components/SlotPicker.vue'
-import { APPOINTMENT_ACTIONS, supportedActions, unsupportedActions } from '@/domain/appointments'
+import { APPOINTMENT_ACTIONS, needsRegistration, supportedActions, unsupportedActions } from '@/domain/appointments'
 import { formatKenyanPhone } from '@/domain/phone'
 import { t } from '@/i18n'
 import { formatDate, formatDateTime, formatTime } from '@/i18n/format'
@@ -200,6 +200,16 @@ function statusLabel(value: string | null): string {
       <p v-if="notice" class="notice" role="status">{{ notice }}</p>
       <ApiErrorMessage v-if="actionError" :error="actionError" />
 
+      <div v-if="needsRegistration(appointment.allowed_actions) && appointment.patient" class="warning register-first" role="status">
+        <p>{{ t('registration.beforeCheckIn') }}</p>
+        <RouterLink
+          class="button"
+          :to="{ name: 'patient-register', params: { id: appointment.patient.id }, query: { appointment: appointment.id } }"
+        >
+          {{ t('registration.registerPatient') }}
+        </RouterLink>
+      </div>
+
       <div v-if="actions.length" class="actions" role="group" :aria-label="t('appointments.actionsLabel')">
         <button
           v-for="action in actions"
@@ -319,6 +329,18 @@ function statusLabel(value: string | null): string {
 </template>
 
 <style scoped>
+.register-first {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.register-first p {
+  margin: 0;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

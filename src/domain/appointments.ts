@@ -95,9 +95,21 @@ export function quickActions(allowed: readonly string[]): string[] {
   return supportedActions(allowed).filter((action) => APPOINTMENT_ACTIONS[action]?.quick)
 }
 
+/**
+ * Allowed actions that open another screen instead of calling an endpoint:
+ * `register` (patient still provisional) → the registration workflow.
+ */
+export const NAVIGATION_ACTIONS = ['register'] as const
+
+export function needsRegistration(allowed: readonly string[]): boolean {
+  return allowed.includes('register')
+}
+
 /** Actions the API allows that this screen can't do yet (shown as a hint). */
 export function unsupportedActions(allowed: readonly string[]): string[] {
-  return allowed.filter((action) => !(action in APPOINTMENT_ACTIONS))
+  return allowed.filter(
+    (action) => !(action in APPOINTMENT_ACTIONS) && !(NAVIGATION_ACTIONS as readonly string[]).includes(action),
+  )
 }
 
 /** Adds days to a YYYY-MM-DD date (calendar arithmetic, no time zones). */

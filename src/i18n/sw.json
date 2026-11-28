@@ -17,7 +17,8 @@
     "account": "Akaunti yangu",
     "roles": "Majukumu na ruhusa",
     "patients": "Wagonjwa",
-    "reception": "Ubao wa mapokezi"
+    "reception": "Ubao wa mapokezi",
+    "registration": "Usajili"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -32,7 +33,8 @@
       "auditLogs": "Kagua kuingia na mabadiliko.",
       "account": "Badilisha nenosiri lako au toka kila mahali.",
       "patients": "Tafuta, sajili na sasisha rekodi za wagonjwa.",
-      "reception": "Miadi ya leo na foleni kwa kila daktari: idhinisha, pokea, anza na kamilisha."
+      "reception": "Miadi ya leo na foleni kwa kila daktari: idhinisha, pokea, anza na kamilisha.",
+      "registration": "Sajili wagonjwa wanaofika: kagua nakala, thibitisha na SHA, kamilisha KYC."
     }
   },
   "notFound": {
@@ -766,6 +768,112 @@
       "patient": "Chagua mgonjwa.",
       "department": "Chagua idara.",
       "slot": "Chagua nafasi ya muda."
+    }
+  },
+  "registration": {
+    "queueHeading": "Usajili",
+    "queueIntro": "Wagonjwa wanaotarajiwa leo ambao rekodi zao bado ni za muda. Wasajili kabla ya kuwapokea.",
+    "queueEmptyToday": "Wote wanaotarajiwa leo wamesajiliwa.",
+    "queueEmpty": "Hakuna wagonjwa wa muda kwa {date}.",
+    "columns": {
+      "time": "Muda",
+      "status": "Miadi",
+      "action": "Kitendo"
+    },
+    "register": "Sajili",
+    "registerPatient": "Sajili mgonjwa",
+    "beforeCheckIn": "Rekodi ya mgonjwa huyu ni ya muda. Kamilisha usajili kabla ya kumpokea.",
+    "heading": "Sajili mgonjwa",
+    "intro": "Kagua kama kuna rekodi iliyopo, thibitisha na SHA, kisha kamilisha taarifa za mgonjwa.",
+    "backToQueue": "Rudi kwenye usajili",
+    "stepsLabel": "Hatua za usajili",
+    "steps": {
+      "search": "Rekodi zilizopo",
+      "sha": "Thibitisha na SHA",
+      "register": "Kamilisha usajili"
+    },
+    "status": {
+      "provisional": "Ya muda",
+      "registered": "Amesajiliwa"
+    },
+    "already": "Mgonjwa huyu tayari amesajiliwa.",
+    "openRecord": "Fungua rekodi ya mgonjwa",
+    "openRecordNewTab": "Fungua rekodi (kichupo kipya)",
+    "complete": "Kamilisha usajili",
+    "cover": "Bima",
+    "searching": "Inakagua rekodi zilizopo…",
+    "noMatches": "Hakuna rekodi iliyopo inayolingana na mgonjwa huyu.",
+    "matchesIntro": "Rekodi {count} zilizopo huenda ni za mtu huyu. Thibitisha na mgonjwa kabla ya kuchagua.",
+    "score": "Alama ya kulingana {score} kati ya 100",
+    "samePerson": "Huyu ni mtu yuleyule: unganisha",
+    "noneMatch": "Hakuna kati ya hawa aliye mgonjwa: endelea",
+    "continue": "Endelea",
+    "mergeTitle": "Unganisha na {number}?",
+    "mergeBody": "Miadi na chochote kingine kwenye rekodi ya muda {from} kitahamishiwa {into}, na {from} itahifadhiwa kando. Fanya hivi tu ukishathibitisha na mgonjwa kuwa ni mtu yuleyule.",
+    "mergeConfirm": "Ndiyo, unganisha sasa",
+    "shaIntro": "Kwa idhini ya mgonjwa, SHA hutuma msimbo kwa simu iliyosajiliwa na SHA. Muulize mgonjwa msimbo huo.",
+    "fields": {
+      "idType": "Hati ya utambulisho",
+      "idNumber": "Nambari ya utambulisho",
+      "otp": "Msimbo kutoka SHA",
+      "crNumber": "Nambari ya CR ya SHA",
+      "county": "Kaunti",
+      "subCounty": "Kaunti ndogo",
+      "membership": "Uanachama wa SHA",
+      "first_name": "Jina la kwanza",
+      "last_name": "Jina la mwisho",
+      "other_names": "Majina mengine",
+      "occupation": "Kazi",
+      "maritalStatus": "Hali ya ndoa"
+    },
+    "idTypes": {
+      "national_id": "Kitambulisho cha taifa",
+      "birth_certificate": "Cheti cha kuzaliwa",
+      "alien_id": "Kitambulisho cha mgeni",
+      "refugee_id": "Kitambulisho cha mkimbizi",
+      "passport": "Pasipoti"
+    },
+    "marital": {
+      "single": "Hajaoa/hajaolewa",
+      "married": "Ameoa/ameolewa",
+      "divorced": "Ametalikiana",
+      "widowed": "Mjane",
+      "separated": "Wametengana"
+    },
+    "sendCode": "Tuma msimbo kupitia SHA",
+    "sending": "Inawasiliana na SHA…",
+    "verify": "Thibitisha msimbo",
+    "startAgain": "Anza upya",
+    "withoutSha": "Sajili bila SHA",
+    "codeSent": "Msimbo umetumwa kwa {phone}. Utaisha baada ya dakika 5.",
+    "registerManually": "Sajili kwa mkono",
+    "sha": {
+      "notFound": "Hakuna mwanachama wa SHA aliyepatikana kwa kitambulisho hiki. Msajili mgonjwa kwa mkono.",
+      "unavailable": "SHA haipatikani kwa sasa. Msajili mgonjwa kwa mkono; SHA inaweza kuthibitishwa baadaye.",
+      "codeRejected": "Msimbo haukukubaliwa. Kagua na mgonjwa, au anza upya.",
+      "existing": "Kitambulisho hiki tayari ni cha {number} ({name}). Ikiwa ni mtu yuleyule, unganisha badala ya kusajili tena.",
+      "inactive": "Bima ya SHA haitumiki kwa mwanachama huyu. Bado unaweza kumsajili mgonjwa.",
+      "confirmWithPatient": "Msomee mgonjwa taarifa hizi na uthibitishe ni sahihi. Zinatumika hadi {time}.",
+      "useDetails": "Taarifa zimethibitishwa: endelea",
+      "wrongDetails": "Taarifa si sahihi: sajili kwa mkono"
+    },
+    "fromSha": "Kutoka SHA",
+    "verifiedSha": "Imethibitishwa na SHA",
+    "unverified": "Haijathibitishwa na SHA",
+    "noId": "Hakuna (mtoto)",
+    "idHint": "Inahitajika kwa wagonjwa wenye umri wa miaka 18 na zaidi.",
+    "submit": "Kamilisha usajili",
+    "backToSha": "Rudi",
+    "done": "Mgonjwa {number} amesajiliwa.",
+    "idTaken": "Rekodi nyingine tayari imesajiliwa kwa kitambulisho hiki. Kagua rekodi zilizo hapa chini na uunganishe ikiwa ni mtu yuleyule.",
+    "validation": {
+      "genderRequired": "Chagua jinsia.",
+      "dobRequired": "Weka tarehe ya kuzaliwa.",
+      "idTypeRequired": "Chagua hati ya utambulisho.",
+      "idRequiredAdult": "Wagonjwa wa miaka 18 na zaidi wanahitaji nambari ya utambulisho.",
+      "countyRequired": "Weka kaunti.",
+      "kinNameRequired": "Weka jina la ndugu wa karibu.",
+      "kinPhoneRequired": "Weka simu ya ndugu wa karibu."
     }
   }
 }

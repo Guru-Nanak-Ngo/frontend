@@ -8,7 +8,7 @@ Headline problem: **Right patient, right record** (same-name patients, one summa
 ## Non-negotiable rules
 1. **Fictional data only.** Never put real patient data in code, fixtures, screenshots, logs or commits.
 2. **Staff decide, not the tool.** Anything automated (duplicate matches, drafted notes, cover suggestions) is a proposal. The UI needs an explicit staff confirmation and records who confirmed.
-3. **Flag, never merge.** Possible duplicates get an alert and a link between records. The UI has no merge or auto-merge action.
+3. **Flag; merge only when staff confirm.** Possible duplicates are flagged with their match score and reasons. Never auto-merge. The only merge allowed is a **staff-confirmed** merge of a **provisional** record (created by a booking) into the patient's existing record, after an explicit confirm step. The backend audits it and archives the duplicate. (Decided 2026-11-29; see `docs/features.md` → Registration.)
 4. **Closed network.** No CDN links, external fonts or runtime calls to outside services. Bundle all assets. Outside lookups (for example SHA) go through our backend and are optional: the UI keeps working without them.
 5. **QR codes hold an opaque ID only.** Never name, ID number or health data.
 6. **No patient data in URLs, localStorage, console logs or error messages.** Hiding a button is not security: handle 403 responses gracefully.
@@ -36,7 +36,7 @@ Full table, permissions and the backend proposal: `docs/roles.md`.
 - The backend calls SHA/DHA and owns any mock or simulated data. The front end only calls our backend endpoints and never calls DHA directly. Do not create mock DHA data or fixtures in this repo.
 - **Registration:** add a **SHA lookup** button. It sends the entered ID type and number to the backend endpoint in `docs/api-contract.md` and handles these states: idle, loading, found, not found, ineligible, unavailable.
 - Prefill only the fields the backend returns, and only after the lookup. Show a source badge on each prefilled field, keep it editable, never overwrite staff-typed values without confirmation, and have staff confirm before saving.
-- After a lookup, show any `possible_duplicates` the backend returns (flag, never merge).
+- Show the possible matches the backend returns (registration search, or "this ID already belongs to…"). Merge only as rule 3 allows.
 - A failed or slow lookup never blocks registration. Allow manual entry and mark the record "unverified".
 - **Diagnoses and prescriptions:** searchable pickers that call the backend terminology endpoints. Store the code with the entry.
 - **Prior records:** a separate read-only "DHA records" panel on the patient summary, labelled with source and date. Never merged into the local record automatically. Importing an item is a deliberate, audited staff action.

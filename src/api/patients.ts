@@ -18,6 +18,25 @@ export type PatientSource = (typeof PATIENT_SOURCES)[number]
 export const REGISTRATION_SOURCES = ['staff', 'walk_in'] as const
 export type RegistrationSource = (typeof REGISTRATION_SOURCES)[number]
 
+export const IDENTIFICATION_TYPES = ['national_id', 'birth_certificate', 'alien_id', 'refugee_id', 'passport'] as const
+export type IdentificationType = (typeof IDENTIFICATION_TYPES)[number]
+
+export const MARITAL_STATUSES = ['single', 'married', 'divorced', 'widowed', 'separated'] as const
+export type MaritalStatus = (typeof MARITAL_STATUSES)[number]
+
+/** `provisional` = created by a booking with minimal details; `registered` = full KYC done. */
+export type RegistrationStatus = 'provisional' | 'registered'
+
+export interface Coverage {
+  provider: string
+  member_number: string
+  status: string
+  scheme: string | null
+  member_type: string | null
+  source: string | null
+  verified_at: string | null
+}
+
 export const PATIENT_SORTS = ['created_at', 'last_name', 'first_name', 'patient_no', 'date_of_birth'] as const
 export type PatientSort = (typeof PATIENT_SORTS)[number]
 
@@ -38,6 +57,17 @@ export interface Patient {
   next_of_kin: { name: string | null; phone: string | null; relationship: string | null }
   source: PatientSource
   has_portal_account: boolean
+  /** KYC fields (backend `082db88`). Optional so older payloads still type-check. */
+  identification?: { type: IdentificationType; number: string } | null
+  nationality?: string | null
+  county?: string | null
+  sub_county?: string | null
+  occupation?: string | null
+  marital_status?: MaritalStatus | null
+  registration_status?: RegistrationStatus
+  registered_at?: string | null
+  coverages?: Coverage[]
+  merged_into?: { id: string; patient_no: string }
   created_at: string | null
   updated_at: string | null
 }
