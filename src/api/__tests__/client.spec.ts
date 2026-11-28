@@ -37,6 +37,7 @@ describe('api client', () => {
     expect(kindForStatus(401)).toBe('unauthorized')
     expect(kindForStatus(403)).toBe('forbidden')
     expect(kindForStatus(404)).toBe('not_found')
+    expect(kindForStatus(409)).toBe('conflict')
     expect(kindForStatus(422)).toBe('validation')
     expect(kindForStatus(429)).toBe('rate_limited')
     expect(kindForStatus(503)).toBe('server')
@@ -94,6 +95,21 @@ describe('api client', () => {
     const err = (await request('/x', { method: 'POST', body: {} }).catch((e: unknown) => e)) as ApiError
     expect(err.kind).toBe('validation')
     expect(err.fieldErrors).toEqual({ email: ['The email field is required.'] })
+  })
+
+  it('keeps the pointers from a 409 conflict', async () => {
+    const body = JSON.stringify({
+      success: false,
+      message: 'A patient with the same first name, phone and date of birth is already registered.',
+      data: null,
+      meta: {},
+      errors: { existing_patient_id: ['01abc'], existing_patient_no: ['GNH-000123'] },
+    })
+    mockFetch(async () => new Response(body, { status: 409 }))
+    const err = (await request('/patients', { method: 'POST', body: {} }).catch((e: unknown) => e)) as ApiError
+    expect(err.kind).toBe('conflict')
+    expect(err.fieldErrors.existing_patient_id).toEqual(['01abc'])
+    expect(err.message).not.toContain('GNH')
   })
 
   it('returns a rate_limited error on 429', async () => {

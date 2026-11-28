@@ -15,7 +15,8 @@
     "users": "Akaunti za wafanyakazi",
     "auditLogs": "Kumbukumbu za ukaguzi",
     "account": "Akaunti yangu",
-    "roles": "Majukumu na ruhusa"
+    "roles": "Majukumu na ruhusa",
+    "patients": "Wagonjwa"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -28,7 +29,8 @@
       "users": "Unda na simamia akaunti za wafanyakazi, majukumu na hali.",
       "roles": "Tazama na rekebisha kile kila jukumu linaruhusiwa.",
       "auditLogs": "Kagua kuingia na mabadiliko.",
-      "account": "Badilisha nenosiri lako au toka kila mahali."
+      "account": "Badilisha nenosiri lako au toka kila mahali.",
+      "patients": "Tafuta, sajili na sasisha rekodi za wagonjwa."
     }
   },
   "notFound": {
@@ -80,7 +82,8 @@
     "server": "Hitilafu imetokea kwenye seva. Tafadhali jaribu tena.",
     "validation": "Baadhi ya sehemu zinahitaji kurekebishwa.",
     "rateLimited": "Majaribio mengi mno. Subiri dakika moja kisha ujaribu tena.",
-    "requestId": "Kumbukumbu: {id}"
+    "requestId": "Kumbukumbu: {id}",
+    "conflict": "Hili linakinzana na rekodi iliyopo."
   },
   "common": {
     "loading": "Inapakia…",
@@ -219,7 +222,18 @@
     },
     "subjects": {
       "user": "Akaunti",
-      "role": "Jukumu"
+      "role": "Jukumu",
+      "patient": "Rekodi ya mgonjwa",
+      "permission": "Ruhusa",
+      "appointment": "Miadi",
+      "appointment_fee": "Ada ya miadi",
+      "payment": "Malipo",
+      "department": "Idara",
+      "practitioner": "Mtaalamu",
+      "practitioner_schedule": "Ratiba",
+      "schedule_exception": "Mabadiliko ya ratiba",
+      "visit": "Ziara",
+      "patient_tag": "Kitambulisho cha mgonjwa"
     },
     "tags": {
       "auth": "Kuingia",
@@ -479,5 +493,114 @@
     "statusBadges": "Beji za hali",
     "steppers": "Hatua za maendeleo",
     "compact": "Fupi"
+  },
+  "patients": {
+    "listHeading": "Wagonjwa",
+    "listIntro": "Tafuta kabla ya kusajili, ili kila mgonjwa awe na rekodi moja.",
+    "register": "Sajili mgonjwa",
+    "registerHeading": "Sajili mgonjwa",
+    "editHeading": "Hariri mgonjwa",
+    "recordHeading": "Rekodi ya mgonjwa",
+    "registerSubmit": "Sajili mgonjwa",
+    "saveChanges": "Hifadhi mabadiliko",
+    "edit": "Hariri taarifa",
+    "searchLabel": "Tafuta wagonjwa",
+    "searchHint": "Jina la kwanza au la mwisho, simu, nambari ya GNH au kitambulisho cha taifa. Tafuta jina moja kwa wakati.",
+    "anyGender": "Wote",
+    "anySource": "Vyanzo vyote",
+    "sortLabel": "Panga kwa",
+    "sort": {
+      "created_at": "Tarehe ya usajili",
+      "last_name": "Jina la mwisho",
+      "first_name": "Jina la kwanza",
+      "patient_no": "Nambari ya mgonjwa",
+      "date_of_birth": "Tarehe ya kuzaliwa"
+    },
+    "empty": "Bado hakuna wagonjwa waliosajiliwa.",
+    "noMatch": "Hakuna mgonjwa anayelingana na utafutaji huu. Kagua tahajia, jaribu nambari ya simu, au sajili mgonjwa mpya.",
+    "total": "Wagonjwa {total}",
+    "columns": {
+      "sexAge": "Jinsia · umri",
+      "registered": "Amesajiliwa"
+    },
+    "fields": {
+      "patientNo": "Nambari ya mgonjwa",
+      "name": "Jina",
+      "firstName": "Jina la kwanza",
+      "lastName": "Jina la mwisho",
+      "otherNames": "Majina mengine",
+      "gender": "Jinsia",
+      "dateOfBirth": "Tarehe ya kuzaliwa",
+      "phone": "Simu",
+      "email": "Barua pepe",
+      "nationalId": "Kitambulisho cha taifa",
+      "address": "Anwani",
+      "nextOfKinName": "Jina",
+      "nextOfKinPhone": "Simu",
+      "nextOfKinRelationship": "Uhusiano",
+      "source": "Amesajiliwa kupitia",
+      "portalAccount": "Akaunti ya programu ya mgonjwa",
+      "updated": "Ilisasishwa mwisho"
+    },
+    "gender": {
+      "male": "Mwanaume",
+      "female": "Mwanamke",
+      "other": "Nyingine"
+    },
+    "genderNotRecorded": "Haijarekodiwa",
+    "source": {
+      "staff": "Wafanyakazi (mapokezi)",
+      "walk_in": "Aliyefika bila miadi",
+      "public": "Uhifadhi mtandaoni",
+      "patient_app": "Programu ya mgonjwa"
+    },
+    "sections": {
+      "identity": "Utambulisho",
+      "contact": "Mawasiliano",
+      "nextOfKin": "Ndugu wa karibu",
+      "record": "Rekodi"
+    },
+    "phoneHint": "Simu ya mkononi ya Kenya, mfano 0712 345 678.",
+    "dobWarning": "Weka tarehe ya kuzaliwa ikiwezekana. Bila hiyo mfumo hauwezi kukagua kama mgonjwa huyu tayari amesajiliwa.",
+    "requiredNote": "Sehemu zenye * ni za lazima.",
+    "duplicate": {
+      "heading": "Huenda mgonjwa huyu tayari amesajiliwa.",
+      "body": "Kuna mgonjwa mwenye jina la kwanza, simu na tarehe ya kuzaliwa sawa: {number}.",
+      "open": "Fungua rekodi iliyopo",
+      "different": "Ikiwa ni mtu tofauti, hakikisha taarifa na mgonjwa. Mfumo hauunganishi rekodi."
+    },
+    "backToList": "Rudi kwa wagonjwa",
+    "backToRecord": "Rudi kwenye rekodi ya mgonjwa",
+    "noNextOfKin": "Hakuna ndugu wa karibu aliyerekodiwa.",
+    "history": "Historia ya rekodi hii",
+    "show": "Onyesha",
+    "hide": "Ficha",
+    "yes": "Ndiyo",
+    "no": "Hapana",
+    "archive": {
+      "heading": "Hifadhi rekodi kando",
+      "button": "Hifadhi rekodi hii kando",
+      "confirm": "Hifadhi kando sasa",
+      "warning": "Hifadhi {number} kando? Itafichwa kwenye sajili lakini itabaki kwa ajili ya ukaguzi."
+    },
+    "banner": {
+      "label": "Mgonjwa",
+      "age": "miaka {age}",
+      "ageUnknown": "Umri haujulikani",
+      "sexUnknown": "Jinsia haijarekodiwa",
+      "dob": "Tarehe ya kuzaliwa",
+      "dobUnknown": "haijarekodiwa",
+      "token": "Ziara / tokeni"
+    },
+    "validation": {
+      "firstNameRequired": "Weka jina la kwanza.",
+      "lastNameRequired": "Weka jina la mwisho.",
+      "tooLong": "Hii ni ndefu mno.",
+      "dobFuture": "Tarehe ya kuzaliwa haiwezi kuwa ya baadaye.",
+      "dobTooOld": "Kagua tarehe ya kuzaliwa.",
+      "phoneRequired": "Weka nambari ya simu.",
+      "phoneInvalid": "Weka nambari ya simu ya mkononi ya Kenya, mfano 0712 345 678.",
+      "emailInvalid": "Weka barua pepe sahihi."
+    }
   }
 }

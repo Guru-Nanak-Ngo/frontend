@@ -17,6 +17,7 @@ export type ApiErrorKind =
   | 'forbidden'
   | 'not_found'
   | 'validation'
+  | 'conflict'
   | 'rate_limited'
   | 'client'
   | 'server'
@@ -28,6 +29,7 @@ export const apiErrorMessageKey: Record<ApiErrorKind, string> = {
   forbidden: 'errors.forbidden',
   not_found: 'errors.notFound',
   validation: 'errors.validation',
+  conflict: 'errors.conflict',
   rate_limited: 'errors.rateLimited',
   client: 'errors.server',
   server: 'errors.server',
@@ -40,7 +42,10 @@ export class ApiError extends Error {
   readonly status: number | null
   /** Correlation ID from the `X-Request-Id` header. Safe to show to staff. */
   readonly requestId: string | null
-  /** Field errors from a 422 response, keyed by field name. */
+  /**
+   * Details from a 422 (field errors) or 409 response. A 409 uses the same
+   * shape for pointers such as `existing_patient_id`.
+   */
   readonly fieldErrors: FieldErrors
 
   constructor(
@@ -62,6 +67,7 @@ export function kindForStatus(status: number): ApiErrorKind {
   if (status === 401) return 'unauthorized'
   if (status === 403) return 'forbidden'
   if (status === 404) return 'not_found'
+  if (status === 409) return 'conflict'
   if (status === 422) return 'validation'
   if (status === 429) return 'rate_limited'
   if (status >= 500) return 'server'
@@ -153,7 +159,8 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   if (!response.ok) {
     const kind = kindForStatus(response.status)
     if (kind === 'unauthorized') unauthorizedHandler?.()
-    const fieldErrors = kind === 'validation' ? ((await readEnvelope(response))?.errors ?? {}) : {}
+    const withDetails = kind === 'validation' || kind === 'conflict'
+    const fieldErrors = withDetails ? ((await readEnvelope(response))?.errors ?? {}) : {}
     throw new ApiError(kind, response.status, requestId, fieldErrors)
   }
 

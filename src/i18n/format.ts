@@ -9,3 +9,16 @@ export function formatDateTime(iso: string | null | undefined): string | null {
   if (Number.isNaN(date.getTime())) return null
   return new Intl.DateTimeFormat(intlLocale[locale.value], { dateStyle: 'medium', timeStyle: 'short' }).format(date)
 }
+
+/**
+ * A calendar date ("1990-04-12") in the user's language. Parsed as a local
+ * date, not UTC, so a date of birth never shifts by a day.
+ */
+export function formatDate(isoDate: string | null | undefined): string | null {
+  if (!isoDate) return null
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate)
+  if (!match) return null
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+  if (Number.isNaN(date.getTime())) return null
+  return new Intl.DateTimeFormat(intlLocale[locale.value], { dateStyle: 'medium' }).format(date)
+}

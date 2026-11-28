@@ -23,7 +23,22 @@ export type AuditEvent = (typeof AUDIT_EVENTS)[number]
 
 export const AUDIT_TAGS = ['auth', 'security', 'rbac', 'console'] as const
 
-export const AUDIT_SUBJECT_TYPES = ['user', 'role'] as const
+/** Record types the backend audits (its morph map, backend `2b2370d`). */
+export const AUDIT_SUBJECT_TYPES = [
+  'user',
+  'role',
+  'permission',
+  'patient',
+  'appointment',
+  'appointment_fee',
+  'payment',
+  'department',
+  'practitioner',
+  'practitioner_schedule',
+  'schedule_exception',
+  'visit',
+  'patient_tag',
+] as const
 export type AuditSubjectType = (typeof AUDIT_SUBJECT_TYPES)[number]
 
 export type AuditValues = Record<string, unknown> | null

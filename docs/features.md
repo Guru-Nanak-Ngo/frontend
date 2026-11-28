@@ -56,6 +56,22 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 - **Change password:** checks before sending (8+ characters, letters and numbers, different from the current one, confirmation matches). Production is stricter, and the server's message appears next to the field. You stay signed in here, and every other device is signed out. The password fields are cleared after every attempt.
 - **Sign out everywhere:** needs a confirm step. It signs out every device, including this one, then goes to sign in. If the call fails, you stay signed in and see the error, so you never believe other devices are signed out when they aren't.
 
+## Patients (`src/features/patients/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/patients` | `patients.view` | `GET /patients` (`q`, `gender`, `source`, `sort`, `direction`, `page`) |
+| `/patients/new` | `patients.create` | `POST /patients` |
+| `/patients/:id` | `patients.view` | `GET /patients/{id}`, `DELETE /patients/{id}` (archive, `patients.delete`) |
+| `/patients/:id/edit` | `patients.update` | `GET /patients/{id}`, `PATCH /patients/{id}` (changed fields only) |
+
+- **Register list:** search is focused on load (keyboard-first). It's debounced and matches first or last name, phone in any format, GNH number or national ID. The hint tells staff to search one name at a time, because the backend can't match a full name yet (Q18). Search terms stay in page state and never appear in this app's URLs. The API itself takes them in its query string (Q19). The empty result offers "Register patient".
+- **Register / edit form:** identity, contact, next of kin and source sections (`staff` or `walk_in`). Client checks mirror the backend: required names and phone, **Kenyan mobile** phones (`src/domain/phone.ts`, the same rule as the backend), date of birth not in the future, and lengths. Phones are sent normalised (`2547…`). A missing date of birth shows a warning, because the backend skips its duplicate check without one. Edit sends only changed fields. Unsaved-changes warning, and submit disabled while saving.
+- **Duplicates (flag, never merge):** when the backend refuses an exact duplicate (409), the form shows "This patient may already be registered", the existing GNH number and **Open existing record**. Nothing is merged or overwritten. Same-name patients with different details aren't flagged yet; that needs the backend (Q17, B2).
+- **Record page:** `PatientBanner` (name, sex, age, date of birth, GNH number) and contact, identity, next of kin and record details. The **national ID is masked** (`•••••678`) until staff press Show. "History of this record" opens the audit log filtered to the patient (`audit_logs.view`). **Archive** needs `patients.delete` and a confirm step.
+- `components/PatientBanner.vue`: the identity strip for clinical screens. It has an optional `token` (visit or queue). **Allergies and the name alert aren't shown, because the backend doesn't provide them yet (B15).** They will be added when it does, never made up.
+- The audit log now labels all backend record types (patient, appointment, payment, visit, patient tag…) and links patient entries to the record.
+
 ## Staff accounts (`src/features/admin-users/`)
 
 | Route | Permission | Endpoints |
@@ -117,6 +133,9 @@ Rules (in `userRules.ts`, with unit tests):
 | `src/api/client.ts` | Every backend call: envelope, token, typed errors |
 | `components/ApiErrorMessage.vue` | Translated error message plus request ID. Never shows response bodies |
 | `components/StatusBadge.vue` | Coloured status label. Pass translated text |
+| `components/PatientBanner.vue` | Patient identity strip: name, sex, age, DOB, GNH number, optional visit/token. See Patients |
+| `domain/phone.ts` | Kenyan mobile helpers (`normalizeKenyanPhone`, `formatKenyanPhone`), mirroring the backend's `PhoneNumber` |
+| `i18n/format.ts` → `formatDate` | Calendar dates (DOB) without time-zone shifts |
 | `domain/workflows.ts` | Visit, lab and theatre status lists, copied exactly from CLAUDE.md, plus display helpers (`statusTone`, `statusLabelKey`, `stepperModel`). **Display only:** what a user may do next comes from the API's `allowed_actions`, never from list order |
 | `components/WorkflowStatusBadge.vue` | `<WorkflowStatusBadge workflow="lab" :status="order.status" />`: translated label and colour. Finished = green, `rejected` = red, unknown = amber with the raw value, so backend changes get noticed |
 | `components/ProgressStepper.vue` | `<ProgressStepper workflow="visit" :status="visit.status" />`: where an item is up to. Visit inpatient statuses (`admitted` … `discharged`) show the inpatient path. `rejected` and unknown statuses show a message instead of guessed progress. `compact` prop for list rows. The current step is announced with `aria-current="step"` |

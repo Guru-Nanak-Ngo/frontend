@@ -138,6 +138,13 @@ function roleLabel(name: string): string {
 }
 
 const canOpenUsers = computed(() => auth.can('users.view'))
+const canOpenPatients = computed(() => auth.can('patients.view'))
+
+function subjectLabel(type: string): string {
+  const key = `audit.subjects.${type}`
+  const translated = t(key)
+  return translated === key ? type : translated
+}
 
 onBeforeUnmount(() => {
   controller?.abort()
@@ -245,10 +252,16 @@ onBeforeUnmount(() => {
                     >
                       {{ t('audit.subjects.user') }}
                     </RouterLink>
+                    <RouterLink
+                      v-else-if="entry.subject.type === 'patient' && canOpenPatients"
+                      :to="{ name: 'patient', params: { id: entry.subject.id } }"
+                    >
+                      {{ t('audit.subjects.patient') }}
+                    </RouterLink>
                     <span v-else-if="entry.subject.type === 'role'">
                       {{ t('audit.subjects.role') }}: {{ roleLabel(entry.subject.id) }}
                     </span>
-                    <span v-else>{{ entry.subject.type }}</span>
+                    <span v-else>{{ subjectLabel(entry.subject.type) }}</span>
                   </template>
                   <span v-else class="muted">{{ t('common.none') }}</span>
                 </td>

@@ -13,6 +13,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
+  { to: '/patients', labelKey: 'nav.patients', descriptionKey: 'home.tiles.patients', permission: 'patients.view', inMenu: true },
   { to: '/admin/users', labelKey: 'nav.users', descriptionKey: 'home.tiles.users', permission: 'users.view', inMenu: true },
   { to: '/admin/roles', labelKey: 'nav.roles', descriptionKey: 'home.tiles.roles', permission: 'roles.view', inMenu: true },
   {

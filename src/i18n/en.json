@@ -15,7 +15,8 @@
     "users": "Staff accounts",
     "auditLogs": "Audit log",
     "account": "My account",
-    "roles": "Roles and permissions"
+    "roles": "Roles and permissions",
+    "patients": "Patients"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -28,7 +29,8 @@
       "users": "Create and manage staff accounts, roles and status.",
       "roles": "See and adjust what each role may do.",
       "auditLogs": "Review sign-ins and changes.",
-      "account": "Change your password or sign out everywhere."
+      "account": "Change your password or sign out everywhere.",
+      "patients": "Search, register and update patient records."
     }
   },
   "notFound": {
@@ -80,7 +82,8 @@
     "server": "Something went wrong on the server. Please try again.",
     "validation": "Some fields need attention.",
     "rateLimited": "Too many attempts. Wait a minute and try again.",
-    "requestId": "Reference: {id}"
+    "requestId": "Reference: {id}",
+    "conflict": "This conflicts with an existing record."
   },
   "common": {
     "loading": "Loading…",
@@ -219,7 +222,18 @@
     },
     "subjects": {
       "user": "Account",
-      "role": "Role"
+      "role": "Role",
+      "patient": "Patient record",
+      "permission": "Permission",
+      "appointment": "Appointment",
+      "appointment_fee": "Appointment fee",
+      "payment": "Payment",
+      "department": "Department",
+      "practitioner": "Practitioner",
+      "practitioner_schedule": "Schedule",
+      "schedule_exception": "Schedule exception",
+      "visit": "Visit",
+      "patient_tag": "Patient tag"
     },
     "tags": {
       "auth": "Sign-in",
@@ -479,5 +493,114 @@
     "statusBadges": "Status badges",
     "steppers": "Progress steppers",
     "compact": "Compact"
+  },
+  "patients": {
+    "listHeading": "Patients",
+    "listIntro": "Search before registering, so each patient keeps one record.",
+    "register": "Register patient",
+    "registerHeading": "Register patient",
+    "editHeading": "Edit patient",
+    "recordHeading": "Patient record",
+    "registerSubmit": "Register patient",
+    "saveChanges": "Save changes",
+    "edit": "Edit details",
+    "searchLabel": "Search patients",
+    "searchHint": "First or last name, phone, GNH number or national ID. Search one name at a time.",
+    "anyGender": "All",
+    "anySource": "All sources",
+    "sortLabel": "Sort by",
+    "sort": {
+      "created_at": "Date registered",
+      "last_name": "Last name",
+      "first_name": "First name",
+      "patient_no": "Patient number",
+      "date_of_birth": "Date of birth"
+    },
+    "empty": "No patients registered yet.",
+    "noMatch": "No patients match this search. Check the spelling, try the phone number, or register a new patient.",
+    "total": "{total} patients",
+    "columns": {
+      "sexAge": "Sex · age",
+      "registered": "Registered"
+    },
+    "fields": {
+      "patientNo": "Patient number",
+      "name": "Name",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "otherNames": "Other names",
+      "gender": "Sex",
+      "dateOfBirth": "Date of birth",
+      "phone": "Phone",
+      "email": "Email",
+      "nationalId": "National ID",
+      "address": "Address",
+      "nextOfKinName": "Name",
+      "nextOfKinPhone": "Phone",
+      "nextOfKinRelationship": "Relationship",
+      "source": "Registered via",
+      "portalAccount": "Patient app account",
+      "updated": "Last updated"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    },
+    "genderNotRecorded": "Not recorded",
+    "source": {
+      "staff": "Staff (front office)",
+      "walk_in": "Walk-in",
+      "public": "Online booking",
+      "patient_app": "Patient app"
+    },
+    "sections": {
+      "identity": "Identity",
+      "contact": "Contact",
+      "nextOfKin": "Next of kin",
+      "record": "Record"
+    },
+    "phoneHint": "Kenyan mobile, e.g. 0712 345 678.",
+    "dobWarning": "Add the date of birth if you can. Without it the system cannot check whether this patient is already registered.",
+    "requiredNote": "Fields marked * are required.",
+    "duplicate": {
+      "heading": "This patient may already be registered.",
+      "body": "A patient with the same first name, phone and date of birth exists: {number}.",
+      "open": "Open existing record",
+      "different": "If this is a different person, check the details with the patient. The system does not merge records."
+    },
+    "backToList": "Back to patients",
+    "backToRecord": "Back to patient record",
+    "noNextOfKin": "No next of kin recorded.",
+    "history": "History of this record",
+    "show": "Show",
+    "hide": "Hide",
+    "yes": "Yes",
+    "no": "No",
+    "archive": {
+      "heading": "Archive record",
+      "button": "Archive this record",
+      "confirm": "Archive now",
+      "warning": "Archive {number}? It is hidden from the register but kept for the audit trail."
+    },
+    "banner": {
+      "label": "Patient",
+      "age": "{age} yrs",
+      "ageUnknown": "Age unknown",
+      "sexUnknown": "Sex not recorded",
+      "dob": "DOB",
+      "dobUnknown": "not recorded",
+      "token": "Visit / token"
+    },
+    "validation": {
+      "firstNameRequired": "Enter the first name.",
+      "lastNameRequired": "Enter the last name.",
+      "tooLong": "This is too long.",
+      "dobFuture": "The date of birth can't be in the future.",
+      "dobTooOld": "Check the date of birth.",
+      "phoneRequired": "Enter a phone number.",
+      "phoneInvalid": "Enter a Kenyan mobile number, e.g. 0712 345 678.",
+      "emailInvalid": "Enter a valid email address."
+    }
   }
 }

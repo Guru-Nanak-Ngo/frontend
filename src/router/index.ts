@@ -28,6 +28,32 @@ const router = createRouter({
       component: () => import('@/features/account/AccountView.vue'),
     },
     {
+      path: '/patients',
+      name: 'patients',
+      component: () => import('@/features/patients/PatientListView.vue'),
+      meta: { permission: 'patients.view' },
+    },
+    {
+      path: '/patients/new',
+      name: 'patient-new',
+      component: () => import('@/features/patients/PatientFormView.vue'),
+      meta: { permission: 'patients.create' },
+    },
+    {
+      path: '/patients/:id',
+      name: 'patient',
+      component: () => import('@/features/patients/PatientDetailView.vue'),
+      props: true,
+      meta: { permission: 'patients.view' },
+    },
+    {
+      path: '/patients/:id/edit',
+      name: 'patient-edit',
+      component: () => import('@/features/patients/PatientFormView.vue'),
+      props: true,
+      meta: { permission: 'patients.update' },
+    },
+    {
       path: '/admin/users',
       name: 'admin-users',
       component: () => import('@/features/admin-users/UserListView.vue'),
