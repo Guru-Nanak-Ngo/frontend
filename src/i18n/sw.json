@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "Mfumo wa Hospitali",
+    "skipToContent": "Ruka hadi maudhui makuu",
+    "language": "Lugha"
+  },
+  "home": {
+    "heading": "Karibu",
+    "intro": "Chagua sehemu kwenye menyu ili kuanza."
+  },
+  "notFound": {
+    "heading": "Ukurasa haupatikani",
+    "backHome": "Rudi mwanzo"
+  },
+  "errors": {
+    "network": "Imeshindwa kufikia seva. Angalia muunganisho na ujaribu tena.",
+    "forbidden": "Huna ruhusa ya kuona taarifa hii.",
+    "unauthorized": "Kipindi chako kimeisha. Tafadhali ingia tena.",
+    "notFound": "Kipengee ulichoomba hakikupatikana.",
+    "server": "Hitilafu imetokea kwenye seva. Tafadhali jaribu tena."
+  }
+}

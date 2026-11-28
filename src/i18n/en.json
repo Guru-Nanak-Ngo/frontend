@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "Hospital System",
+    "skipToContent": "Skip to main content",
+    "language": "Language"
+  },
+  "home": {
+    "heading": "Welcome",
+    "intro": "Choose a module from the menu to begin."
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "backHome": "Back to home"
+  },
+  "errors": {
+    "network": "Cannot reach the server. Check the connection and try again.",
+    "forbidden": "You do not have access to this information.",
+    "unauthorized": "Your session has ended. Please sign in again.",
+    "notFound": "The requested item was not found.",
+    "server": "Something went wrong on the server. Please try again."
+  }
+}
