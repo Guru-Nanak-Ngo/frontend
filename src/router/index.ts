@@ -48,6 +48,19 @@ const router = createRouter({
       meta: { permission: 'users.update' },
     },
     {
+      path: '/admin/roles',
+      name: 'admin-roles',
+      component: () => import('@/features/admin-roles/RoleListView.vue'),
+      meta: { permission: 'roles.view' },
+    },
+    {
+      path: '/admin/roles/:name',
+      name: 'admin-role',
+      component: () => import('@/features/admin-roles/RoleDetailView.vue'),
+      props: true,
+      meta: { permission: 'roles.view' },
+    },
+    {
       path: '/admin/audit-logs',
       name: 'admin-audit-logs',
       component: () => import('@/features/admin-audit-logs/AuditLogListView.vue'),

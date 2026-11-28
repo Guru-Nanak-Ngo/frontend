@@ -9,7 +9,8 @@
     "home": "Mwanzo",
     "users": "Akaunti za wafanyakazi",
     "auditLogs": "Kumbukumbu za ukaguzi",
-    "account": "Akaunti yangu"
+    "account": "Akaunti yangu",
+    "roles": "Majukumu na ruhusa"
   },
   "home": {
     "heading": "Karibu",
@@ -265,5 +266,85 @@
       "sameAsCurrent": "Nenosiri jipya lazima liwe tofauti na la sasa.",
       "mismatch": "Manenosiri mapya hayalingani."
     }
+  },
+  "permissions": {
+    "modules": {
+      "users": "Akaunti za wafanyakazi",
+      "roles": "Majukumu",
+      "patients": "Wagonjwa",
+      "appointments": "Miadi",
+      "medical_records": "Rekodi za matibabu",
+      "prescriptions": "Maagizo ya dawa",
+      "lab_orders": "Maagizo ya maabara",
+      "pharmacy": "Hifadhi ya dawa",
+      "billing": "Malipo",
+      "reports": "Ripoti",
+      "audit_logs": "Kumbukumbu za ukaguzi",
+      "settings": "Mipangilio",
+      "visits": "Ziara na foleni",
+      "vitals": "Vipimo muhimu",
+      "patient_links": "Huenda ni nakala",
+      "imaging": "Picha za uchunguzi",
+      "theatre": "Chumba cha upasuaji",
+      "inventory": "Hifadhi ya vifaa",
+      "shifts": "Zamu na mbadala",
+      "doctors": "Madaktari",
+      "feedback": "Maoni ya wagonjwa"
+    },
+    "actions": {
+      "view": "Tazama",
+      "create": "Unda",
+      "update": "Hariri",
+      "delete": "Futa",
+      "suspend": "Simamisha",
+      "assign_roles": "Toa majukumu",
+      "view_own": "Tazama zako",
+      "update_own": "Hariri zako",
+      "create_own": "Unda zako",
+      "cancel": "Ghairi",
+      "cancel_own": "Ghairi zako",
+      "dispense": "Toa dawa",
+      "record_results": "Rekodi matokeo",
+      "refund": "Rudisha pesa",
+      "export": "Hamisha",
+      "request": "Omba",
+      "schedule": "Panga ratiba",
+      "confirm_cover": "Thibitisha mbadala"
+    }
+  },
+  "rolesAdmin": {
+    "heading": "Majukumu na ruhusa",
+    "intro": "Kile kila jukumu linaruhusiwa kufanya. Seva hukagua kila ruhusa; skrini hii inaonyesha na kuhariri tu.",
+    "columns": {
+      "role": "Jukumu",
+      "description": "Maelezo",
+      "users": "Watumiaji",
+      "permissions": "Ruhusa",
+      "type": "Aina",
+      "permission": "Ruhusa"
+    },
+    "system": "Jukumu la mfumo",
+    "custom": "Jukumu maalum",
+    "matrixHeading": "Ruhusa zote kwa kila jukumu",
+    "matrixIntro": "Alama ya tiki inamaanisha jukumu lina ruhusa hiyo.",
+    "granted": "Imetolewa",
+    "notGranted": "Haijatolewa",
+    "backToList": "Rudi kwenye majukumu na ruhusa",
+    "usersWithRole": "Watumiaji {count} wana jukumu hili.",
+    "blocked": {
+      "noPermission": "Unaweza kutazama jukumu hili lakini huwezi kulibadilisha.",
+      "superAdminRole": "Msimamizi mkuu wa mfumo pekee ndiye anayeweza kubadilisha jukumu la msimamizi mkuu."
+    },
+    "systemWarning": "Hili ni jukumu la mfumo. Mabadiliko yanayofanywa hapa yanarudishwa kwenye mpangilio uliokubaliwa wakati wa sasisho lijalo la mfumo. Waombe timu ya backend wafanye mabadiliko ya kudumu kwenye config/rbac.php.",
+    "otherPermissions": "Ruhusa nyingine za jukumu hili:",
+    "blockingIntro": "Huwezi kuhifadhi wakati jukumu lina ruhusa ambazo wewe mwenyewe huna. Ziondoe, au muulize msimamizi mkuu wa mfumo:",
+    "review": "Kagua mabadiliko",
+    "discard": "Tupa mabadiliko",
+    "confirmHeading": "Thibitisha mabadiliko ya ruhusa",
+    "adding": "Zinaongezwa",
+    "removing": "Zinaondolewa",
+    "confirmEffect": "Hii inaathiri watumiaji {count} kuanzia hatua yao inayofuata.",
+    "confirm": "Hifadhi ruhusa",
+    "saved": "Ruhusa za jukumu zimesasishwa."
   }
 }

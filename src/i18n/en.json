@@ -9,7 +9,8 @@
     "home": "Home",
     "users": "Staff accounts",
     "auditLogs": "Audit log",
-    "account": "My account"
+    "account": "My account",
+    "roles": "Roles and permissions"
   },
   "home": {
     "heading": "Welcome",
@@ -265,5 +266,85 @@
       "sameAsCurrent": "The new password must be different from the current one.",
       "mismatch": "The new passwords do not match."
     }
+  },
+  "permissions": {
+    "modules": {
+      "users": "Staff accounts",
+      "roles": "Roles",
+      "patients": "Patients",
+      "appointments": "Appointments",
+      "medical_records": "Medical records",
+      "prescriptions": "Prescriptions",
+      "lab_orders": "Lab orders",
+      "pharmacy": "Pharmacy stock",
+      "billing": "Billing",
+      "reports": "Reports",
+      "audit_logs": "Audit log",
+      "settings": "Settings",
+      "visits": "Visits and queue",
+      "vitals": "Vitals",
+      "patient_links": "Possible duplicates",
+      "imaging": "Imaging",
+      "theatre": "Theatre",
+      "inventory": "Inventory",
+      "shifts": "Shifts and cover",
+      "doctors": "Doctors",
+      "feedback": "Patient feedback"
+    },
+    "actions": {
+      "view": "View",
+      "create": "Create",
+      "update": "Edit",
+      "delete": "Delete",
+      "suspend": "Suspend",
+      "assign_roles": "Assign roles",
+      "view_own": "View own",
+      "update_own": "Edit own",
+      "create_own": "Create own",
+      "cancel": "Cancel",
+      "cancel_own": "Cancel own",
+      "dispense": "Dispense",
+      "record_results": "Record results",
+      "refund": "Refund",
+      "export": "Export",
+      "request": "Request",
+      "schedule": "Schedule",
+      "confirm_cover": "Confirm cover"
+    }
+  },
+  "rolesAdmin": {
+    "heading": "Roles and permissions",
+    "intro": "What each role is allowed to do. The server checks every permission; this screen only shows and edits them.",
+    "columns": {
+      "role": "Role",
+      "description": "Description",
+      "users": "Users",
+      "permissions": "Permissions",
+      "type": "Type",
+      "permission": "Permission"
+    },
+    "system": "System role",
+    "custom": "Custom role",
+    "matrixHeading": "All permissions by role",
+    "matrixIntro": "A tick means the role has the permission.",
+    "granted": "Granted",
+    "notGranted": "Not granted",
+    "backToList": "Back to roles and permissions",
+    "usersWithRole": "{count} users have this role.",
+    "blocked": {
+      "noPermission": "You can view this role but not change it.",
+      "superAdminRole": "Only a super administrator can change the super administrator role."
+    },
+    "systemWarning": "This is a system role. Changes made here are reset to the agreed configuration on the next system update. Ask the backend team to make permanent changes in config/rbac.php.",
+    "otherPermissions": "Other permissions on this role:",
+    "blockingIntro": "You can't save while the role has permissions you don't hold yourself. Remove these, or ask a super administrator:",
+    "review": "Review changes",
+    "discard": "Discard changes",
+    "confirmHeading": "Confirm permission changes",
+    "adding": "Adding",
+    "removing": "Removing",
+    "confirmEffect": "This affects {count} users from their next action.",
+    "confirm": "Save permissions",
+    "saved": "Role permissions updated."
   }
 }

@@ -49,6 +49,23 @@ Rules (in `userRules.ts`, with unit tests):
 - The form warns before you leave with unsaved changes. Submit is disabled while saving.
 - Search and filters stay in page state, not in the URL.
 
+## Roles and permissions (`src/features/admin-roles/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/admin/roles` | `roles.view` | `GET /roles`, `GET /roles/matrix` |
+| `/admin/roles/:name` | `roles.view` (editing needs `roles.update`) | `GET /roles/{name}`, `GET /roles/matrix`, `PUT /roles/{name}/permissions` |
+
+- The overview lists every role (users, permission count, system or custom) and a full role × permission table.
+- The editor groups permissions by module. Saving takes two steps: **Review changes** shows exactly what is added and removed and how many users are affected, then **Save permissions**.
+- Rules (in `roleRules.ts`, mirroring the backend policy):
+  - Only a super admin can edit the `super_admin` role.
+  - You can't add a permission you don't hold yourself. Those checkboxes are disabled.
+  - The backend refuses a save if the role keeps **any** permission you don't hold (Q14). The screen lists them, and you can remove them or ask a super admin.
+- Editing a **system** role shows a warning: `rbac:sync` resets system roles on every backend release, so lasting changes belong in the backend's `config/rbac.php`.
+- Permission names show as translated "Module: Action" labels. Unknown modules or actions fall back to the raw name.
+- Warns before you leave with unsaved changes.
+
 ## Audit log (`src/features/admin-audit-logs/`)
 
 | Route | Permission | Endpoints |
