@@ -23,7 +23,7 @@ npm run dev
 | `npm run lint` | oxlint + ESLint (auto-fix) |
 | `npm run test:unit` | Vitest |
 
-Deployment: `Procfile` (`web: npx serve -s dist -l $PORT`). See [`docs/deployment.md`](docs/deployment.md).
+Deployment: `Procfile` (`web: node server.mjs`) serves `dist/` and forwards `/api` to the backend (`API_TARGET`), so no CORS is needed. See [`docs/deployment.md`](docs/deployment.md).
 
 ## Layout
 

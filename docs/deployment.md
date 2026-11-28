@@ -1,78 +1,71 @@
 # Deployment
 
-The front end is a static single-page app. The build (`npm run build`) writes it to `dist/`. In production, `serve` hosts it, as defined in the `Procfile`:
+The front end is a static single-page app built into `dist/` (`npm run build`). In production, **`server.mjs`** serves it **and forwards `/api` to the backend**, so the browser only ever talks to the front end's own address:
 
 ```
-web: npx serve -s dist -l $PORT
+web: node server.mjs
 ```
 
-- `serve` is a pinned dependency in `package.json`, so `npx` uses the installed copy. Nothing is downloaded at start-up, which suits the closed network.
-- `-s` (single-page mode) answers every unknown path with `index.html`, so deep links like `/admin/users/01jd…` work after a reload.
-- `-l $PORT` listens on the port the platform assigns.
+```
+browser ──► nanak-web.techlup.co.ke
+              ├─ /api/*  ──► API_TARGET (default https://nanak-api.techlup.co.ke)
+              └─ /*      ──► dist/ (the app; unknown paths get index.html for deep links)
+```
 
-## Heroku-style platforms (Heroku, Dokku, Render)
+- **No CORS needed and no backend change needed:** the browser never calls the API host directly.
+- `server.mjs` uses only Node built-ins, with no dependencies (closed-network friendly). It sets `X-Forwarded-For/Proto/Host` for the backend, which trusts its proxy. It adds `X-Content-Type-Options`, `X-Frame-Options: DENY` and `Referrer-Policy: no-referrer`. Hashed `/assets/*` are cached for a year and `index.html` is never cached. If the backend can't be reached, it answers with a JSON `502`.
+- **Logs** show only method, path and status. Never query strings (search terms can be patient names) or bodies.
+- Tests: `src/__tests__/server.spec.ts`.
 
-The Node buildpack runs `npm install`, then `npm run build` (type-check and Vite build), then starts the `web` process.
+## Settings (Heroku-style platforms: Dokku, Heroku, Render)
 
-| Setting | Value | When it's used |
+The Node buildpack runs `npm install` and `npm run build`, then starts `web`.
+
+| Setting | Value | Notes |
 | --- | --- | --- |
-| Node version | from `engines` in `package.json` (`^22.18.0 \|\| >=24.12.0`) | build |
-| `VITE_API_BASE_URL` | the backend's full API URL, e.g. `https://<backend-host>/api/v1` | **build time**: Vite bakes it into the bundle |
+| `API_TARGET` | backend origin, e.g. `https://nanak-api.techlup.co.ke` | **Run time.** Optional: this is the default. Set it to point at another backend (staging, or the hospital's closed-network server) |
 | `PORT` | set by the platform | run time |
+| `VITE_API_BASE_URL` | **leave unset** (default `/api/v1`) | Build time. **Do not set it to the API's full URL in production**: the browser would then bypass the proxy and fail on CORS |
+| Node version | from `engines` in `package.json` | build |
 
-`DEV_API_TARGET` is for the local dev proxy only, and isn't used here.
+`DEV_API_TARGET` is for the local Vite dev server only.
 
 ## Current production (checked 2026-11-29)
 
 | | Address |
 | --- | --- |
 | Front end | `https://nanak-web.techlup.co.ke` |
-| Backend API | `https://nanak-api.techlup.co.ke/api/v1` (TLS certificate now valid) |
+| Backend API | `https://nanak-api.techlup.co.ke/api/v1` (TLS certificate valid) |
 
-**Sign-in fails in production because of two settings.** Both are configuration, not code:
+**Production sign-in failed** because the old setup (`npx serve`) only served files: login went to the front end's own server, and the backend's CORS only allowed `http://localhost:5173`. Since `server.mjs`, **a normal redeploy from `main` fixes it**, with no settings to change:
 
-1. **Front end built without `VITE_API_BASE_URL`.** The bundle calls `/api/v1` on its own host, and `serve` answers with the app's HTML page. Since this change the app says "not connected to the hospital server" instead of a vague error. Fix on the front-end app, then **rebuild**, because Vite bakes the value in at build time:
-   ```bash
-   dokku config:set <frontend-app> VITE_API_BASE_URL=https://nanak-api.techlup.co.ke/api/v1
-   dokku ps:rebuild <frontend-app>        # or push again to trigger a new build
-   ```
-   The deployed bundle was also older than `main` (no patients or reception screens), so a fresh deploy from `main` is needed anyway.
-2. **Backend CORS only allows `http://localhost:5173`.** Browsers block calls from `https://nanak-web.techlup.co.ke` until the backend allows that origin. This is the **backend team's** setting (team-requests B10). Laravel caches its config at release, so rebuild after setting it:
-   ```bash
-   dokku config:set <backend-app> CORS_ALLOWED_ORIGINS=https://nanak-web.techlup.co.ke,http://localhost:5173
-   dokku ps:rebuild <backend-app>
-   ```
+```bash
+# Dokku example: if a VITE_API_BASE_URL was set earlier, remove it, then deploy main.
+dokku config:unset <frontend-app> VITE_API_BASE_URL
+git push dokku main            # or: dokku ps:rebuild <frontend-app>
+```
 
-Check afterwards: open `https://nanak-web.techlup.co.ke`, sign in, and in the browser's network tab, login should go to `nanak-api.techlup.co.ke` and return `200`.
+Check afterwards: sign in at `https://nanak-web.techlup.co.ke`. In the browser's network tab, login goes to `nanak-web.techlup.co.ke/api/v1/auth/login` and returns `200`.
 
 > The demo logins (password `password`) work on the production API. Don't enter real patient data until the backend turns demo data off (team-requests **B16**).
 
-## Talking to the backend
+## Closed network
 
-`serve` only serves files. Unlike the Vite dev server, it **does not proxy `/api`**. Choose one setup:
-
-1. **Separate hosts (simplest on Heroku-style platforms).**
-   - Set `VITE_API_BASE_URL` to the backend's full URL before building.
-   - The backend must allow the front end's origin: set `FRONTEND_URL` or `CORS_ALLOWED_ORIGINS` in the **backend's** environment (owned by the backend team).
-2. **Same origin (preferred for the hospital's closed network).**
-   - Put a reverse proxy (e.g. nginx) in front of both. It sends `/api/` to the backend and everything else to this app.
-   - Keep `VITE_API_BASE_URL=/api/v1`. No CORS is needed.
-   - This is open question Q4 in [open-questions.md](open-questions.md).
+On the hospital network, run the same `node server.mjs` behind the hospital's reverse proxy or on its own host, with `API_TARGET` set to the internal backend address. Nothing in the bundle calls the internet.
 
 ## Before going live
 
 - **Backend demo data:** since backend `455c7e7`, every deploy seeds test data and resets demo logins (password `password`), production included, unless the backend sets `SEED_DEMO_DATA=false`. Never point the live front end at a backend with demo logins enabled (team-requests B16).
 
-- The backend's hosted URL (`nanak-api.techlup.co.ke`) served a TLS certificate for a different name on 2026-11-28. Browsers will refuse API calls until that is fixed.
-- Serve over HTTPS only. The session token sits in `sessionStorage` and is sent in the `Authorization` header.
+- Serve over HTTPS only (TLS ends at the platform's proxy in front of `server.mjs`). The session token sits in `sessionStorage` and is sent in the `Authorization` header.
 - Check that the built bundle makes no outside calls: `grep -rhoE "https?://[^\"' ]+" dist | sort -u` should list only the backend URL (if set) and harmless namespace strings (w3.org, vuejs.org).
-- Security headers (CSP, `X-Frame-Options`, cache rules for `index.html` versus hashed assets) are not configured yet. They could be added with a `serve.json` file; this needs an owner.
+- A Content-Security-Policy is not set yet (the other security headers and cache rules are, in `server.mjs`). It needs an owner and testing.
 
 ## Run the production build locally
 
 ```bash
 npm run build
-PORT=5199 npx serve -s dist -l $PORT    # http://localhost:5199
+PORT=5199 API_TARGET=http://localhost:8000 node server.mjs    # http://localhost:5199
 ```
 
-The local build calls `/api/v1` on its own origin, so API calls only work behind a proxy. For day-to-day work, use `npm run dev` (see [getting-started.md](getting-started.md)).
+Leave out `API_TARGET` to use the production API. For day-to-day work, use `npm run dev` (see [getting-started.md](getting-started.md)).

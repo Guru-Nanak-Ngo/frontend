@@ -11,7 +11,7 @@ Last checked against backend commit `455c7e7` (2026-11-29). What we're asking th
 
 ## Conventions (live)
 
-**Base URL:** `<host>/api/v1`. Breaking changes will ship as `/api/v2`.
+**Base URL:** `<host>/api/v1`. Breaking changes will ship as `/api/v2`. The browser always calls `/api/v1` on the front end's own origin. The Vite dev proxy (development) or `server.mjs` (production) forwards it to the backend.
 
 | Environment | Backend base URL (from `backend/docs/README.md`) |
 | --- | --- |
