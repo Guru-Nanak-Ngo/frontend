@@ -35,6 +35,8 @@ const error = ref<unknown>(null)
 const confirmed = ref<boolean | null>(null)
 const replacing = ref(false)
 const scanner = ref<InstanceType<typeof QrScanInput> | null>(null)
+/** Replacing is a front-office task: needs card management as well as assignment. */
+const canReplace = computed(() => auth.can('tags.assign') && auth.can('tags.manage'))
 
 const state = computed(() => (result.value ? cardStateFromTag(result.value.tag.status) : null))
 const opensRecord = computed(() => (result.value ? canOpenRecord(result.value) : false))
@@ -189,8 +191,8 @@ function onReplaced(): void {
               </div>
             </template>
 
-            <!-- Front office: replace a card, after the identity check either way -->
-            <template v-if="confirmed !== null && auth.can('tags.assign')">
+            <!-- Front office only (tags.manage + tags.assign): replace, after the identity check either way -->
+            <template v-if="confirmed !== null && canReplace">
               <button v-if="!replacing" type="button" class="secondary replace" @click="replacing = true">
                 {{ t('cards.replace.open') }}
               </button>

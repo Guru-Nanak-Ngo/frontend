@@ -13,6 +13,8 @@ import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
 import SlotPicker from '@/components/SlotPicker.vue'
+import PatientCardSection from '@/components/PatientCardSection.vue'
+import type { CardState } from '@/domain/cards'
 import { APPOINTMENT_ACTIONS, needsRegistration, supportedActions, unsupportedActions } from '@/domain/appointments'
 import { formatKenyanPhone } from '@/domain/phone'
 import { t } from '@/i18n'
@@ -46,6 +48,8 @@ const reloadKey = ref(0)
 const actions = computed(() => supportedActions(appointment.value?.allowed_actions ?? []))
 const notYetSupported = computed(() => unsupportedActions(appointment.value?.allowed_actions ?? []))
 const spec = computed(() => (pending.value ? APPOINTMENT_ACTIONS[pending.value] : null))
+const card = ref<{ code: string; state: CardState } | null>(null)
+const visitOpen = computed(() => ['checked_in', 'in_progress'].includes(appointment.value?.status.value ?? ''))
 const timeline = computed(() => [...(appointment.value?.timeline ?? [])].reverse())
 
 async function load(): Promise<void> {
@@ -185,6 +189,7 @@ function statusLabel(value: string | null): string {
         v-if="appointment.patient"
         :patient="appointment.patient"
         :token="appointment.queue_number !== null ? t('appointments.queueToken', { n: appointment.queue_number }) : null"
+        :card="card"
       />
 
       <div class="page-head">
@@ -265,6 +270,14 @@ function statusLabel(value: string | null): string {
           <button type="button" class="secondary" :disabled="saving" @click="pending = null">{{ t('common.cancel') }}</button>
         </div>
       </form>
+
+      <PatientCardSection
+        v-if="visitOpen && appointment.patient && auth.can('visits.view')"
+        :key="appointment.status.value"
+        :patient-id="appointment.patient.id"
+        :patient-name="appointment.patient.full_name"
+        @card="card = $event"
+      />
 
       <div class="sections">
         <section aria-labelledby="booking-heading">

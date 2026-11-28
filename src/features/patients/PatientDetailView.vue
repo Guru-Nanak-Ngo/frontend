@@ -5,6 +5,8 @@ import { RouterLink, useRouter } from 'vue-router'
 import { archivePatient, getPatient, type Patient } from '@/api/patients'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
+import PatientCardSection from '@/components/PatientCardSection.vue'
+import type { CardState } from '@/domain/cards'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { formatKenyanPhone } from '@/domain/phone'
 import { t } from '@/i18n'
@@ -25,6 +27,7 @@ const showNationalId = ref(false)
 const confirmingArchive = ref(false)
 const archiving = ref(false)
 const archiveError = ref<unknown>(null)
+const card = ref<{ code: string; state: CardState } | null>(null)
 
 /** The ID document number (new `identification`, or legacy `national_id`). */
 const idNumber = computed(() => patient.value?.identification?.number ?? patient.value?.national_id ?? null)
@@ -85,7 +88,7 @@ async function confirmArchive(): Promise<void> {
     </ApiErrorMessage>
 
     <template v-else-if="patient">
-      <PatientBanner :patient="patient" />
+      <PatientBanner :patient="patient" :card="card" />
 
       <div class="page-head">
         <div>
@@ -197,6 +200,13 @@ async function confirmArchive(): Promise<void> {
           </p>
         </section>
       </div>
+
+      <PatientCardSection
+        v-if="auth.can('visits.view')"
+        :patient-id="patient.id"
+        :patient-name="patient.full_name"
+        @card="card = $event"
+      />
 
       <section v-if="auth.can('patients.delete')" class="danger-zone" aria-labelledby="archive-heading">
         <h2 id="archive-heading">{{ t('patients.archive.heading') }}</h2>

@@ -949,6 +949,10 @@
       "done": "Card {code} linked to {name}.",
       "current": "Current card",
       "none": "No card linked to the current visit."
+    },
+    "discharge": {
+      "collect": "Visit closed {time}. The card is no longer linked: collect it from the patient.",
+      "noVisit": "No open visit. A card can be linked after check-in."
     }
   }
 }

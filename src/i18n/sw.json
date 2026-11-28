@@ -949,6 +949,10 @@
       "done": "Kadi {code} imeunganishwa na {name}.",
       "current": "Kadi ya sasa",
       "none": "Hakuna kadi iliyounganishwa na ziara ya sasa."
+    },
+    "discharge": {
+      "collect": "Ziara ilifungwa {time}. Kadi haijaunganishwa tena: ichukue kutoka kwa mgonjwa.",
+      "noVisit": "Hakuna ziara iliyo wazi. Kadi inaweza kuunganishwa baada ya kumpokea mgonjwa."
     }
   }
 }
