@@ -39,5 +39,7 @@ src/
   styles/       tokens.css (design tokens, placeholders) and base.css
 ```
 
+Camera QR scanning uses `qr-scanner` (MIT), bundled and lazy-loaded.
+
 The built app is fully self-contained: no CDN links, external fonts or
 outside runtime calls.

@@ -56,6 +56,40 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 - **Change password:** checks before sending (8+ characters, letters and numbers, different from the current one, confirmation matches). Production is stricter, and the server's message appears next to the field. You stay signed in here, and every other device is signed out. The password fields are cleared after every attempt.
 - **Sign out everywhere:** needs a confirm step. It signs out every device, including this one, then goes to sign in. If the call fails, you stay signed in and see the error, so you never believe other devices are signed out when they aren't.
 
+## Pass cards (scan, link, replace)
+
+Pre-printed patient cards (QR, optionally RFID) identify the patient at every station from check-in to checkout. The backend owns card state. The front end only shows what it returns. Built on the backend's **patient tags** API (see [api-contract.md](api-contract.md) → Pass cards).
+
+| Where | Who | Endpoints |
+| --- | --- | --- |
+| **Scan card** button in the header, the same dialog on every screen and station | `tags.scan` (receptionist, nurse, doctor, lab, pharmacy, admin) | `POST /tags/scan` `{ value, purpose }` |
+| **Pass card** section on the patient record, and on the appointment page once checked in or in consultation | `visits.view` to see; `tags.assign` to link; **front office** (`tags.assign` + `tags.manage`) to replace | `GET /patients/{id}/visits`, `POST /tags/pair`, `POST /tags/{id}/lost`, `POST /tags/{id}/retire` |
+
+- **`QrScanInput`:**
+  - **USB or keyboard-wedge scanners** type the code and press Enter;
+  - **manual entry** of the printed card number (Enter or **Look up**);
+  - **camera** via `qr-scanner`, bundled and loaded only when the camera is opened, so it works offline.
+
+  It emits one value per scan and ignores repeats within 1.5 s. Feedback (reading, read, invalid, no camera, camera refused) is announced to screen readers. Everything works from the keyboard. Values are opaque: never parsed, logged or put in URLs (scans are POSTs).
+- **`ScanResultDialog`** (with `CardStatusBadge` and `PatientBanner`):
+  - **active** (backend `assigned` with a patient): banner with the card, then **staff must confirm name and date of birth with the patient**. Links into the record and today's appointments appear only after **Yes, name and date of birth match**. **No, they don't match** blocks and sends the patient to front office.
+  - **unassigned** (`available`): "Card not linked. Send the patient to front office." Nothing opens.
+  - **void** (`lost` or `retired`): a blocking red state with the backend's reason. Nothing opens.
+  - **expired:** a blocking red state, "Card expired, patient discharged <date>. Do not use." Ready for when the backend adds the state (B19). Nothing opens.
+  - **not found** (404), **no permission** (403), **network:** a clear message. Nothing opens.
+  - The scan `purpose` sent for the audit log follows the user's station (front office, triage, consultation, lab sample, medication, ward).
+- **Link card:** scans the card first. Cards that are **active, expired or void are refused** before any pairing. An unassigned card is paired with the patient's **open visit**. There are clear messages if the patient already has a card (use Replace) or isn't checked in yet.
+- **Replace card** (front office only): the reason (lost or damaged, plus text) is required. The order is safe: check the new card is unused → link it with `replace: true` → then void the old card (`/lost`, or `/retire` if damaged). A failure never leaves the patient without a working card.
+- **Discharge:** after a checkout in the last 24 hours, the patient record says "Visit closed … collect the card from the patient".
+
+**Assumptions and limits (until backend B19):**
+1. **Linking happens after check-in,** not straight after registration, because the backend pairs cards to an **open visit**, which check-in opens.
+2. **Cards are reused by the backend:** checkout returns a card to `available`. So a discharged patient's card scans as "not linked", not "expired", and front office could pair it again. The non-reusable `expired` state is proposed (B19).
+3. **No `CardExpired` push:** screens show the change on their next load. There's no live update.
+4. **The identity confirmation is enforced in the UI but not logged separately.** The scan itself is audited (`viewed`, with `purpose`). A confirmation endpoint is proposed (B19).
+5. **The QR value equals the printed card number** (`GNH-TAG-…`) in the backend today. The front end treats both as opaque. A separate opaque token is proposed (B19).
+6. **Nurses can link cards** (the backend gives them `tags.assign`) but **can't replace** them; replacing needs `tags.manage`.
+
 ## Registration (`src/features/registration/`)
 
 Patients booked online or in the app arrive with a **provisional** record. Reception registers them (KYC) before check-in; the backend blocks check-in until then.
@@ -196,6 +230,8 @@ Rules (in `userRules.ts`, with unit tests):
 | `src/api/client.ts` | Every backend call: envelope, token, typed errors |
 | `components/ApiErrorMessage.vue` | Translated error message plus request ID. Never shows response bodies |
 | `components/StatusBadge.vue` | Coloured status label. Pass translated text |
+| `components/QrScanInput.vue` | Card input: scanner (Enter), typed card number, camera (`qr-scanner`, lazy). Emits `scan` once per value |
+| `components/ScanResultDialog.vue`, `CardStatusBadge.vue`, `LinkCardPanel.vue`, `ReplaceCardPanel.vue`, `PatientCardSection.vue` | Pass cards, see above. `domain/cards.ts` maps backend tag status to card state and decides when a record may open |
 | `components/PatientBanner.vue` | Patient identity strip: name, sex, age, DOB, GNH number, optional visit/token. See Patients |
 | `domain/appointments.ts` | Backend appointment statuses, tones, and how each `allowed_actions` entry maps to an endpoint (`check_in` → `check-in`, …). Display and wiring only, never transition rules |
 | `components/SlotPicker.vue` | `v-model` slot start from `GET /availability` for a department ("any doctor", shows places left) or a doctor. One week at a time, never before today (Nairobi). `reload-key` forces a refresh after a 409 |
