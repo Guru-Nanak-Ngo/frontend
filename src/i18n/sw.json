@@ -875,5 +875,30 @@
       "kinNameRequired": "Weka jina la ndugu wa karibu.",
       "kinPhoneRequired": "Weka simu ya ndugu wa karibu."
     }
+  },
+  "cards": {
+    "label": "Kadi",
+    "scanLabel": "Changanua kadi au andika nambari ya kadi",
+    "lookUp": "Tafuta",
+    "useCamera": "Tumia kamera",
+    "stopCamera": "Zima kamera",
+    "cameraLabel": "Mwonekano wa kamera wa kuchanganua kadi",
+    "scanHint": "Changanua kwa skana au kamera, au andika nambari iliyochapishwa kwenye kadi kisha ubonyeze Enter.",
+    "state": {
+      "unassigned": "Haijaunganishwa",
+      "active": "Inatumika",
+      "expired": "Imeisha muda",
+      "void": "Imebatilishwa"
+    },
+    "status": {
+      "looking": "Inatafuta kadi…",
+      "starting": "Inawasha kamera…",
+      "scanning": "Elekeza kamera kwenye msimbo wa QR wa kadi.",
+      "read": "Kadi imesomwa.",
+      "invalid": "Hii haionekani kama nambari ya kadi. Ikague kisha ujaribu tena.",
+      "no_camera": "Hakuna kamera iliyopatikana. Tumia skana au andika nambari ya kadi.",
+      "denied": "Ruhusa ya kamera imekataliwa. Tumia skana au andika nambari ya kadi.",
+      "camera_error": "Kamera imeshindwa kuwaka. Tumia skana au andika nambari ya kadi."
+    }
   }
 }

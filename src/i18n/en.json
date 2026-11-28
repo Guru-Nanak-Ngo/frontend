@@ -875,5 +875,30 @@
       "kinNameRequired": "Enter the next of kin's name.",
       "kinPhoneRequired": "Enter the next of kin's phone."
     }
+  },
+  "cards": {
+    "label": "Card",
+    "scanLabel": "Scan card or type card number",
+    "lookUp": "Look up",
+    "useCamera": "Use camera",
+    "stopCamera": "Stop camera",
+    "cameraLabel": "Camera view for scanning the card",
+    "scanHint": "Scan with the scanner or camera, or type the number printed on the card and press Enter.",
+    "state": {
+      "unassigned": "Not linked",
+      "active": "Active",
+      "expired": "Expired",
+      "void": "Void"
+    },
+    "status": {
+      "looking": "Looking up the card…",
+      "starting": "Starting the camera…",
+      "scanning": "Point the camera at the card's QR code.",
+      "read": "Card read.",
+      "invalid": "That doesn't look like a card number. Check it and try again.",
+      "no_camera": "No camera found. Use the scanner or type the card number.",
+      "denied": "Camera access was refused. Use the scanner or type the card number.",
+      "camera_error": "The camera could not start. Use the scanner or type the card number."
+    }
   }
 }

@@ -6,6 +6,8 @@
  * patient object yet (team-requests B15), so they aren't shown; never invent them.
  */
 import { computed } from 'vue'
+import CardStatusBadge from '@/components/CardStatusBadge.vue'
+import type { CardState } from '@/domain/cards'
 import { t } from '@/i18n'
 import { formatDate } from '@/i18n/format'
 
@@ -20,6 +22,8 @@ const props = defineProps<{
   }
   /** Visit number or queue token, when the screen has one (e.g. V-000042, queue 3). */
   token?: string | null
+  /** The patient's pass card, when known (printed card number + state). */
+  card?: { code: string; state: CardState } | null
 }>()
 
 const sex = computed(() => (props.patient.gender ? t(`patients.gender.${props.patient.gender}`) : null))
@@ -44,6 +48,13 @@ const dob = computed(() => formatDate(props.patient.date_of_birth))
       <div v-if="token">
         <dt>{{ t('patients.banner.token') }}</dt>
         <dd class="mono">{{ token }}</dd>
+      </div>
+      <div v-if="card">
+        <dt>{{ t('cards.label') }}</dt>
+        <dd class="card">
+          <span class="mono">{{ card.code }}</span>
+          <CardStatusBadge :state="card.state" />
+        </dd>
       </div>
     </dl>
   </section>
@@ -98,6 +109,13 @@ const dob = computed(() => formatDate(props.patient.date_of_birth))
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
+}
+
+.ids dd.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1rem;
 }
 
 .mono {
