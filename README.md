@@ -23,6 +23,8 @@ npm run dev
 | `npm run lint` | oxlint + ESLint (auto-fix) |
 | `npm run test:unit` | Vitest |
 
+Deployment: `Procfile` (`web: npx serve -s dist -l $PORT`). See [`docs/deployment.md`](docs/deployment.md).
+
 ## Layout
 
 ```

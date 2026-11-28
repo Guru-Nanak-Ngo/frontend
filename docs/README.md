@@ -8,6 +8,7 @@ Start here if you are new to the front end. Project rules are in [`../CLAUDE.md`
 | [api-contract.md](api-contract.md) | Endpoints the front end may call: what is **live** now and what is only **proposed** |
 | [roles.md](roles.md) | The ten agreed roles, their permissions, and how permissions drive the UI |
 | [backend-rbac-proposal.md](backend-rbac-proposal.md) | Copy-ready `config/rbac.php` changes for the backend team (adds `supervisor` and new modules) |
+| [deployment.md](deployment.md) | Procfile, build settings, and how the deployed app reaches the backend |
 | [features.md](features.md) | What each built screen does, who can use it, and which endpoints it calls |
 | [open-questions.md](open-questions.md) | Decisions waiting on the backend owner or the team. Check it before building a feature |
 
