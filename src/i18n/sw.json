@@ -646,7 +646,7 @@
     "note": "Maelezo (si lazima)",
     "reasonRequired": "Weka sababu.",
     "noFee": "Hakuna ada",
-    "notYetHere": "Malipo ya miadi hii bado hayapatikani kwenye skrini hii.",
+    "notYetHere": "Baadhi ya vitendo vya miadi hii (malipo, vipimo muhimu) bado havipatikani kwenye skrini hii.",
     "status": {
       "pending_payment": "Inasubiri malipo",
       "pending": "Inasubiri idhini",

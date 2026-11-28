@@ -646,7 +646,7 @@
     "note": "Note (optional)",
     "reasonRequired": "Enter a reason.",
     "noFee": "No fee",
-    "notYetHere": "Payments for this appointment aren't available on this screen yet.",
+    "notYetHere": "Some actions for this appointment (payments, vital signs) aren't available on this screen yet.",
     "status": {
       "pending_payment": "Awaiting payment",
       "pending": "Awaiting approval",
