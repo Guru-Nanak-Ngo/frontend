@@ -899,6 +899,56 @@
       "no_camera": "Hakuna kamera iliyopatikana. Tumia skana au andika nambari ya kadi.",
       "denied": "Ruhusa ya kamera imekataliwa. Tumia skana au andika nambari ya kadi.",
       "camera_error": "Kamera imeshindwa kuwaka. Tumia skana au andika nambari ya kadi."
+    },
+    "visitType": {
+      "outpatient": "Mgonjwa wa nje",
+      "inpatient": "Mgonjwa wa kulazwa",
+      "emergency": "Dharura"
+    },
+    "scan": {
+      "button": "Changanua kadi",
+      "title": "Changanua kadi ya mgonjwa",
+      "close": "Funga",
+      "notFound": "Kadi hii haijasajiliwa. Kagua nambari, au mpe mgonjwa kadi mpya mapokezi.",
+      "forbidden": "Huna ruhusa ya kuchanganua kadi.",
+      "unassigned": "Kadi haijaunganishwa. Mpeleke mgonjwa mapokezi.",
+      "expired": "Kadi imeisha muda: mgonjwa ameruhusiwa. Usiitumie.",
+      "expiredOn": "Kadi imeisha muda: mgonjwa aliruhusiwa {date}. Usiitumie.",
+      "void": "Kadi imebatilishwa. Usitumie kadi hii.",
+      "confirmTitle": "Thibitisha utambulisho kabla ya kuendelea",
+      "confirmBody": "Muulize mgonjwa jina lake kamili na tarehe ya kuzaliwa. Vinalingana na taarifa zilizo juu?",
+      "match": "Ndiyo, jina na tarehe ya kuzaliwa vinalingana",
+      "noMatch": "Hapana, havilingani",
+      "mismatch": "Usiendelee. Huenda kadi ni ya mtu mwingine. Mpeleke mgonjwa mapokezi kukagua kadi.",
+      "confirmed": "Utambulisho umethibitishwa na mgonjwa.",
+      "visit": "Ziara",
+      "location": "Mahali",
+      "openRecord": "Fungua rekodi ya mgonjwa"
+    },
+    "replace": {
+      "open": "Badilisha kadi",
+      "title": "Badilisha kadi {code}",
+      "why": "Kwa nini inabadilishwa?",
+      "lost": "Imepotea",
+      "damaged": "Imeharibika",
+      "reason": "Sababu",
+      "reasonRequired": "Weka sababu kabla ya kuchanganua kadi mpya.",
+      "scanNew": "Changanua kadi mpya",
+      "sameCard": "Hii ni kadi ileile. Changanua kadi mpya.",
+      "done": "Kadi mpya {code} imeunganishwa. Kadi ya zamani {old} imebatilishwa.",
+      "voidFailed": "Kadi mpya imeunganishwa, lakini kadi ya zamani {old} haikuweza kubatilishwa. Ibatilishe kwenye orodha ya kadi au mwambie msimamizi.",
+      "finish": "Imekamilika"
+    },
+    "link": {
+      "title": "Unganisha kadi ya mgonjwa",
+      "intro": "Mpe mgonjwa kadi mpya na uichanganue ili kuiunganisha na ziara hii.",
+      "alreadyActive": "Kadi hii tayari inatumika kwa mgonjwa mwingine. Tumia kadi mpya.",
+      "unusable": "Kadi hii imeisha muda au imebatilishwa na haiwezi kutumika. Tumia kadi mpya.",
+      "patientHasCard": "Mgonjwa huyu tayari ana kadi inayotumika. Tumia Badilisha kadi badala yake.",
+      "noVisit": "Mgonjwa bado hana ziara iliyo wazi. Mpokee kwanza, kisha unganisha kadi.",
+      "done": "Kadi {code} imeunganishwa na {name}.",
+      "current": "Kadi ya sasa",
+      "none": "Hakuna kadi iliyounganishwa na ziara ya sasa."
     }
   }
 }

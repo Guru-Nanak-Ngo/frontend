@@ -899,6 +899,56 @@
       "no_camera": "No camera found. Use the scanner or type the card number.",
       "denied": "Camera access was refused. Use the scanner or type the card number.",
       "camera_error": "The camera could not start. Use the scanner or type the card number."
+    },
+    "visitType": {
+      "outpatient": "Outpatient",
+      "inpatient": "Inpatient",
+      "emergency": "Emergency"
+    },
+    "scan": {
+      "button": "Scan card",
+      "title": "Scan patient card",
+      "close": "Close",
+      "notFound": "This card is not registered. Check the number, or give the patient a new card at front office.",
+      "forbidden": "You don't have permission to scan cards.",
+      "unassigned": "Card not linked. Send the patient to front office.",
+      "expired": "Card expired: the patient was discharged. Do not use.",
+      "expiredOn": "Card expired: patient discharged {date}. Do not use.",
+      "void": "Card void. Do not use this card.",
+      "confirmTitle": "Confirm identity before you continue",
+      "confirmBody": "Ask the patient their full name and date of birth. Do they match the banner above?",
+      "match": "Yes, name and date of birth match",
+      "noMatch": "No, they don't match",
+      "mismatch": "Do not continue. The card may belong to someone else. Send the patient to front office to check the card.",
+      "confirmed": "Identity confirmed with the patient.",
+      "visit": "Visit",
+      "location": "Location",
+      "openRecord": "Open patient record"
+    },
+    "replace": {
+      "open": "Replace card",
+      "title": "Replace card {code}",
+      "why": "Why is it being replaced?",
+      "lost": "Lost",
+      "damaged": "Damaged",
+      "reason": "Reason",
+      "reasonRequired": "Enter the reason before scanning the new card.",
+      "scanNew": "Scan the new card",
+      "sameCard": "That is the same card. Scan the new card.",
+      "done": "New card {code} linked. Old card {old} is void.",
+      "voidFailed": "The new card is linked, but old card {old} could not be voided. Void it from the card list or tell an administrator.",
+      "finish": "Done"
+    },
+    "link": {
+      "title": "Link pass card",
+      "intro": "Give the patient a new card and scan it to link it to this visit.",
+      "alreadyActive": "This card is already active for another patient. Use a new card.",
+      "unusable": "This card is expired or void and can't be used. Use a new card.",
+      "patientHasCard": "This patient already has an active card. Use Replace card instead.",
+      "noVisit": "The patient has no open visit yet. Check them in first, then link the card.",
+      "done": "Card {code} linked to {name}.",
+      "current": "Current card",
+      "none": "No card linked to the current visit."
     }
   }
 }

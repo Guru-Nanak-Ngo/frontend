@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
 import { visibleNavItems } from '@/app/navigation'
 import BrandLogo from '@/components/BrandLogo.vue'
+import ScanResultDialog from '@/components/ScanResultDialog.vue'
 import { locale, locales, setLocale, t, type Locale } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 
@@ -10,6 +11,9 @@ const auth = useAuthStore()
 const router = useRouter()
 
 const signedIn = computed(() => auth.isAuthenticated && auth.isWebUser)
+/** Every station scans cards from the same button and dialog. */
+const canScan = computed(() => signedIn.value && auth.can('tags.scan'))
+const scanOpen = ref(false)
 const menu = computed(() => (signedIn.value ? visibleNavItems(auth.can).filter((item) => item.inMenu) : []))
 
 const roleLabel = (role: string) => {
@@ -50,6 +54,9 @@ async function signOut() {
         </RouterLink>
 
         <div class="header-end">
+          <button v-if="canScan" type="button" class="scan-card" @click="scanOpen = true">
+            <span aria-hidden="true">▣</span> {{ t('cards.scan.button') }}
+          </button>
           <RouterLink v-if="signedIn && auth.user" class="user" :to="{ name: 'account' }" :title="t('nav.account')">
             <span class="avatar" aria-hidden="true">{{ auth.user.name.trim().charAt(0).toUpperCase() }}</span>
             <span class="user-text">
@@ -82,6 +89,7 @@ async function signOut() {
   <main id="main" tabindex="-1">
     <RouterView />
   </main>
+  <ScanResultDialog v-if="canScan" :open="scanOpen" @close="scanOpen = false" />
 </template>
 
 <style scoped>
@@ -238,6 +246,19 @@ async function signOut() {
 .user-role {
   font-size: 0.75rem;
   opacity: 0.85;
+}
+
+.scan-card {
+  min-height: 2.25rem;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.scan-card:hover:not(:disabled) {
+  background: #ffe066;
+  border-color: #ffe066;
+  color: var(--color-accent-contrast);
 }
 
 .sign-out,
