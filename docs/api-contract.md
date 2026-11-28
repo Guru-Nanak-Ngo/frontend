@@ -5,7 +5,7 @@ The only source for endpoints and fields the front end may use. **Do not invent 
 - **Live** endpoints exist in the backend today. The backend docs (`backend/docs/*.md`) are the detailed reference. This file summarises them.
 - **Proposed** endpoints don't exist yet. Don't build against them as if they were final. The backend owner must agree to each shape first.
 
-Last checked against backend commit `dd3c4fd` (2026-11-29). What we're asking the backend for, in priority order: [team-requests.md](team-requests.md).
+Last checked against backend commit `2b2370d` (2026-11-29). What we're asking the backend for, in priority order: [team-requests.md](team-requests.md).
 
 ---
 
@@ -124,20 +124,22 @@ Events: `created`, `updated`, `deleted`, `restored`, `force_deleted`, `login`, `
 
 ---
 
-### Clinical and booking modules (live since backend `dd3c4fd`)
+### Clinical and booking modules (live since backend `dd3c4fd` / `2b2370d`)
 
 The backend docs are the detailed reference. This table lists what the front end needs to know.
 
 | Area | Endpoints | Backend doc | Notes for the front end |
 | --- | --- | --- | --- |
-| **Patients** | `GET/POST /patients`, `GET/PATCH/DELETE /patients/{id}`, `GET/PATCH /me/patient` | `patients.md` | Hospital number `patient_no` is **`GNH-000123`** (not `PT-` as in CLAUDE.md, Q15). Search with `q` (name, phone in any format, `patient_no`, exact national ID). Phones are **Kenyan mobiles**, stored as `2547XXXXXXXX`. **Duplicate guard:** the same first name + phone + DOB returns **409**, with `errors.existing_patient_id` / `existing_patient_no`; offer "open existing record". There is **no** same-name flag and **no** `possible_duplicates` yet (Q17). History: `/audit-logs?subject_type=patient&subject_id={id}` |
+| **Patients** | `GET/POST /patients`, `GET/PATCH/DELETE /patients/{id}`, `GET/PATCH /me/patient` | `patients.md` | Hospital number `patient_no` is **`GNH-000123`** (not `PT-` as in CLAUDE.md, Q15). Search with `q` (name, phone in any format, `patient_no`, exact national ID). Phones are **Kenyan mobiles**, stored as `2547XXXXXXXX`. **Duplicate guard:** the same first name + phone + DOB returns **409**, with `errors.existing_patient_id` / `existing_patient_no`; offer "open existing record". The check is **skipped when no date of birth is sent**, and edits are not checked. There is **no** same-name flag and **no** `possible_duplicates` yet (Q17). `q` matches **one field at a time**, so a full name like "Wanjiku Kamau" finds nothing; search by first name, last name, phone or number (Q18). Search terms go in the query string (Q19). History: `/audit-logs?subject_type=patient&subject_id={id}` |
+| **Visits** | `GET/POST /visits`, `GET/PATCH /visits/{id}`, `POST /visits/{id}/checkout`, `GET /patients/{id}/visits` | `visits.md` | A patient's time in hospital: `type` is `outpatient`, `inpatient` or `emergency`, and `status` is `active` or `checked_out`. Number `V-000123`. At most one active visit per patient (opening another returns the existing one, 200). Appointment check-in opens an outpatient visit automatically. Has `allowed_actions`. Checkout releases tags. Clinical steps (triage, orders…) are not modelled yet (Q16) |
+| **Patient tags (QR / RFID)** | `/tags`, `/tags/batch`, `/tags/pair`, `/tags/scan`, `/tags/{id}/release\|lost\|retire` | `patient-tags.md` | Wristband or card codes like `GNH-TAG-000123`. The QR holds **only the opaque code**, which satisfies CLAUDE.md rule 5. `POST /tags/scan` takes whatever a keyboard-wedge, QR or NFC reader produced (`value`, plus an optional `purpose` stored in the audit log) and returns patient, visit, today's appointments and `alerts`. Show `full_name` and `date_of_birth` prominently so staff can confirm two identifiers. A lost or retired tag returns a `danger` alert |
 | **Departments and practitioners** | `/departments` (by `slug`), `/practitioners`, `/practitioners/{id}/schedules`, `/schedules/{id}`, `/schedule-exceptions`, `/availability` | `departments-schedules.md` | All times are Africa/Nairobi (`+03:00`). Weekdays `0 = Sunday`. Doctors manage their own hours (`schedules.manage_own`) |
 | **Appointments** | `GET/POST /appointments`, `GET/PATCH /appointments/{id}`, `POST /appointments/{id}/{approve\|reject\|cancel\|reschedule\|check-in\|start\|complete\|no-show}`, `GET /appointments/board`, `GET /appointments/stats`, `/me/appointments…` | `appointments.md` | **Every appointment returns `allowed_actions`.** Render buttons from it. `status` is `{ value, label }`, with values `pending_payment`, `pending`, `approved`, `checked_in`, `in_progress`, `completed`, `cancelled`, `rejected`, `no_show`, `expired`. These **differ from the CLAUDE.md visit statuses** (Q16). Check-in assigns `queue_number`. The board gives each practitioner's live queue for a day. `reject` and `cancel` need a `reason`. Slot conflicts return **409** |
 | **Fees and payments** | `/appointment-fees`, `/appointment-fees/quote`, `POST /appointments/{id}/payments/{mpesa\|cash\|waive}`, `GET /payments`, `GET /payments/{id}`, `POST /payments/{id}/query` | `payments-mpesa.md` | M-Pesa STK push to the patient's phone. Cash takes an optional receipt number. Waive needs a `reason`. Check-in needs the fee paid or waived |
 | **Settings** | `GET /settings`, `GET/PUT /settings/{group}`, `POST /settings/mpesa/test`, `POST /settings/mpesa/rotate-callback-token` | `settings.md` | Groups `hospital`, `appointments`, `billing`, `mpesa`. `GET /settings/{group}` returns a **form schema** and `can_update`. Secrets are encrypted |
 | **Public booking** | `/public/...` (no sign-in) | `public-booking.md` | For a public booking page, which is not part of this staff app |
 
-**New permissions** (backend `config/rbac.php`): `departments.view/manage`, `schedules.view/manage/manage_own`, `appointments.approve/check_in/start/complete/mark_no_show/reschedule/reschedule_own`, `payments.view/collect/waive`, `settings.manage_payments`. Audit log `subject_type` can now also be `patient`, `appointment`, `appointment_fee`, `payment`, `department`, `practitioner`, `practitioner_schedule`, `schedule_exception`, `permission`.
+**New permissions** (backend `config/rbac.php`): `departments.view/manage`, `schedules.view/manage/manage_own`, `appointments.approve/check_in/start/complete/mark_no_show/reschedule/reschedule_own`, `payments.view/collect/waive`, `settings.manage_payments`. New permissions since `2b2370d`: `visits.view/open/update/checkout`, `tags.view/manage/assign/scan`. Audit log `subject_type` can now also be `patient`, `appointment`, `appointment_fee`, `payment`, `department`, `practitioner`, `practitioner_schedule`, `schedule_exception`, `permission`.
 
 ---
 
@@ -150,7 +152,7 @@ Nothing below exists in the backend. Each entry lists only what `CLAUDE.md` alre
 | P1 | ~~Patients~~ **Live** (see above). Still missing: same-name flag | Create, read, update and search patients. A permanent patient number (`PT-000123`) | Search by name must return same-name patients separately. Patients are currently only `users` with role `patient` (Q3) |
 | P2 | Possible duplicates | `possible_duplicates` on patient search, registration and SHA lookup. A way to **link** records and record who confirmed | Flag, never merge. No merge endpoint |
 | P3 | Name alert | A flag on the patient for the banner and ward lists | Visible at a glance |
-| P4 | Visits and queue: **partly live** as appointments (`allowed_actions`, `queue_number`, board). Clinical visit statuses (triage, orders, results, dispensing) not yet (Q16) | Visit with `status` (values in CLAUDE.md), queue token (`C-014`), `allowed_actions[]` | Never hard-code transitions. The UI only offers `allowed_actions` |
+| P4 | Visits and queue: **partly live** as appointments (`allowed_actions`, `queue_number`, board). Visits (`active` / `checked_out`) are live since `5c23712`. Clinical visit statuses (triage, orders, results, dispensing) not yet (Q16) | Visit with `status` (values in CLAUDE.md), queue token (`C-014`), `allowed_actions[]` | Never hard-code transitions. The UI only offers `allowed_actions` |
 | P5 | SHA lookup | Takes an ID type and number. Returns a state: found, not found, ineligible or unavailable. Returns prefill fields with their source, plus `possible_duplicates` | Backend calls SHA. A failure never blocks registration ("unverified") |
 | P6 | Terminology | Searchable diagnosis and medicine pickers that return a code and a label | Store the code with the entry |
 | P7 | DHA records | Read-only prior records with source and date. A separate audited "import item" action | Never merged automatically |
