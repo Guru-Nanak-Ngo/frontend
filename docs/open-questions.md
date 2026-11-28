@@ -2,7 +2,7 @@
 
 Questions for the backend owner or the team. Each one blocks or shapes front-end work. When a question is answered, write the answer and the date under it, then update the doc it affects.
 
-Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `383ed6c`, mobile `e7cd85e` and voice-agent `299a53d` the same day.
+Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `383ed6c`, mobile `e7cd85e` and voice-agent `9fff411` (2026-11-29).
 
 | # | Question | Owner | Blocks |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked a
 | Q10 | ~~Does the voice agent target India or Nairobi?~~ **Answered 2026-11-28:** voice-agent `299a53d` localised to Kenya: `+254` numbers, EAT (UTC+3), English and Kiswahili (`en`/`sw`), 999/112 emergency message, Kenya's Data Protection Act 2019 and the ODPC. The "Vinita" persona remains | Team + voice-agent | None |
 | Q11 | The voice agent proposes its own `/patients` shape (`name`, `phone`, `date_of_birth`, `gender`, `preferred_language`, `voice_calls_consent`) and an appointment `status` list (`booked`, `checked_in`, `completed`, `cancelled`, `no_show`) that differs from our visit statuses. Can the backend agree **one** patients and appointments contract for web, mobile and voice? | Backend + voice-agent | P1, P4 |
 | Q12 | The voice agent proposes an 11th role, `voice_agent` (service account). The web app treats it like `patient`: it can never sign in. Is that right? | Backend + voice-agent | None (handled) |
-| Q13 | Since `df11099`, the voice agent sends patient call audio to **ElevenLabs** (cloud speech-to-text and text-to-speech) and an LLM provider, and names the public hosted API as production. CLAUDE.md says closed network, with no runtime calls to outside services. Does the closed-network rule cover the whole system or only the web front end? If outside processors are allowed, who approves them under the Data Protection Act (consent, data residency, zero retention)? | Team | Production setup, privacy sign-off |
+| Q13 | Since `df11099`, the voice agent sends patient call audio to **ElevenLabs** (cloud speech-to-text and text-to-speech) and, since `9fff411`, transcripts to **Google Gemini** (conversation and an emergency check on every patient sentence), and names the public hosted API as production. CLAUDE.md says closed network, with no runtime calls to outside services. Does the closed-network rule cover the whole system or only the web front end? If outside processors are allowed, who approves them under the Data Protection Act (consent, data residency, zero retention)? | Team | Production setup, privacy sign-off |
 | Q14 | `PUT /roles/{name}/permissions` refuses the save unless the editor holds **every** permission in the new list, including ones the role already had. So a `hospital_admin` can't even re-save the `nurse` role unchanged (403, checked against backend `383ed6c`), because it lacks `medical_records.create`. Should the check cover only **added** permissions? The UI currently explains the block and lets the admin remove those permissions | Backend | Role editing by hospital admins |
 
 ## Front-end follow-ups found during review
