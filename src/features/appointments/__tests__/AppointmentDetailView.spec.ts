@@ -62,8 +62,8 @@ describe('AppointmentDetailView', () => {
 
   it('offers exactly the supported allowed actions and notes the rest', async () => {
     const wrapper = await render()
-    expect(wrapper.findAll('.actions button').map((b) => b.text())).toEqual(['Approve', 'Decline', 'Cancel appointment'])
-    expect(wrapper.text()).toContain("Rescheduling and payments for this appointment aren't available")
+    expect(wrapper.findAll('.actions button').map((b) => b.text())).toEqual(['Approve', 'Reschedule', 'Decline', 'Cancel appointment'])
+    expect(wrapper.text()).not.toContain("aren't available on this screen")
     expect(wrapper.find('.patient-banner').text()).toContain('GNH-000123')
     expect(wrapper.text()).toContain('Booked')
   })

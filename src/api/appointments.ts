@@ -92,6 +92,35 @@ export function getAppointment(id: string): Promise<Appointment> {
   return requestData<Appointment>(appointmentPath(id))
 }
 
+export interface BookingBody {
+  patient_id: string
+  /** A practitioner ULID, or leave out and send `department` ("any doctor"). */
+  practitioner?: string
+  department?: string
+  /** Exact slot start from /availability. */
+  start_at: string
+  visit_type?: 'new' | 'follow_up' | 'review'
+  reason?: string
+  staff_notes?: string
+  walk_in?: boolean
+}
+
+/** 409 if the slot was just taken or the patient already has an appointment then. */
+export function createAppointment(body: BookingBody): Promise<Appointment> {
+  return requestData<Appointment>('/appointments', { method: 'POST', body })
+}
+
+export interface RescheduleBody {
+  /** New slot start (future), from /availability. */
+  start_at: string
+  practitioner?: string
+  reason?: string
+}
+
+export function rescheduleAppointment(id: string, body: RescheduleBody): Promise<Appointment> {
+  return requestData<Appointment>(`${appointmentPath(id)}/reschedule`, { method: 'POST', body })
+}
+
 export interface ActionInput {
   reason?: string
   note?: string
@@ -100,7 +129,7 @@ export interface ActionInput {
 /** Runs an action from `allowed_actions`. Returns the updated appointment (with timeline). */
 export function runAppointmentAction(id: string, action: string, input: ActionInput = {}): Promise<Appointment> {
   const spec = APPOINTMENT_ACTIONS[action]
-  if (!spec) throw new Error(`Unsupported appointment action: ${action}`)
+  if (!spec || spec.needsSlot) throw new Error(`Unsupported appointment action: ${action}`)
   const body: Record<string, string> = {}
   if (spec.needsReason && input.reason) body.reason = input.reason
   if (spec.allowsNote && input.note) body.note = input.note

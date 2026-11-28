@@ -6,10 +6,13 @@
  */
 import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { getAppointment, runAppointmentAction, type Appointment } from '@/api/appointments'
+import { getAppointment, rescheduleAppointment, runAppointmentAction, type Appointment } from '@/api/appointments'
+import { ApiError } from '@/api/client'
+import { listPractitioners, type Practitioner } from '@/api/scheduling'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
+import SlotPicker from '@/components/SlotPicker.vue'
 import { APPOINTMENT_ACTIONS, supportedActions, unsupportedActions } from '@/domain/appointments'
 import { formatKenyanPhone } from '@/domain/phone'
 import { t } from '@/i18n'
@@ -31,6 +34,14 @@ const reasonError = ref(false)
 const saving = ref(false)
 const actionError = ref<unknown>(null)
 const notice = ref<string | null>(null)
+
+// Reschedule: a new slot from the same department, same doctor unless changed.
+const newSlot = ref<string | null>(null)
+const newPractitioner = ref('')
+const practitioners = ref<Practitioner[]>([])
+const slotError = ref(false)
+const slotTaken = ref(false)
+const reloadKey = ref(0)
 
 const actions = computed(() => supportedActions(appointment.value?.allowed_actions ?? []))
 const notYetSupported = computed(() => unsupportedActions(appointment.value?.allowed_actions ?? []))
@@ -59,12 +70,62 @@ function choose(action: string): void {
   reasonError.value = false
   actionError.value = null
   notice.value = null
+  slotError.value = false
+  slotTaken.value = false
+  newSlot.value = null
+  if (APPOINTMENT_ACTIONS[action]?.needsSlot) void prepareReschedule()
+}
+
+async function prepareReschedule(): Promise<void> {
+  const current = appointment.value
+  newPractitioner.value = current?.practitioner?.id ?? ''
+  practitioners.value = []
+  if (!current?.department || !auth.can('departments.view')) return
+  try {
+    practitioners.value = await listPractitioners(current.department.slug)
+  } catch {
+    // Without the list, staff can still move the time with the same doctor.
+  }
+}
+
+async function confirmReschedule(current: Appointment): Promise<void> {
+  if (!newSlot.value) {
+    slotError.value = true
+    return
+  }
+  saving.value = true
+  actionError.value = null
+  try {
+    const changedDoctor = newPractitioner.value && newPractitioner.value !== current.practitioner?.id
+    appointment.value = await rescheduleAppointment(current.id, {
+      start_at: newSlot.value,
+      ...(changedDoctor ? { practitioner: newPractitioner.value } : {}),
+      ...(reason.value.trim() ? { reason: reason.value.trim() } : {}),
+    })
+    notice.value = t('reception.done.reschedule', {
+      name: current.patient?.full_name ?? '',
+      date: formatDate(newSlot.value.slice(0, 10)) ?? '',
+      time: formatTime(newSlot.value) ?? '',
+    })
+    pending.value = null
+  } catch (err) {
+    if (err instanceof ApiError && err.kind === 'conflict') {
+      slotTaken.value = true
+      newSlot.value = null
+      reloadKey.value++
+    } else {
+      actionError.value = err
+    }
+  } finally {
+    saving.value = false
+  }
 }
 
 async function confirm(): Promise<void> {
   const current = appointment.value
   const action = pending.value
   if (!current || !action || saving.value || !spec.value) return
+  if (spec.value.needsSlot) return confirmReschedule(current)
   if (spec.value.needsReason && !reason.value.trim()) {
     reasonError.value = true
     return
@@ -172,6 +233,21 @@ function statusLabel(value: string | null): string {
           <label for="action-note">{{ t('appointments.note') }}</label>
           <textarea id="action-note" v-model="note" rows="2" maxlength="1000" />
         </div>
+        <template v-else-if="spec.needsSlot">
+          <div v-if="practitioners.length" class="field">
+            <label for="reschedule-practitioner">{{ t('appointments.fields.practitioner') }}</label>
+            <select id="reschedule-practitioner" v-model="newPractitioner">
+              <option v-for="doc in practitioners" :key="doc.id" :value="doc.id">{{ doc.name }}</option>
+            </select>
+          </div>
+          <div v-if="slotTaken" class="warning" role="alert">{{ t('booking.slotTaken') }}</div>
+          <SlotPicker v-model="newSlot" :practitioner="newPractitioner || undefined" :department="appointment.department?.slug" :reload-key="reloadKey" />
+          <p v-if="slotError" class="field-error">{{ t('booking.missing.slot') }}</p>
+          <div class="field">
+            <label for="reschedule-reason">{{ t('appointments.rescheduleReason') }}</label>
+            <textarea id="reschedule-reason" v-model="reason" rows="2" maxlength="500" />
+          </div>
+        </template>
         <div class="confirm-buttons">
           <button type="submit" :class="{ danger: spec.needsReason }" :disabled="saving">
             {{ saving ? t('common.saving') : t(`appointments.actions.${pending}`) }}
@@ -261,7 +337,7 @@ function statusLabel(value: string | null): string {
   border: 2px solid var(--color-accent);
   border-radius: var(--radius);
   background: var(--color-surface-muted);
-  max-width: 36rem;
+  max-width: 48rem;
 }
 
 .confirm-title {

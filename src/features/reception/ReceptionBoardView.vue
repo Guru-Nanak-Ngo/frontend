@@ -124,6 +124,9 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <div class="buttons">
+        <RouterLink v-if="auth.can('appointments.create')" class="button" :to="{ name: 'appointment-new' }">
+          {{ t('booking.newAppointment') }}
+        </RouterLink>
         <button type="button" class="secondary" :disabled="loading" @click="load()">{{ t('reception.refresh') }}</button>
       </div>
     </div>

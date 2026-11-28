@@ -630,7 +630,8 @@
       "complete": "Completed: {name}.",
       "no_show": "Marked as no-show: {name}.",
       "reject": "Declined: {name}.",
-      "cancel": "Cancelled: {name}."
+      "cancel": "Cancelled: {name}.",
+      "reschedule": "Rescheduled: {name}, now {date} at {time}."
     }
   },
   "appointments": {
@@ -643,7 +644,7 @@
     "note": "Note (optional)",
     "reasonRequired": "Enter a reason.",
     "noFee": "No fee",
-    "notYetHere": "Rescheduling and payments for this appointment aren't available on this screen yet.",
+    "notYetHere": "Payments for this appointment aren't available on this screen yet.",
     "status": {
       "pending_payment": "Awaiting payment",
       "pending": "Awaiting approval",
@@ -663,7 +664,8 @@
       "complete": "Complete",
       "no_show": "Mark no-show",
       "reject": "Decline",
-      "cancel": "Cancel appointment"
+      "cancel": "Cancel appointment",
+      "reschedule": "Reschedule"
     },
     "confirm": {
       "approve": "Approve this appointment?",
@@ -672,7 +674,8 @@
       "complete": "Mark the consultation complete?",
       "no_show": "Mark the patient as did not attend?",
       "reject": "Decline this request? The patient is told the reason.",
-      "cancel": "Cancel this appointment? The patient is told the reason."
+      "cancel": "Cancel this appointment? The patient is told the reason.",
+      "reschedule": "Choose the new time. The patient keeps the same appointment."
     },
     "sections": {
       "booking": "Booking",
@@ -729,6 +732,40 @@
       "payment_received": "Payment received",
       "payment_failed": "Payment failed",
       "payment_waived": "Fee waived"
+    },
+    "rescheduleReason": "Reason (optional)"
+  },
+  "slots": {
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "chooseFirst": "Choose a department first.",
+    "none": "No open slots this week. Try the next week or another doctor.",
+    "places": "{n} left"
+  },
+  "booking": {
+    "heading": "New appointment",
+    "intro": "Find the patient first, then pick a free slot.",
+    "newAppointment": "New appointment",
+    "bookForPatient": "Book appointment",
+    "steps": {
+      "patient": "Patient",
+      "when": "Department, doctor and time",
+      "details": "Details"
+    },
+    "changePatient": "Choose a different patient",
+    "noPatient": "No patient found. Check the spelling or search by phone. Not registered yet?",
+    "chooseDepartment": "Choose a department",
+    "anyDoctor": "Any doctor",
+    "anyDoctorHint": "The system assigns the least busy doctor free at that time.",
+    "walkIn": "Walk-in (patient is here now)",
+    "reasonHint": "Shown to the patient.",
+    "summary": "{name}: {date} at {time}, {doctor}.",
+    "submit": "Book appointment",
+    "slotTaken": "That slot was just taken. The list has been refreshed; please choose another time.",
+    "missing": {
+      "patient": "Choose the patient.",
+      "department": "Choose a department.",
+      "slot": "Choose a time slot."
     }
   }
 }

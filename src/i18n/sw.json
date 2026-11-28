@@ -630,7 +630,8 @@
       "complete": "Imekamilika: {name}.",
       "no_show": "Ameandikwa hakufika: {name}.",
       "reject": "Imekataliwa: {name}.",
-      "cancel": "Imeghairiwa: {name}."
+      "cancel": "Imeghairiwa: {name}.",
+      "reschedule": "Muda umebadilishwa: {name}, sasa {date} saa {time}."
     }
   },
   "appointments": {
@@ -643,7 +644,7 @@
     "note": "Maelezo (si lazima)",
     "reasonRequired": "Weka sababu.",
     "noFee": "Hakuna ada",
-    "notYetHere": "Kubadilisha muda na malipo ya miadi hii bado hakupatikani kwenye skrini hii.",
+    "notYetHere": "Malipo ya miadi hii bado hayapatikani kwenye skrini hii.",
     "status": {
       "pending_payment": "Inasubiri malipo",
       "pending": "Inasubiri idhini",
@@ -663,7 +664,8 @@
       "complete": "Kamilisha",
       "no_show": "Andika hakufika",
       "reject": "Kataa",
-      "cancel": "Ghairi miadi"
+      "cancel": "Ghairi miadi",
+      "reschedule": "Badilisha muda"
     },
     "confirm": {
       "approve": "Idhinisha miadi hii?",
@@ -672,7 +674,8 @@
       "complete": "Andika mashauriano yamekamilika?",
       "no_show": "Andika mgonjwa hakufika?",
       "reject": "Kataa ombi hili? Mgonjwa ataelezwa sababu.",
-      "cancel": "Ghairi miadi hii? Mgonjwa ataelezwa sababu."
+      "cancel": "Ghairi miadi hii? Mgonjwa ataelezwa sababu.",
+      "reschedule": "Chagua muda mpya. Mgonjwa anabaki na miadi ileile."
     },
     "sections": {
       "booking": "Uhifadhi",
@@ -729,6 +732,40 @@
       "payment_received": "Malipo yamepokelewa",
       "payment_failed": "Malipo yameshindwa",
       "payment_waived": "Ada imesamehewa"
+    },
+    "rescheduleReason": "Sababu (si lazima)"
+  },
+  "slots": {
+    "previousWeek": "Wiki iliyopita",
+    "nextWeek": "Wiki ijayo",
+    "chooseFirst": "Chagua idara kwanza.",
+    "none": "Hakuna nafasi wazi wiki hii. Jaribu wiki ijayo au daktari mwingine.",
+    "places": "{n} zimebaki"
+  },
+  "booking": {
+    "heading": "Miadi mpya",
+    "intro": "Mtafute mgonjwa kwanza, kisha chagua nafasi iliyo wazi.",
+    "newAppointment": "Miadi mpya",
+    "bookForPatient": "Weka miadi",
+    "steps": {
+      "patient": "Mgonjwa",
+      "when": "Idara, daktari na muda",
+      "details": "Maelezo"
+    },
+    "changePatient": "Chagua mgonjwa mwingine",
+    "noPatient": "Hakuna mgonjwa aliyepatikana. Kagua tahajia au tafuta kwa simu. Bado hajasajiliwa?",
+    "chooseDepartment": "Chagua idara",
+    "anyDoctor": "Daktari yeyote",
+    "anyDoctorHint": "Mfumo unampangia daktari aliye na kazi chache na yuko huru wakati huo.",
+    "walkIn": "Aliyefika bila miadi (yuko hapa sasa)",
+    "reasonHint": "Mgonjwa ataona hii.",
+    "summary": "{name}: {date} saa {time}, {doctor}.",
+    "submit": "Weka miadi",
+    "slotTaken": "Nafasi hiyo imechukuliwa sasa hivi. Orodha imeonyeshwa upya; tafadhali chagua muda mwingine.",
+    "missing": {
+      "patient": "Chagua mgonjwa.",
+      "department": "Chagua idara.",
+      "slot": "Chagua nafasi ya muda."
     }
   }
 }

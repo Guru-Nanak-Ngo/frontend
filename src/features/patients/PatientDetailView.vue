@@ -88,6 +88,13 @@ async function confirmArchive(): Promise<void> {
         </div>
         <div class="buttons">
           <RouterLink
+            v-if="auth.can('appointments.create')"
+            class="button"
+            :to="{ name: 'appointment-new', query: { patient: patient.id } }"
+          >
+            {{ t('booking.bookForPatient') }}
+          </RouterLink>
+          <RouterLink
             v-if="auth.can('patients.update')"
             class="button"
             :to="{ name: 'patient-edit', params: { id: patient.id } }"

@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getBoard, runAppointmentAction } from '@/api/appointments'
 import { hospitalToday, formatTime } from '@/i18n/format'
-import { appointmentTone, quickActions, supportedActions, unsupportedActions } from '../appointments'
+import { addDays, appointmentTone, quickActions, supportedActions, unsupportedActions } from '../appointments'
 
 describe('allowed_actions handling', () => {
   const allowed = ['cancel', 'reschedule', 'check_in', 'collect_payment', 'approve', 'something_new']
 
   it('shows only supported actions, in workflow order, and never invents any', () => {
-    expect(supportedActions(allowed)).toEqual(['approve', 'check_in', 'cancel'])
+    expect(supportedActions(allowed)).toEqual(['approve', 'check_in', 'reschedule', 'cancel'])
     expect(supportedActions([])).toEqual([])
   })
 
@@ -17,7 +17,7 @@ describe('allowed_actions handling', () => {
   })
 
   it('reports actions this screen cannot do yet', () => {
-    expect(unsupportedActions(allowed)).toEqual(['reschedule', 'collect_payment', 'something_new'])
+    expect(unsupportedActions(allowed)).toEqual(['collect_payment', 'something_new'])
   })
 
   it('colours statuses', () => {
@@ -59,8 +59,14 @@ describe('appointments api', () => {
     expect(init.body).toBe('{"reason":"Doctor away"}')
   })
 
-  it('refuses actions it does not know', () => {
+  it('refuses actions it does not know, and reschedule (it needs a slot)', () => {
     expect(() => runAppointmentAction('01a', 'collect_payment')).toThrow('Unsupported appointment action')
+    expect(() => runAppointmentAction('01a', 'reschedule')).toThrow('Unsupported appointment action')
+  })
+
+  it('adds calendar days across month ends', () => {
+    expect(addDays('2026-11-29', 6)).toBe('2026-12-05')
+    expect(addDays('2026-12-01', -7)).toBe('2026-11-24')
   })
 
   it('loads the board for a date and department', async () => {

@@ -63,12 +63,14 @@ export interface ActionSpec {
   allowsNote: boolean
   /** Safe to run with one click on the board (no input needed). */
   quick: boolean
+  /** Needs a new slot from the slot picker (reschedule). */
+  needsSlot?: boolean
 }
 
 /**
- * Actions this screen can perform. Others the API may list (`reschedule`,
- * `collect_payment`, `waive_fee`) need a slot picker or payment flow that
- * isn't built yet, so they're not offered. Never shown unless in `allowed_actions`.
+ * Actions the front end can perform. Others the API may list (`collect_payment`,
+ * `waive_fee`) need the payment flow, which isn't built yet, so they're not
+ * offered. Never shown unless in `allowed_actions`.
  */
 export const APPOINTMENT_ACTIONS: Record<string, ActionSpec> = {
   approve: { endpoint: 'approve', needsReason: false, allowsNote: true, quick: true },
@@ -78,10 +80,11 @@ export const APPOINTMENT_ACTIONS: Record<string, ActionSpec> = {
   no_show: { endpoint: 'no-show', needsReason: false, allowsNote: true, quick: false },
   reject: { endpoint: 'reject', needsReason: true, allowsNote: false, quick: false },
   cancel: { endpoint: 'cancel', needsReason: true, allowsNote: false, quick: false },
+  reschedule: { endpoint: 'reschedule', needsReason: false, allowsNote: false, quick: false, needsSlot: true },
 }
 
 /** Order buttons are shown in: forward steps first, then exits. */
-const ACTION_ORDER = ['approve', 'check_in', 'start', 'complete', 'no_show', 'reject', 'cancel']
+const ACTION_ORDER = ['approve', 'check_in', 'start', 'complete', 'reschedule', 'no_show', 'reject', 'cancel']
 
 /** The supported subset of `allowed_actions`, in display order. */
 export function supportedActions(allowed: readonly string[]): string[] {
@@ -95,4 +98,11 @@ export function quickActions(allowed: readonly string[]): string[] {
 /** Actions the API allows that this screen can't do yet (shown as a hint). */
 export function unsupportedActions(allowed: readonly string[]): string[] {
   return allowed.filter((action) => !(action in APPOINTMENT_ACTIONS))
+}
+
+/** Adds days to a YYYY-MM-DD date (calendar arithmetic, no time zones). */
+export function addDays(isoDate: string, days: number): string {
+  const [y, m, d] = isoDate.split('-').map(Number) as [number, number, number]
+  const date = new Date(Date.UTC(y, m - 1, d + days))
+  return date.toISOString().slice(0, 10)
 }

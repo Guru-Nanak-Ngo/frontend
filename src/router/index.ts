@@ -34,6 +34,12 @@ const router = createRouter({
       meta: { permission: 'appointments.view' },
     },
     {
+      path: '/appointments/new',
+      name: 'appointment-new',
+      component: () => import('@/features/appointments/BookAppointmentView.vue'),
+      meta: { permission: 'appointments.create' },
+    },
+    {
       path: '/appointments/:id',
       name: 'appointment',
       component: () => import('@/features/appointments/AppointmentDetailView.vue'),
