@@ -21,6 +21,7 @@ export type ApiErrorKind =
   | 'rate_limited'
   | 'client'
   | 'server'
+  | 'not_api'
 
 /** i18n key for each error kind, so screens can show a translated message. */
 export const apiErrorMessageKey: Record<ApiErrorKind, string> = {
@@ -33,6 +34,7 @@ export const apiErrorMessageKey: Record<ApiErrorKind, string> = {
   rate_limited: 'errors.rateLimited',
   client: 'errors.server',
   server: 'errors.server',
+  not_api: 'errors.notApi',
 }
 
 export type FieldErrors = Record<string, string[]>
@@ -155,6 +157,13 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   }
 
   const requestId = response.headers.get('X-Request-Id')
+
+  // An HTML page instead of JSON means the request reached the web server
+  // that hosts this app, not the API: VITE_API_BASE_URL is wrong or unset
+  // (docs/deployment.md). The API always answers JSON.
+  if ((response.headers.get('Content-Type') ?? '').includes('text/html')) {
+    throw new ApiError('not_api', response.status, requestId)
+  }
 
   if (!response.ok) {
     const kind = kindForStatus(response.status)

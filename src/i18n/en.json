@@ -85,7 +85,8 @@
     "validation": "Some fields need attention.",
     "rateLimited": "Too many attempts. Wait a minute and try again.",
     "requestId": "Reference: {id}",
-    "conflict": "This conflicts with an existing record."
+    "conflict": "This conflicts with an existing record.",
+    "notApi": "The app is not connected to the hospital server (wrong server address). Please tell IT support."
   },
   "common": {
     "loading": "Loading…",

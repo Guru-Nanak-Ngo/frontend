@@ -85,7 +85,8 @@
     "validation": "Baadhi ya sehemu zinahitaji kurekebishwa.",
     "rateLimited": "Majaribio mengi mno. Subiri dakika moja kisha ujaribu tena.",
     "requestId": "Kumbukumbu: {id}",
-    "conflict": "Hili linakinzana na rekodi iliyopo."
+    "conflict": "Hili linakinzana na rekodi iliyopo.",
+    "notApi": "Programu haijaunganishwa na seva ya hospitali (anwani ya seva si sahihi). Tafadhali wajulishe wahudumu wa TEHAMA."
   },
   "common": {
     "loading": "Inapakia…",

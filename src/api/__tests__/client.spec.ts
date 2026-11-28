@@ -54,9 +54,14 @@ describe('api client', () => {
     await expect(requestData<{ ok: boolean }>('/ping')).resolves.toEqual({ ok: true })
   })
 
-  it('treats a non-envelope success body as a server error', async () => {
-    mockFetch(async () => new Response('<html></html>', { status: 200 }))
+  it('treats a non-envelope JSON body as a server error', async () => {
+    mockFetch(async () => new Response('{"hello":"world"}', { status: 200 }))
     await expect(request('/x')).rejects.toMatchObject({ kind: 'server', status: 200 })
+  })
+
+  it('reports an HTML page as "not the API" (wrong VITE_API_BASE_URL)', async () => {
+    mockFetch(async () => new Response('<!DOCTYPE html><html></html>', { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }))
+    await expect(request('/auth/login', { method: 'POST', body: {} })).rejects.toMatchObject({ kind: 'not_api', status: 200 })
   })
 
   it('sends the Bearer token when one is set, and no cookies', async () => {

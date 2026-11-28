@@ -51,6 +51,7 @@ The front end never hard-codes either. The browser calls `VITE_API_BASE_URL` (de
 | 422 | Validation | Inline field errors from `errors` |
 | 429 | Rate limited (login: 5/min per email + IP; API: 120/min per user) | "Slow down, try again" message. Don't auto-retry in a loop |
 | 5xx | Server error | Generic error with the request ID |
+| HTML instead of JSON | The request reached the app's own web server, not the API (`VITE_API_BASE_URL` wrong or unset) | `ApiError` kind `not_api`: "not connected to the hospital server, tell IT". See [deployment.md](deployment.md) |
 
 **IDs.** Records are addressed by ULID (`"id": "01jd..."`, 26 lowercase characters), never by a numeric id. Roles are addressed by name (`/roles/doctor`). ULIDs are opaque, so they are fine in route params. Treat them as opaque strings: don't change their case or validate their format.
 
