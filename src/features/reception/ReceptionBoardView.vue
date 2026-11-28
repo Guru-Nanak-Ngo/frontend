@@ -10,6 +10,7 @@ import { RouterLink } from 'vue-router'
 import { getBoard, runAppointmentAction, type Appointment, type Board } from '@/api/appointments'
 import { listDepartments, type Department } from '@/api/departments'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
+import LinkCardPanel from '@/components/LinkCardPanel.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
 import { BOARD_TOTALS, needsRegistration, needsTriage, quickActions, supportedActions } from '@/domain/appointments'
 import { useOpenTriage } from '@/composables/useOpenTriage'
@@ -32,6 +33,8 @@ const error = ref<unknown>(null)
 const updatedAt = ref<string | null>(null)
 
 const busyId = ref<string | null>(null)
+/** After check-in, offer to link a pass card to the visit that was just opened. */
+const linkFor = ref<{ id: string; name: string } | null>(null)
 const actionError = ref<unknown>(null)
 const notice = ref<string | null>(null)
 
@@ -76,6 +79,10 @@ async function run(appointment: Appointment, action: string): Promise<void> {
   try {
     const updated = await runAppointmentAction(appointment.id, action)
     const who = updated.patient?.full_name ?? appointment.patient?.full_name ?? ''
+    if (action === 'check_in' && auth.can('tags.assign')) {
+      const patient = updated.patient ?? appointment.patient
+      if (patient) linkFor.value = { id: patient.id, name: patient.full_name }
+    }
     notice.value =
       action === 'check_in' && updated.queue_number !== null
         ? t('reception.done.checkInQueue', { name: who, queue: updated.queue_number })
@@ -266,10 +273,39 @@ onBeforeUnmount(() => {
         </section>
       </div>
     </template>
+    <Teleport to="body">
+      <div v-if="linkFor" class="link-backdrop" @keydown.esc="linkFor = null">
+        <div class="link-dialog" role="dialog" aria-modal="true" aria-labelledby="link-card-title">
+          <LinkCardPanel :patient-id="linkFor.id" :patient-name="linkFor.name" autofocus />
+          <div class="buttons">
+            <button type="button" class="secondary link-close" @click="linkFor = null">{{ t('cards.link.closeDialog') }}</button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </section>
 </template>
 
 <style scoped>
+.link-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: start center;
+  padding: var(--space-6) var(--space-3);
+  background: rgba(6, 33, 180, 0.35);
+}
+
+.link-dialog {
+  width: min(100%, 36rem);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border-top: 6px solid var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-2);
+}
+
 .updated {
   color: var(--color-text-muted);
 }

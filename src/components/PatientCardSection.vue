@@ -36,6 +36,9 @@ const recentlyClosed = computed(() => {
   return Date.now() - new Date(last.closed_at).getTime() < 24 * 3600 * 1000 ? last : null
 })
 const canAssign = computed(() => auth.can('tags.assign'))
+/** Walk-ins: open a visit and link a card in one step. */
+const canOpenWithCard = computed(() => canAssign.value && auth.can('visits.open'))
+const walkIn = ref(false)
 /** Replacing is a front-office task: needs card management as well as assignment. */
 const canReplace = computed(() => canAssign.value && auth.can('tags.manage'))
 
@@ -43,6 +46,7 @@ async function load(): Promise<void> {
   loading.value = true
   error.value = null
   replacing.value = false
+  walkIn.value = false
   try {
     visits.value = await listPatientVisits(props.patientId)
   } catch (err) {
@@ -90,11 +94,16 @@ defineExpose({ reload: load })
         <p v-else class="muted">{{ t('cards.link.none') }}</p>
       </template>
 
-      <div v-else-if="recentlyClosed" class="warning" role="status">
-        {{ t('cards.discharge.collect', { time: formatDateTime(recentlyClosed.closed_at) ?? '' }) }}
-      </div>
-
-      <p v-else-if="!activeVisit" class="muted">{{ t('cards.discharge.noVisit') }}</p>
+      <template v-else>
+        <div v-if="recentlyClosed" class="warning" role="status">
+          {{ t('cards.discharge.collect', { time: formatDateTime(recentlyClosed.closed_at) ?? '' }) }}
+        </div>
+        <p v-else class="muted">{{ t('cards.discharge.noVisit') }}</p>
+        <template v-if="canOpenWithCard">
+          <button v-if="!walkIn" type="button" class="secondary" @click="walkIn = true">{{ t('cards.link.openVisit') }}</button>
+          <LinkCardPanel v-else :patient-id="patientId" :patient-name="patientName" open-visit @linked="load" />
+        </template>
+      </template>
     </template>
   </section>
 </template>

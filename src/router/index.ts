@@ -138,6 +138,25 @@ const router = createRouter({
       meta: { permission: 'roles.view' },
     },
     {
+      path: '/admin/tags',
+      name: 'tag-inventory',
+      component: () => import('@/features/tags/TagInventoryView.vue'),
+      meta: { permission: 'tags.view' },
+    },
+    {
+      path: '/admin/tags/print',
+      name: 'tag-print',
+      component: () => import('@/features/tags/TagPrintView.vue'),
+      meta: { permission: 'tags.view' },
+    },
+    {
+      path: '/admin/tags/:id',
+      name: 'tag-detail',
+      component: () => import('@/features/tags/TagDetailView.vue'),
+      props: true,
+      meta: { permission: 'tags.view' },
+    },
+    {
       path: '/admin/settings',
       name: 'admin-settings',
       component: () => import('@/features/admin-settings/SettingsView.vue'),

@@ -47,7 +47,7 @@ async function scanInto(wrapper: ReturnType<typeof mount>, value = 'GNH-TAG-0003
 beforeEach(() => {
   setActivePinia(createPinia())
   useAuthStore().permissions = ['tags.assign', 'tags.scan', 'visits.view']
-  for (const fn of Object.values(tags)) vi.mocked(fn).mockReset()
+  for (const fn of Object.values(tags)) if (typeof fn === 'function') vi.mocked(fn).mockReset()
 })
 
 describe('LinkCardPanel', () => {
@@ -114,6 +114,23 @@ describe('PatientCardSection', () => {
     const wrapper = mount(PatientCardSection, { props: { patientId: '01pat', patientName: 'Demo Patient' } })
     await flushPromises()
     expect(wrapper.find('#link-value').exists()).toBe(true)
+  })
+
+  it('lets a walk-in open a visit and link a card in one step', async () => {
+    useAuthStore().permissions = ['tags.assign', 'tags.scan', 'visits.view', 'visits.open']
+    vi.mocked(tags.listPatientVisits).mockResolvedValue([])
+    vi.mocked(tags.scanTag).mockResolvedValue(check('available'))
+    vi.mocked(tags.pairTag).mockResolvedValue({ id: '01card', code: 'GNH-TAG-000300', status: 'assigned', has_rfid: false })
+    const wrapper = mount(PatientCardSection, { props: { patientId: '01pat', patientName: 'Demo Patient' } })
+    await flushPromises()
+    const open = wrapper.findAll('button').find((b) => b.text() === 'Open visit and link card')
+    expect(open).toBeDefined()
+    await open!.trigger('click')
+    await scanInto(wrapper)
+    const confirm = wrapper.findAll('button').find((b) => b.text().startsWith('Link'))
+    if (confirm) await confirm.trigger('click')
+    await flushPromises()
+    expect(tags.pairTag).toHaveBeenCalledWith({ value: 'GNH-TAG-000300', patient_id: '01pat', open_visit: true })
   })
 
   it('prompts to collect the card after a recent checkout', async () => {

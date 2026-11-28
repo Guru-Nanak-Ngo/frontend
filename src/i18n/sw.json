@@ -20,7 +20,8 @@
     "reception": "Ubao wa mapokezi",
     "registration": "Usajili",
     "settings": "Mipangilio",
-    "triage": "Uchunguzi wa awali"
+    "triage": "Uchunguzi wa awali",
+    "tags": "Kadi za wagonjwa"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -38,7 +39,8 @@
       "reception": "Miadi ya leo na foleni kwa kila daktari: idhinisha, pokea, anza na kamilisha.",
       "registration": "Sajili wagonjwa wanaofika: kagua nakala, thibitisha na SHA, kamilisha KYC.",
       "settings": "Taarifa za hospitali, sheria za miadi, usajili, uchunguzi wa awali, malipo na M-Pesa.",
-      "triage": "Wagonjwa wanaosubiri uchunguzi wa awali: rekodi vipimo muhimu na weka kipaumbele."
+      "triage": "Wagonjwa wanaosubiri uchunguzi wa awali: rekodi vipimo muhimu na weka kipaumbele.",
+      "tags": "Unda, chapisha na simamia kadi za wagonjwa (QR na RFID)."
     }
   },
   "notFound": {
@@ -952,7 +954,9 @@
       "noVisit": "Mgonjwa bado hana ziara iliyo wazi. Mpokee kwanza, kisha unganisha kadi.",
       "done": "Kadi {code} imeunganishwa na {name}.",
       "current": "Kadi ya sasa",
-      "none": "Hakuna kadi iliyounganishwa na ziara ya sasa."
+      "none": "Hakuna kadi iliyounganishwa na ziara ya sasa.",
+      "openVisit": "Fungua ziara na unganisha kadi",
+      "closeDialog": "Ruka kwa sasa"
     },
     "discharge": {
       "collect": "Ziara ilifungwa {time}. Kadi haijaunganishwa tena: ichukue kutoka kwa mgonjwa.",
@@ -1092,6 +1096,111 @@
       "bpPair": "Weka shinikizo la juu na la chini.",
       "bpOrder": "Shinikizo la chini lazima liwe dogo kuliko la juu.",
       "atLeastOne": "Rekodi angalau kipimo kimoja."
+    }
+  },
+  "print": {
+    "heading": "Chapisha kadi za wagonjwa",
+    "batchIntro": "Kadi ambazo hazijatumika katika kundi \"{label}\".",
+    "selectionIntro": "Kadi ulizochagua.",
+    "nothing": "Hakuna cha kuchapisha. Chagua kadi kwenye orodha, au unda kundi.",
+    "layout": "Mpangilio",
+    "layouts": {
+      "card": "Kadi (2 × 5 kwa A4, 85.6 × 54 mm)",
+      "sticker": "Karatasi ya stika (3 × 8 kwa A4)",
+      "thermal": "Lebo ya thermal (50 × 25 mm, moja kwa ukurasa)"
+    },
+    "summary": "Kadi {count} · kurasa {pages}",
+    "tip": "Kwenye dirisha la kuchapisha, weka ukubwa 100% (\"Actual size\") na uzime vichwa na vijachini.",
+    "print": "Chapisha",
+    "qrFailed": "Misimbo ya QR haikuweza kuchorwa. Pakia ukurasa upya kisha ujaribu tena.",
+    "qrFor": "Msimbo wa QR wa kadi {code}",
+    "cardKicker": "Kadi ya mgonjwa",
+    "cardFooter": "Changanua kila kituo. Rudisha kadi unapoondoka."
+  },
+  "tagsAdmin": {
+    "heading": "Kadi za wagonjwa",
+    "intro": "Kadi tupu huundwa na kuchapishwa hapa. Kadi huunganishwa na ziara ya mgonjwa anapofika na kuachiliwa anapotoka.",
+    "all": "Zote",
+    "status": {
+      "available": "Hazijatumika",
+      "assigned": "Zinatumika",
+      "lost": "Zimepotea",
+      "retired": "Zimestaafishwa"
+    },
+    "create": "Unda kadi",
+    "generateTitle": "Unda kadi za QR",
+    "generateHint": "Huunda kadi zenye nambari za kuchapisha. Tumia jina la kundi kuzipata na kuzichapisha pamoja.",
+    "count": "Ngapi",
+    "batchLabel": "Kundi",
+    "batchLabelPlaceholder": "mfano Kadi za mapokezi Des 2026",
+    "countRange": "Chagua kati ya 1 na {max}.",
+    "generate": "Unda kadi",
+    "generated": "Kadi {count} zimeundwa ({from} – {to}).",
+    "printBatch": "Chapisha kadi hizi",
+    "rfidTitle": "Sajili kadi ya RFID",
+    "rfidHint": "Gusisha kadi kwenye kisomaji cha USB (huandika nambari ya chipu), au iandike. Nambari ya kadi hutolewa kiotomatiki.",
+    "rfidField": "Nambari ya chipu (UID)",
+    "rfidRejected": "Nambari hii ya chipu haikukubaliwa.",
+    "registered": "Kadi {code} imesajiliwa.",
+    "search": "Tafuta nambari ya kadi au chipu",
+    "scanToFind": "Changanua kadi kuitafuta",
+    "empty": "Hakuna kadi zinazolingana.",
+    "noBatch": "Hakuna kundi",
+    "printSelected": "Chapisha zilizochaguliwa ({count})",
+    "printBatchNamed": "Chapisha kadi zisizotumika katika \"{label}\"",
+    "selectAll": "Chagua zote kwenye ukurasa huu",
+    "select": "Chagua {code}",
+    "columns": {
+      "code": "Nambari ya kadi",
+      "state": "Hali",
+      "linkedTo": "Imeunganishwa na",
+      "created": "Iliundwa"
+    },
+    "backToInventory": "Rudi kwenye kadi za wagonjwa",
+    "reasons": {
+      "checkout": "Ametoka",
+      "manual": "Imeachiliwa kwa mkono",
+      "replaced": "Imebadilishwa",
+      "lost": "Imepotea",
+      "retired": "Imestaafishwa"
+    },
+    "detail": {
+      "print": "Chapisha kadi hii",
+      "qr": "Maudhui ya QR",
+      "notLinked": "Haijaunganishwa na mgonjwa.",
+      "since": "tangu {time}",
+      "lostAt": "Iliripotiwa kupotea",
+      "edit": "Hariri kundi au chipu",
+      "release": "Achilia kutoka kwa mgonjwa",
+      "lost": "Andika imepotea",
+      "retire": "Staafisha kadi",
+      "confirm": {
+        "edit": "Hariri kadi {code}",
+        "release": "Achilia {code} kutoka kwa mgonjwa? Tumia hii tu ikiwa kadi imeharibika au iliunganishwa vibaya; kutoka huachilia kadi kiotomatiki.",
+        "lost": "Andika {code} imepotea? Itaondolewa kwa mgonjwa na itaonyesha tahadhari nyekundu ikichanganuliwa.",
+        "retire": "Staafisha {code}? Haitaweza kutumika tena kamwe."
+      },
+      "go": {
+        "edit": "Hifadhi",
+        "release": "Achilia",
+        "lost": "Andika imepotea",
+        "retire": "Staafisha"
+      },
+      "done": {
+        "edit": "Kadi imesasishwa.",
+        "release": "Kadi imeachiliwa.",
+        "lost": "Kadi imeandikwa imepotea.",
+        "retire": "Kadi imestaafishwa."
+      },
+      "note": "Maelezo (si lazima, huhifadhiwa kwenye kumbukumbu za ukaguzi)",
+      "rfidUid": "Nambari ya chipu ya RFID (UID)",
+      "rfidHint": "Acha wazi ili kuondoa chipu kwenye kadi hii.",
+      "history": "Waliotumia kadi hii",
+      "noHistory": "Haijawahi kuunganishwa na mgonjwa.",
+      "linked": "Iliunganishwa",
+      "released": "Iliachiliwa",
+      "reason": "Sababu",
+      "current": "Bado imeunganishwa"
     }
   }
 }

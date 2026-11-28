@@ -13,7 +13,14 @@ import QrScanInput from '@/components/QrScanInput.vue'
 import { cardStateFromTag } from '@/domain/cards'
 import { t } from '@/i18n'
 
-const props = defineProps<{ patientId: string; patientName: string }>()
+const props = defineProps<{
+  patientId: string
+  patientName: string
+  /** Walk-ins: open an outpatient visit if the patient has none (needs `visits.open`). */
+  openVisit?: boolean
+  /** Focus the scan field straight away (e.g. in the check-in dialog). */
+  autofocus?: boolean
+}>()
 const emit = defineEmits<{ linked: [code: string] }>()
 
 const busy = ref(false)
@@ -37,7 +44,7 @@ async function onScan(value: string): Promise<void> {
       problem.value = t('cards.link.unusable')
       return
     }
-    const linked = await pairTag({ value, patient_id: props.patientId })
+    const linked = await pairTag({ value, patient_id: props.patientId, ...(props.openVisit ? { open_visit: true } : {}) })
     linkedCode.value = linked.code
     emit('linked', linked.code)
   } catch (err) {
@@ -59,7 +66,7 @@ async function onScan(value: string): Promise<void> {
     <p v-if="linkedCode" class="notice" role="status">{{ t('cards.link.done', { code: linkedCode, name: patientName }) }}</p>
     <template v-else>
       <p class="hint">{{ t('cards.link.intro') }}</p>
-      <QrScanInput id-prefix="link" :autofocus="false" :busy="busy" @scan="onScan" />
+      <QrScanInput id-prefix="link" :autofocus="autofocus ?? false" :busy="busy" @scan="onScan" />
       <p v-if="problem" class="warning" role="alert">{{ problem }}</p>
       <ApiErrorMessage v-if="error" :error="error" />
     </template>

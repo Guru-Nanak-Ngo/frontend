@@ -20,7 +20,8 @@
     "reception": "Reception board",
     "registration": "Registration",
     "settings": "Settings",
-    "triage": "Triage"
+    "triage": "Triage",
+    "tags": "Pass cards"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -38,7 +39,8 @@
       "reception": "Today's appointments and queues by doctor: approve, check in, start and complete.",
       "registration": "Register arriving patients: check duplicates, verify with SHA, complete KYC.",
       "settings": "Hospital details, booking rules, registration, triage, billing and M-Pesa.",
-      "triage": "Patients waiting for triage: record vital signs and set the priority."
+      "triage": "Patients waiting for triage: record vital signs and set the priority.",
+      "tags": "Create, print and manage patient pass cards (QR and RFID)."
     }
   },
   "notFound": {
@@ -952,7 +954,9 @@
       "noVisit": "The patient has no open visit yet. Check them in first, then link the card.",
       "done": "Card {code} linked to {name}.",
       "current": "Current card",
-      "none": "No card linked to the current visit."
+      "none": "No card linked to the current visit.",
+      "openVisit": "Open visit and link card",
+      "closeDialog": "Skip for now"
     },
     "discharge": {
       "collect": "Visit closed {time}. The card is no longer linked: collect it from the patient.",
@@ -1092,6 +1096,111 @@
       "bpPair": "Enter both systolic and diastolic.",
       "bpOrder": "Diastolic must be lower than systolic.",
       "atLeastOne": "Record at least one measurement."
+    }
+  },
+  "print": {
+    "heading": "Print pass cards",
+    "batchIntro": "Unused cards in batch \"{label}\".",
+    "selectionIntro": "The cards you selected.",
+    "nothing": "Nothing to print. Select cards in the inventory, or generate a batch.",
+    "layout": "Layout",
+    "layouts": {
+      "card": "Pass cards (2 × 5 per A4, 85.6 × 54 mm)",
+      "sticker": "Sticker sheet (3 × 8 per A4)",
+      "thermal": "Thermal label (50 × 25 mm, one per page)"
+    },
+    "summary": "{count} card(s) · {pages} page(s)",
+    "tip": "In the print dialog, set scale to 100% (\"Actual size\") and turn off headers and footers.",
+    "print": "Print",
+    "qrFailed": "The QR codes could not be drawn. Reload the page and try again.",
+    "qrFor": "QR code for card {code}",
+    "cardKicker": "Patient pass card",
+    "cardFooter": "Scan at every station. Return the card when you leave."
+  },
+  "tagsAdmin": {
+    "heading": "Pass cards",
+    "intro": "Blank cards are created and printed here. A card is linked to a patient's visit at arrival and released at checkout.",
+    "all": "All",
+    "status": {
+      "available": "Unused",
+      "assigned": "In use",
+      "lost": "Lost",
+      "retired": "Retired"
+    },
+    "create": "Create cards",
+    "generateTitle": "Generate QR cards",
+    "generateHint": "Creates numbered cards to print. Use a batch name to find and print them together.",
+    "count": "How many",
+    "batchLabel": "Batch",
+    "batchLabelPlaceholder": "e.g. Reception cards Dec 2026",
+    "countRange": "Choose between 1 and {max}.",
+    "generate": "Generate cards",
+    "generated": "{count} cards created ({from} – {to}).",
+    "printBatch": "Print these cards",
+    "rfidTitle": "Register an RFID card",
+    "rfidHint": "Tap the card on the USB reader (it types the chip number), or type it. A card number is assigned automatically.",
+    "rfidField": "Chip number (UID)",
+    "rfidRejected": "This chip number was not accepted.",
+    "registered": "Card {code} registered.",
+    "search": "Search card number or chip",
+    "scanToFind": "Scan a card to find it",
+    "empty": "No cards match.",
+    "noBatch": "No batch",
+    "printSelected": "Print selected ({count})",
+    "printBatchNamed": "Print unused cards in \"{label}\"",
+    "selectAll": "Select all on this page",
+    "select": "Select {code}",
+    "columns": {
+      "code": "Card number",
+      "state": "State",
+      "linkedTo": "Linked to",
+      "created": "Created"
+    },
+    "backToInventory": "Back to pass cards",
+    "reasons": {
+      "checkout": "Checked out",
+      "manual": "Released manually",
+      "replaced": "Replaced",
+      "lost": "Lost",
+      "retired": "Retired"
+    },
+    "detail": {
+      "print": "Print this card",
+      "qr": "QR content",
+      "notLinked": "Not linked to a patient.",
+      "since": "since {time}",
+      "lostAt": "Reported lost",
+      "edit": "Edit batch or chip",
+      "release": "Release from patient",
+      "lost": "Mark lost",
+      "retire": "Retire card",
+      "confirm": {
+        "edit": "Edit card {code}",
+        "release": "Release {code} from the patient? Use this only if the card is damaged or wrongly linked; checkout releases cards automatically.",
+        "lost": "Mark {code} as lost? It is unlinked and will show a red alert if scanned.",
+        "retire": "Retire {code}? It can never be used again."
+      },
+      "go": {
+        "edit": "Save",
+        "release": "Release",
+        "lost": "Mark lost",
+        "retire": "Retire"
+      },
+      "done": {
+        "edit": "Card updated.",
+        "release": "Card released.",
+        "lost": "Card marked as lost.",
+        "retire": "Card retired."
+      },
+      "note": "Note (optional, kept in the audit log)",
+      "rfidUid": "RFID chip number (UID)",
+      "rfidHint": "Leave empty to remove the chip from this card.",
+      "history": "Who has used this card",
+      "noHistory": "Never linked to a patient.",
+      "linked": "Linked",
+      "released": "Released",
+      "reason": "Why",
+      "current": "Still linked"
     }
   }
 }

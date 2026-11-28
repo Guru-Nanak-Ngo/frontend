@@ -1,6 +1,6 @@
 # Project Status (Front End)
 
-**As of:** 2026-11-29 · **`main`:** `3b00987` · **Checked against:** backend `8f0c9e5`, mobile `e7cd85e`, voice-agent `848c1eb`
+**As of:** 2026-11-29 · **Checked against:** backend `600859a`, mobile `e7cd85e`, voice-agent `cba6544`
 
 A one-page summary for the team. Details live in [features.md](features.md) (screens), [api-contract.md](api-contract.md) (endpoints), [team-requests.md](team-requests.md) (what we need from others) and [deployment.md](deployment.md).
 
@@ -13,6 +13,8 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 | Landing and sign-in | Role picker with side panel and heartbeat animation, sign-in, home tiles | Everyone |
 | My account | Change password, sign out everywhere | All staff |
 | **Pass cards** | **Scan card** button on every screen, scan dialog with identity confirmation, link card, replace card, collect-the-card prompt after discharge | Scan: receptionist, nurse, doctor, lab, pharmacy, admins. Link: receptionist, nurse. Replace: receptionist, admins |
+| **Triage and vital signs** | Triage queue, vital signs with NEWS2 score, nurse confirms the priority | Nurse (vitals), doctors and admins view |
+| **Pass-card inventory and printing** | Generate QR cards in batches, register RFID cards, inventory with counts and history, print A4 card sheets, stickers or thermal labels (QR drawn offline). **Link card** dialog right after check-in, and **Open visit and link card** for walk-ins | Create and print: receptionist, admins. View: nurse too |
 | **Registration** | Today's provisional patients, duplicate check with scores and staff-confirmed merge, SHA verification by OTP, manual KYC | Receptionist, nurse, admins (merge: receptionist, admins) |
 | Reception board | Day board per doctor (now serving, queue), one-click approve, check in, start, complete | All staff with appointments |
 | Appointments | Booking with slot picker ("any doctor" or a chosen doctor), appointment page with timeline, reschedule, decline, cancel, no-show | Booking: receptionist, doctor, admins |
@@ -24,7 +26,7 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 
 Shared pieces: `PatientBanner`, `StatusBadge`, `ProgressStepper`, `QrScanInput`, `SlotPicker`, the reason-required confirm panels, and English and Kiswahili for all our own text.
 
-Quality: **222 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) is bundled.
+Quality: **254 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
 
 ## 2. Production
 
@@ -32,7 +34,7 @@ Quality: **222 tests**, type-check and lint pass. The production build makes no 
 | --- | --- |
 | Front end | `https://nanak-web.techlup.co.ke`, served by `server.mjs`, which forwards `/api` (no CORS needed) |
 | API | `https://nanak-api.techlup.co.ke/api/v1`. Sign-in works through the front end (checked 2026-11-29) |
-| Deployed build | **Older than `main`:** it has pass cards but **not the Settings screen** (`3b00987`). **Redeploy `main` to get Settings** |
+| Deployed build | **Older than `main`.** Redeploy `main` to get Settings, nurse triage and pass-card printing |
 
 Redeploy: push `main` the way you deployed before (for example `git push dokku main`). Keep `VITE_API_BASE_URL` **unset**. See [deployment.md](deployment.md).
 
@@ -45,7 +47,7 @@ Redeploy: push `main` the way you deployed before (for example `git push dokku m
 | Doctor queue and consultation | **Next candidate:** backend has `appointments/doctor-queue` (ordered by triage priority). Clinical notes, diagnoses and prescriptions APIs don't exist yet |
 | Payments at reception (M-Pesa, cash, waive) | **Backend ready.** Front end not built. Appointments list `collect_payment` / `waive_fee` when relevant |
 | Departments, practitioners, schedules, fees (admin) | **Backend ready.** Front end not built |
-| Lab (orders, samples, results) | **Backend ready** (`8f0c9e5`). Front end not built. Specimen labels can reuse the card printing |
+| Lab (orders, samples, results, wristband scan) | **Backend ready** (`8f0c9e5`, `600859a`). Front end not built. Specimen labels can reuse `QrLabelSheet` |
 | Consultation notes | **Backend ready** (`8c5c9cd`): mobile Take Notes app plus Claude drafts signed by the doctor. Web review and sign not built |
 | Imaging, pharmacy, theatre, ward | No backend APIs yet |
 | DHA records, diagnosis and medicine pickers | No backend APIs yet |
@@ -72,3 +74,4 @@ Redeploy: push `main` the way you deployed before (for example `git push dokku m
 | 2026-11-29 | Production front end runs `server.mjs` (same-origin `/api` proxy) instead of `npx serve` |
 | 2026-11-29 | **Merge rule (CLAUDE.md rule 3):** flag duplicates; merge only a provisional record into an existing one, **after staff confirm**. Never automatic |
 | 2026-11-29 | Pass cards built on the backend's `/tags` API now; card expiry proposed to the backend (B19). `qr-scanner` approved as a dependency |
+| 2026-11-29 | Cards are created and printed in the app (`qrcode` approved, default layout A4 2 × 5 credit-card sheets) and linked at check-in or for walk-ins |

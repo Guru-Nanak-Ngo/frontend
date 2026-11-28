@@ -34,7 +34,7 @@ describe('ReplaceCardPanel', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     useAuthStore().permissions = ['tags.assign', 'tags.scan']
-    for (const fn of Object.values(tags)) vi.mocked(fn).mockReset()
+    for (const fn of Object.values(tags)) if (typeof fn === 'function') vi.mocked(fn).mockReset()
   })
 
   it('requires a reason before anything is sent', async () => {

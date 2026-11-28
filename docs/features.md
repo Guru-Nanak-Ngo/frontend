@@ -98,12 +98,40 @@ Pre-printed patient cards (QR, optionally RFID) identify the patient at every st
 - **Discharge:** after a checkout in the last 24 hours, the patient record says "Visit closed … collect the card from the patient".
 
 **Assumptions and limits (until backend B19):**
-1. **Linking happens after check-in,** not straight after registration, because the backend pairs cards to an **open visit**, which check-in opens.
+1. **Linking needs an open visit,** so it happens at check-in (the board offers it straight away) or, for walk-ins, with **Open visit and link card**. It doesn't happen at registration.
 2. **Cards are reused by the backend:** checkout returns a card to `available`. So a discharged patient's card scans as "not linked", not "expired", and front office could pair it again. The non-reusable `expired` state is proposed (B19).
 3. **No `CardExpired` push:** screens show the change on their next load. There's no live update.
 4. **The identity confirmation is enforced in the UI but not logged separately.** The scan itself is audited (`viewed`, with `purpose`). A confirmation endpoint is proposed (B19).
 5. **The QR value equals the printed card number** (`GNH-TAG-…`) in the backend today. The front end treats both as opaque. A separate opaque token is proposed (B19).
 6. **Nurses can link cards** (the backend gives them `tags.assign`) but **can't replace** them; replacing needs `tags.manage`.
+
+## Pass-card inventory and printing (`src/features/tags/`)
+
+Front office creates blank cards, prints them, and links one to the patient's visit when they arrive. Menu **Pass cards** (`/admin/tags`).
+
+| Screen | Who | Endpoints |
+| --- | --- | --- |
+| **Inventory** `/admin/tags`: counts per state (unused, in use, lost, retired) as filters, search by card number or chip, batch filter, **scan to find**, table with linked patient number and visit, pagination | `tags.view` (receptionist, nurse, admins) | `GET /tags?status&label&q&page&per_page` (`meta.counts`) |
+| **Generate QR cards:** how many (1–200) and a batch name. Shows the range created, then **Print these cards** | `tags.manage` (receptionist, admins) | `POST /tags/batch` `{ count, label }` |
+| **Register an RFID card:** tap the card on a USB reader (it types the chip number and Enter), or type it. A card number is assigned. Duplicate or bad chip numbers show the backend's 422 message | `tags.manage` | `POST /tags` `{ rfid_uid, label? }` |
+| **Card page** `/admin/tags/:id`: state, QR content, chip, current patient and visit, and **who has used this card** (linked, released, by whom, why). Actions with a confirm step and an optional note: edit batch or chip, release from patient, mark lost, retire; **Print this card** | `tags.view`; edit and retire `tags.manage`; release and lost `tags.assign` | `GET /tags/{id}` (with `history`), `PATCH /tags/{id}`, `POST /tags/{id}/release\|lost\|retire` |
+| **Print** `/admin/tags/print`: a batch (`?label=`, its unused cards) or the cards ticked in the inventory. Layout picker, card and page count, preview, **Print** (browser print dialog) | `tags.view` | `GET /tags?label&status=available&per_page=200` |
+
+**Printing**
+- QR codes are drawn in the browser by the bundled **`qrcode`** library (loaded only on the print page), so printing works offline. The QR holds **exactly the backend's `qr_payload`** (an opaque card code, CLAUDE.md rule 5). Labels show only the hospital name, logo and card number: **no patient data**.
+- Layouts (`components/QrLabelSheet.vue`, reusable for lab specimen labels later):
+  - **Pass cards** (default): A4, 2 × 5 credit-card size cards (85.6 × 54 mm), with cut lines. Print on card stock and cut, or on pre-perforated CR80 sheets;
+  - **Sticker sheet:** A4, 3 × 8 labels (63.5 × 33.9 mm);
+  - **Thermal label:** one 50 × 25 mm label per page, for a label printer.
+- Print at **100% scale ("Actual size") with headers and footers off**. The app header and buttons are hidden when printing.
+- The cards ticked in the inventory are passed to the print page in memory (Pinia), never in the URL.
+
+**Attaching a card when the patient arrives**
+- **Reception board:** after **Check in**, a **Link card** dialog opens for that patient (staff with `tags.assign`). Scan or type the card; it is paired with the visit check-in just opened. **Skip for now** closes it; the card can be linked later from the patient record.
+- **Walk-ins with no appointment:** on the patient record, **Open visit and link card** (`tags.assign` + `visits.open`) opens an outpatient visit and links the card in one step (`POST /tags/pair` with `open_visit: true`).
+- The checks from **Link card** above still apply: only an unused card can be linked.
+
+**Checked live** (local backend, as the receptionist, 2026-11-29): generated 6 cards, printed them on one A4 page, decoded a printed QR with the camera library (`GNH-TAG-000201`, same as its caption), opened a walk-in visit with a card (Active, `V-000025`), marked a card lost and scanned it (lost, red alert). The check-in dialog is covered by tests only: the backend offers check-in only on the appointment's day and there were no slots left that night.
 
 ## Registration (`src/features/registration/`)
 
@@ -262,6 +290,7 @@ Rules (in `userRules.ts`, with unit tests):
 | `components/StatusBadge.vue` | Coloured status label. Pass translated text |
 | `domain/triage.ts`, `composables/useOpenTriage.ts` | Vital-sign ranges and checks, override-reason rule, tones; opening triage from an appointment |
 | `components/QrScanInput.vue` | Card input: scanner (Enter), typed card number, camera (`qr-scanner`, lazy). Emits `scan` once per value |
+| `components/QrLabelSheet.vue` (+ `qrLabels.ts`) | Printable QR label sheet: items `{ key, value, caption }`, layouts `card`, `sticker`, `thermal`. Draws SVG with `qrcode`, sets the print page size, emits `ready` |
 | `components/ScanResultDialog.vue`, `CardStatusBadge.vue`, `LinkCardPanel.vue`, `ReplaceCardPanel.vue`, `PatientCardSection.vue` | Pass cards, see above. `domain/cards.ts` maps backend tag status to card state and decides when a record may open |
 | `components/PatientBanner.vue` | Patient identity strip: name, sex, age, DOB, GNH number, optional visit/token. See Patients |
 | `domain/appointments.ts` | Backend appointment statuses, tones, and how each `allowed_actions` entry maps to an endpoint (`check_in` → `check-in`, …). Display and wiring only, never transition rules |

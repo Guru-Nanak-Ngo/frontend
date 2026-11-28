@@ -499,3 +499,27 @@ main > section:not(.home) {
     transition: none !important;
   }
 }
+
+/* Printing (pass cards, labels): only the sheet goes to paper. */
+@media print {
+  .app-header,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  main > section {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: none !important;
+  }
+}

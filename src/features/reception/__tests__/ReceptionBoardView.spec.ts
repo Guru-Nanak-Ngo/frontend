@@ -97,4 +97,21 @@ describe('ReceptionBoardView', () => {
     expect(wrapper.find('.notice').text()).toBe('Checked in: Demo Patient. Queue number 3.')
     expect(api.getBoard).toHaveBeenCalledTimes(2)
   })
+
+  it('offers to link a pass card straight after check-in', async () => {
+    useAuthStore().permissions = ['appointments.view', 'appointments.check_in', 'tags.assign']
+    vi.mocked(api.getBoard).mockResolvedValue(board(appointment()))
+    vi.mocked(api.runAppointmentAction).mockResolvedValue(
+      appointment({ status: { value: 'checked_in', label: 'Checked in' }, queue_number: 3, allowed_actions: [] }),
+    )
+    const wrapper = mount(ReceptionBoardView, { global: { plugins: [router()], stubs: { teleport: true } } })
+    await flushPromises()
+    expect(wrapper.find('.link-dialog').exists()).toBe(false)
+    await wrapper.find('.appt-actions button').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.link-dialog').exists()).toBe(true)
+    expect(wrapper.find('.link-dialog #link-value').exists()).toBe(true)
+    await wrapper.find('.link-dialog .link-close').trigger('click')
+    expect(wrapper.find('.link-dialog').exists()).toBe(false)
+  })
 })
