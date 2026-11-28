@@ -1,0 +1,63 @@
+# Requests to Other Teams
+
+**From:** front end · **Updated:** 2026-11-29
+**Checked against:** backend `383ed6c`, mobile `e7cd85e`, voice-agent `9fff411`
+
+The front end has built everything the backend's current API supports. See [features.md](features.md). The clinical screens, and the headline goal **"right patient, right record"**, now wait on the items below.
+
+Each item says what is needed, why, and where the details are. **Field names in proposals are suggestions.** The owning team decides the final shape and documents it in their repo.
+
+**How to respond:** when you decide or ship something, tell the front end (or open a PR that edits this repo's docs). Then:
+- mark the item **Done** here, with the date and commit;
+- move the endpoint from **Proposed** to **Live** in [api-contract.md](api-contract.md);
+- answer the matching question in [open-questions.md](open-questions.md).
+
+---
+
+## Backend team
+
+In priority order. Items 1–4 unblock the headline feature.
+
+| # | Request | Why the front end needs it | Details | Status |
+| --- | --- | --- | --- | --- |
+| B1 | **Patients as their own resource** (`/patients`), separate from login `users`, with a permanent patient number (`PT-000123`) and search. Agree **one** shape with the voice-agent team | Registration, patient search and every clinical screen. Today patients exist only as `users` with the `patient` role | Q3, Q11 · [api-contract.md](api-contract.md) P1. The voice-agent's proposal (`voice-agent/docs/backend-requirements.md`: `name`, `phone`, `date_of_birth`, `gender`, `preferred_language` `en`/`sw`, `voice_calls_consent`) is a good starting point | Open |
+| B2 | **Possible duplicates and record links.** Return `possible_duplicates` on search, registration and SHA lookup. Add an endpoint to **link** two records that saves who confirmed. **No merge endpoint** | "Right patient, right record": flag, never merge (CLAUDE.md rule 3), and staff confirm (rule 2) | P2, P12, Q7 | Open |
+| B3 | **Name alert flag** on a patient | Banner and ward lists must show same-name risk at a glance | P3 | Open |
+| B4 | **SHA lookup endpoint.** The backend calls SHA and returns one of: found, not found, ineligible, unavailable. Returns prefill fields with their source, plus `possible_duplicates` | Registration "SHA lookup" button. A slow or failed lookup must never block registration | P5 | Open |
+| B5 | **Visits and queue** with `status` (values in CLAUDE.md), queue token (`C-014`) and `allowed_actions[]` | Front office, nurse and doctor queues. The UI never hard-codes transitions; it only offers `allowed_actions` | P4. The status labels and `ProgressStepper` are already built | Open |
+| B6 | **Apply the RBAC proposal:** the `supervisor` role, new modules (`visits`, `vitals`, `patient_links`, `imaging`, `theatre`, `inventory`, `shifts`), and a `supervisor@gurunanak.test` demo login | The agreed ten roles. Supervisor screens. Permissions for the new modules | [backend-rbac-proposal.md](backend-rbac-proposal.md) (copy-ready `config/rbac.php` snippets and tests) | Open |
+| B7 | **Doctor scope:** vitals, notes and records only for visits assigned to or covered by the doctor, otherwise `403` | CLAUDE.md access rule | Q2, P8 | Open |
+| B8 | **Role edit check:** `PUT /roles/{name}/permissions` refuses a save unless the editor holds **every** permission in the list, even ones the role already had. Suggest checking only **added** permissions | A `hospital_admin` can't even re-save the `nurse` role unchanged (403) | Q14 | Open |
+| B9 | **Fix the TLS certificate** on `nanak-api.techlup.co.ke`. It serves a certificate for `accounting.techlup.co.ke` | Browsers refuse every API call to the hosted backend | [deployment.md](deployment.md) | Open |
+| B10 | **CORS for the deployed front end:** add its origin to `FRONTEND_URL` / `CORS_ALLOWED_ORIGINS`. Or agree a same-origin reverse proxy | The deployed app (`Procfile` → `serve`) doesn't proxy `/api` | Q4 · [deployment.md](deployment.md) | Open |
+| B11 | **Stable error `code`** in error responses (alongside `message`) | `message` is English only. Kiswahili users see English validation text | Q6 | Open |
+| B12 | **Terminology search** (diagnoses, medicines) returning code and label. **DHA records** read-only, plus an audited "import item" action | Diagnosis and prescription pickers. The DHA panel on the patient summary | P6, P7 | Open (after B1–B5) |
+| B13 | **Docs:** `backend/docs/README.md` says the web app is React; it's **Vue 3** | Avoid confusion for new developers | Q5 | Open |
+
+## Voice-agent team
+
+| # | Request | Why | Details | Status |
+| --- | --- | --- | --- | --- |
+| V1 | **Agree one patients and appointments contract with the backend** (with B1). Align appointment statuses with the visit statuses in CLAUDE.md, or document how they map | Web, mobile and voice must read and write the same patient record | Q11 | Open |
+| V2 | **Keep a keyword-based emergency check as a backup** to the Gemini triage | Since `9fff411` the keyword list is gone. If the Gemini check times out or fails, the call carries on with **no** emergency check | voice-agent `src/voice_agent/safety/triage.py` | Open |
+| V3 | **`voice_agent` service role:** confirm it with the backend (B6) | The web app already treats it like `patient`: it can never sign in | Q12 | Open |
+
+## Whole team / project leads
+
+| # | Decision | Why | Details | Status |
+| --- | --- | --- | --- | --- |
+| T1 | **Outside processors and the closed network.** Call audio goes to ElevenLabs and transcripts go to Google Gemini, both outside Kenya. Does the closed-network rule cover the whole system? Who signs off under the Data Protection Act 2019 (consent, cross-border transfer, ODPC)? | CLAUDE.md rule 4 and patient privacy | Q13 | Open |
+| T2 | **Production setup:** the public hosted API, or the hospital's closed network with a reverse proxy? | Decides `VITE_API_BASE_URL`, CORS and how the system is hosted | Q4 · [deployment.md](deployment.md) | Open |
+| T3 | **Approve the brand:** the hospital logo and colours taken from gurunanakhospital.co.ke | CLAUDE.md treats brand as a placeholder until confirmed | [features.md](features.md) → Branding | Open |
+| T4 | **Kiswahili review** of UI text, especially role names and clinical status labels (`src/i18n/sw.json`) | Written by the front end, not by a native clinical speaker | `src/i18n/sw.json` | Open |
+| T5 | **Review and merge the front-end PRs, in order:** `auth-login` → `admin-users` → `admin-audit-logs` → `account-settings` → `admin-roles` → `ui-brand-landing` → `deploy-procfile` → `status-stepper`. Or merge `feature/status-stepper` alone, since it contains all of them | `main` only has the scaffold. The docs and the ten-role `CLAUDE.md` are not on `main` yet | GitHub `Guru-Nanak-Ngo/frontend` | Open |
+
+---
+
+## Already done (for reference)
+
+| Item | Resolved by |
+| --- | --- |
+| Audit log API (was Q8 / P11) | backend `a5113cc`. The front-end screen is built |
+| Voice agent targets Kenya, not India (was Q10) | voice-agent `299a53d` |
+| One role list for the project (was Q1) | Front end adopted ten roles (backend keys plus `supervisor`), pending B6 |

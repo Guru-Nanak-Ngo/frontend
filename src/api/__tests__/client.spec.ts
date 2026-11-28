@@ -1,33 +1,117 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, kindForStatus, request } from '../client'
+import {
+  ApiError,
+  kindForStatus,
+  request,
+  requestData,
+  setTokenProvider,
+  setUnauthorizedHandler,
+} from '../client'
 
-function mockFetch(impl: () => Promise<Response>) {
-  vi.stubGlobal('fetch', vi.fn<() => Promise<Response>>(impl))
+type FetchMock = ReturnType<typeof vi.fn<(url: string, init: RequestInit) => Promise<Response>>>
+
+function mockFetch(impl: () => Promise<Response>): FetchMock {
+  const fn = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(impl)
+  vi.stubGlobal('fetch', fn)
+  return fn
+}
+
+function envelope(data: unknown, extra: Record<string, unknown> = {}): string {
+  return JSON.stringify({ success: true, message: 'OK', data, meta: {}, errors: null, ...extra })
+}
+
+function sentHeaders(fn: FetchMock): Record<string, string> {
+  const [, init] = fn.mock.calls[0] as unknown as [string, RequestInit]
+  return init.headers as Record<string, string>
 }
 
 describe('api client', () => {
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    setTokenProvider(() => null)
+    setUnauthorizedHandler(null)
+  })
 
   it('maps HTTP statuses to error kinds', () => {
+    expect(kindForStatus(400)).toBe('client')
     expect(kindForStatus(401)).toBe('unauthorized')
     expect(kindForStatus(403)).toBe('forbidden')
     expect(kindForStatus(404)).toBe('not_found')
-    expect(kindForStatus(422)).toBe('client')
+    expect(kindForStatus(422)).toBe('validation')
+    expect(kindForStatus(429)).toBe('rate_limited')
     expect(kindForStatus(503)).toBe('server')
   })
 
-  it('returns parsed JSON on success', async () => {
-    mockFetch(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }))
-    await expect(request<{ ok: boolean }>('/ping')).resolves.toEqual({ ok: true })
+  it('unwraps the envelope and returns data and meta', async () => {
+    const pagination = { current_page: 1, per_page: 15, total: 1, last_page: 1 }
+    mockFetch(async () => new Response(envelope([{ id: 'a' }], { meta: { pagination } }), { status: 200 }))
+    await expect(request('/users')).resolves.toEqual({ data: [{ id: 'a' }], meta: { pagination } })
   })
 
-  it('throws a forbidden ApiError on 403 without leaking the body', async () => {
+  it('requestData returns only data', async () => {
+    mockFetch(async () => new Response(envelope({ ok: true }), { status: 200 }))
+    await expect(requestData<{ ok: boolean }>('/ping')).resolves.toEqual({ ok: true })
+  })
+
+  it('treats a non-envelope success body as a server error', async () => {
+    mockFetch(async () => new Response('<html></html>', { status: 200 }))
+    await expect(request('/x')).rejects.toMatchObject({ kind: 'server', status: 200 })
+  })
+
+  it('sends the Bearer token when one is set, and no cookies', async () => {
+    setTokenProvider(() => 'tok-123')
+    const fn = mockFetch(async () => new Response(envelope(null), { status: 200 }))
+    await request('/x')
+    expect(sentHeaders(fn).Authorization).toBe('Bearer tok-123')
+    const [, init] = fn.mock.calls[0] as unknown as [string, RequestInit]
+    expect(init.credentials).toBeUndefined()
+  })
+
+  it('omits Authorization when there is no token', async () => {
+    const fn = mockFetch(async () => new Response(envelope(null), { status: 200 }))
+    await request('/x')
+    expect(sentHeaders(fn).Authorization).toBeUndefined()
+  })
+
+  it('throws a forbidden ApiError on 403 without leaking the body or path', async () => {
     mockFetch(async () => new Response('{"secret":"Jane Example"}', { status: 403 }))
     const err = await request('/x').catch((e: unknown) => e)
     expect(err).toBeInstanceOf(ApiError)
     expect((err as ApiError).kind).toBe('forbidden')
     expect((err as ApiError).message).not.toContain('Jane')
     expect((err as ApiError).message).not.toContain('/x')
+  })
+
+  it('returns field errors on 422', async () => {
+    const body = JSON.stringify({
+      success: false,
+      message: 'The given data was invalid.',
+      data: null,
+      meta: {},
+      errors: { email: ['The email field is required.'] },
+    })
+    mockFetch(async () => new Response(body, { status: 422 }))
+    const err = (await request('/x', { method: 'POST', body: {} }).catch((e: unknown) => e)) as ApiError
+    expect(err.kind).toBe('validation')
+    expect(err.fieldErrors).toEqual({ email: ['The email field is required.'] })
+  })
+
+  it('returns a rate_limited error on 429', async () => {
+    mockFetch(async () => new Response(envelope(null, { success: false }), { status: 429 }))
+    await expect(request('/x')).rejects.toMatchObject({ kind: 'rate_limited', status: 429 })
+  })
+
+  it('captures the X-Request-Id header on errors', async () => {
+    mockFetch(async () => new Response('{}', { status: 500, headers: { 'X-Request-Id': 'req-42' } }))
+    await expect(request('/x')).rejects.toMatchObject({ kind: 'server', requestId: 'req-42' })
+  })
+
+  it('calls the unauthorized handler on 401', async () => {
+    const handler = vi.fn<() => void>()
+    setUnauthorizedHandler(handler)
+    mockFetch(async () => new Response('{}', { status: 401 }))
+    await expect(request('/x')).rejects.toMatchObject({ kind: 'unauthorized' })
+    expect(handler).toHaveBeenCalledOnce()
   })
 
   it('throws a network ApiError when fetch fails', async () => {
@@ -38,11 +122,10 @@ describe('api client', () => {
   })
 
   it('sends JSON bodies with a content type', async () => {
-    const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(async () => new Response(null, { status: 204 }))
-    vi.stubGlobal('fetch', fetchMock)
-    await request('/x', { method: 'POST', body: { a: 1 } })
-    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
+    const fn = mockFetch(async () => new Response(null, { status: 204 }))
+    await expect(request('/x', { method: 'POST', body: { a: 1 } })).resolves.toEqual({ data: undefined, meta: {} })
+    const [, init] = fn.mock.calls[0] as unknown as [string, RequestInit]
     expect(init.body).toBe('{"a":1}')
-    expect((init.headers as Record<string, string>)['Content-Type']).toBe('application/json')
+    expect(sentHeaders(fn)['Content-Type']).toBe('application/json')
   })
 })

@@ -1,18 +1,97 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import './meta'
 
-// Route params must be opaque IDs only: never names, ID numbers or health data.
+// Route params must be opaque IDs (ULIDs) only: never names, ID numbers or health data.
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: '/welcome',
+      name: 'welcome',
+      component: () => import('@/features/welcome/WelcomeView.vue'),
+      meta: { public: true },
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: () => import('@/features/auth/LoginView.vue'),
+      meta: { public: true },
+    },
     {
       path: '/',
       name: 'home',
       component: () => import('@/features/home/HomeView.vue'),
     },
     {
+      path: '/account',
+      name: 'account',
+      component: () => import('@/features/account/AccountView.vue'),
+    },
+    {
+      path: '/admin/users',
+      name: 'admin-users',
+      component: () => import('@/features/admin-users/UserListView.vue'),
+      meta: { permission: 'users.view' },
+    },
+    {
+      path: '/admin/users/new',
+      name: 'admin-user-new',
+      component: () => import('@/features/admin-users/UserFormView.vue'),
+      meta: { permission: 'users.create' },
+    },
+    {
+      path: '/admin/users/:id',
+      name: 'admin-user',
+      component: () => import('@/features/admin-users/UserDetailView.vue'),
+      props: true,
+      meta: { permission: 'users.view' },
+    },
+    {
+      path: '/admin/users/:id/edit',
+      name: 'admin-user-edit',
+      component: () => import('@/features/admin-users/UserFormView.vue'),
+      props: true,
+      meta: { permission: 'users.update' },
+    },
+    {
+      path: '/admin/roles',
+      name: 'admin-roles',
+      component: () => import('@/features/admin-roles/RoleListView.vue'),
+      meta: { permission: 'roles.view' },
+    },
+    {
+      path: '/admin/roles/:name',
+      name: 'admin-role',
+      component: () => import('@/features/admin-roles/RoleDetailView.vue'),
+      props: true,
+      meta: { permission: 'roles.view' },
+    },
+    {
+      path: '/admin/audit-logs',
+      name: 'admin-audit-logs',
+      component: () => import('@/features/admin-audit-logs/AuditLogListView.vue'),
+      meta: { permission: 'audit_logs.view' },
+    },
+    // Development only: never registered in production builds.
+    ...(import.meta.env.DEV
+      ? [
+          {
+            path: '/dev/components',
+            name: 'dev-components',
+            component: () => import('@/features/dev/ComponentGallery.vue'),
+          },
+        ]
+      : []),
+    {
+      path: '/access-denied',
+      name: 'access-denied',
+      component: () => import('@/features/home/AccessDeniedView.vue'),
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/features/home/NotFoundView.vue'),
+      meta: { public: true },
     },
   ],
 })

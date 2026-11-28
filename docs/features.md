@@ -1,0 +1,117 @@
+# Built Features
+
+What each screen does, who can open it, and which endpoints it calls. Update this file in the same PR that changes a screen.
+
+## Branding
+
+- Logo, emblem and favicon come from the hospital's public website (gurunanakhospital.co.ke), fetched 2026-11-28 and **bundled** in `src/assets/brand/` and `public/favicon.png`. Nothing loads from the internet at runtime.
+- Colours live only in `src/styles/tokens.css`: logo royal blue `#0528e3`, website theme blue `#0621b4`, logo light blue `#1f66fb`, logo yellow `#facf07`. Yellow is never used for text on white; it's paired with dark blue text. Text and background pairs meet 4.5:1 contrast.
+- `components/BrandLogo.vue` renders the full logo or the round emblem.
+- Pending the team's final confirmation of brand use (CLAUDE.md: placeholders until confirmed).
+
+## Landing page (`src/features/welcome/`)
+
+| Route | Who | Endpoints |
+| --- | --- | --- |
+| `/welcome` | Anyone signed out (signed-in users go to home) | none |
+
+- Shows the nine staff roles from [roles.md](roles.md), grouped into clinical care, front office and finance, and management. Each tile links to `/login?role=<key>`. `patient` is never offered; patients are pointed to the mobile app.
+- **The chosen role is a label only.** It shows on sign-in ("Signing in as Nurse") and personalises the greeting. It is kept in memory, never stored and never sent to the server. Access always comes from the account's real roles and permissions. If the account doesn't hold the chosen role, home shows a warning listing the roles it does hold.
+- Only known staff role keys are accepted from `?role=`. Anything else is ignored.
+- Opening `/` while signed out lands here. Deep links still go straight to sign-in and come back afterwards. Sign out returns here.
+
+## Home (`src/features/home/HomeView.vue`)
+
+- Greeting, the role you're working as, and tiles for every screen your permissions allow (`src/app/navigation.ts`, shared with the header menu).
+- Roles whose clinical screens don't exist yet see only "My account", plus a note that their screens are coming.
+
+## Sign in and session
+
+| Route | Who | Endpoints |
+| --- | --- | --- |
+| `/login` | Anyone | `POST /auth/login` |
+| every screen | Signed-in staff | `GET /auth/me` on page load, `POST /auth/logout` on sign out |
+
+- The token is kept in memory and `sessionStorage`. It survives a reload and ends when the tab closes. It is never stored in `localStorage`.
+- On `401` (expired, revoked or suspended), the session is cleared and the user goes back to sign in.
+- Accounts whose only roles are `patient` or `voice_agent` get the access-denied screen.
+- Each route declares the permission it needs (`meta.permission` in `src/router/index.ts`). Without it, the user sees `/access-denied`. The server still enforces every permission.
+
+## My account (`src/features/account/`)
+
+| Route | Who | Endpoints |
+| --- | --- | --- |
+| `/account` | Every signed-in staff member (header link "My account") | `POST /auth/change-password`, `POST /auth/logout-all` |
+
+- Shows your own profile (read-only). Changes to name, email or roles go through an administrator.
+- **Change password:** checks before sending (8+ characters, letters and numbers, different from the current one, confirmation matches). Production is stricter, and the server's message appears next to the field. You stay signed in here, and every other device is signed out. The password fields are cleared after every attempt.
+- **Sign out everywhere:** needs a confirm step. It signs out every device, including this one, then goes to sign in. If the call fails, you stay signed in and see the error, so you never believe other devices are signed out when they aren't.
+
+## Staff accounts (`src/features/admin-users/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/admin/users` | `users.view` | `GET /users` (search, role, status, sort, page). Also `GET /roles` for the role filter, if the user has `roles.view` |
+| `/admin/users/new` | `users.create` | `GET /roles`, `POST /users` |
+| `/admin/users/:id` | `users.view` | `GET /users/{id}`, plus the actions below |
+| `/admin/users/:id/edit` | `users.update` | `GET /users/{id}`, `PATCH /users/{id}` (changed fields only) |
+
+Actions on the account screen. Each one is shown only when the user has the permission, and each needs an explicit confirm:
+
+| Action | Permission | Endpoint | Notes |
+| --- | --- | --- | --- |
+| Change roles | `users.assign_roles` + `roles.view` | `PUT /users/{id}/roles` | `super_admin` is offered only to super admins |
+| Suspend / reactivate | `users.suspend` | `PATCH /users/{id}/status` | Optional reason, saved in the audit log. Suspending signs the user out everywhere |
+| Delete | `users.delete` | `DELETE /users/{id}` | Soft delete: the record stays for the audit trail |
+
+Rules (in `userRules.ts`, with unit tests):
+- Your own account: no role, status or delete actions. The screen explains why.
+- A `super_admin` account can only be changed by a super admin.
+- Edit sends only the changed fields. A blank password keeps the current one. A new password signs the user out on all devices.
+- Validation errors from the server (`422`) appear next to the right field. Server messages are English only for now (Q6).
+- The form warns before you leave with unsaved changes. Submit is disabled while saving.
+- Search and filters stay in page state, not in the URL.
+
+## Roles and permissions (`src/features/admin-roles/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/admin/roles` | `roles.view` | `GET /roles`, `GET /roles/matrix` |
+| `/admin/roles/:name` | `roles.view` (editing needs `roles.update`) | `GET /roles/{name}`, `GET /roles/matrix`, `PUT /roles/{name}/permissions` |
+
+- The overview lists every role (users, permission count, system or custom) and a full role × permission table.
+- The editor groups permissions by module. Saving takes two steps: **Review changes** shows exactly what is added and removed and how many users are affected, then **Save permissions**.
+- Rules (in `roleRules.ts`, mirroring the backend policy):
+  - Only a super admin can edit the `super_admin` role.
+  - You can't add a permission you don't hold yourself. Those checkboxes are disabled.
+  - The backend refuses a save if the role keeps **any** permission you don't hold (Q14). The screen lists them, and you can remove them or ask a super admin.
+- Editing a **system** role shows a warning: `rbac:sync` resets system roles on every backend release, so lasting changes belong in the backend's `config/rbac.php`.
+- Permission names show as translated "Module: Action" labels. Unknown modules or actions fall back to the raw name.
+- Warns before you leave with unsaved changes.
+
+## Audit log (`src/features/admin-audit-logs/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/admin/audit-logs` | `audit_logs.view` | `GET /audit-logs` (event, tag, from/to, request_id, user_id, subject_type + subject_id, page) |
+
+- Read-only. There are no edit or delete controls, because the backend has none.
+- Filters stay in page state. The account screen links here with `?user_id=` ("Actions by this account") or `?subject_type=user&subject_id=` ("History of this account"). Both values are opaque ULIDs.
+- "Details" expands one entry: before/after values per field, category, IP, request reference and device.
+- Values can include an attempted email (failed sign-in) or a suspension reason. They are only shown on screen: never logged, and never put in a URL.
+- Events the UI doesn't know yet show as "Other event" instead of breaking the list.
+
+## Shared building blocks
+
+| Piece | Use it for |
+| --- | --- |
+| `src/api/client.ts` | Every backend call: envelope, token, typed errors |
+| `components/ApiErrorMessage.vue` | Translated error message plus request ID. Never shows response bodies |
+| `components/StatusBadge.vue` | Coloured status label. Pass translated text |
+| `domain/workflows.ts` | Visit, lab and theatre status lists, copied exactly from CLAUDE.md, plus display helpers (`statusTone`, `statusLabelKey`, `stepperModel`). **Display only:** what a user may do next comes from the API's `allowed_actions`, never from list order |
+| `components/WorkflowStatusBadge.vue` | `<WorkflowStatusBadge workflow="lab" :status="order.status" />`: translated label and colour. Finished = green, `rejected` = red, unknown = amber with the raw value, so backend changes get noticed |
+| `components/ProgressStepper.vue` | `<ProgressStepper workflow="visit" :status="visit.status" />`: where an item is up to. Visit inpatient statuses (`admitted` … `discharged`) show the inpatient path. `rejected` and unknown statuses show a message instead of guessed progress. `compact` prop for list rows. The current step is announced with `aria-current="step"` |
+| `/dev/components` | Development-only gallery of the components above, using sample statuses. Not included in production builds |
+| `components/PaginationControls.vue` | Previous / next for any list that returns `meta.pagination` |
+| `composables/useUnsavedChangesGuard.ts` | Warns before leaving a form with unsaved changes |
+| `i18n/format.ts` → `formatDateTime` | Dates in the user's language (`en-KE` / `sw-KE`) |

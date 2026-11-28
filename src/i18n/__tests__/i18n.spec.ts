@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
+import { ROLE_KEYS } from '@/api/auth'
 import { locale, messages, setLocale, t } from '../index'
 
 type Tree = { readonly [key: string]: string | Tree }
@@ -32,5 +33,15 @@ describe('i18n', () => {
 
   it('returns the key when it is missing', () => {
     expect(t('does.not.exist')).toBe('does.not.exist')
+  })
+  it('fills in {placeholders}', () => {
+    expect(t('home.greeting', { name: 'Demo Nurse' })).toBe('Welcome, Demo Nurse')
+    expect(t('home.greeting')).toBe('Welcome, {name}')
+  })
+
+  it('has a label for every agreed role', () => {
+    for (const lang of Object.values(messages)) {
+      for (const role of ROLE_KEYS) expect(lang.roles[role]).toBeTruthy()
+    }
   })
 })

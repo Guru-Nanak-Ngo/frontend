@@ -1,22 +1,463 @@
 {
   "app": {
-    "title": "Mfumo wa Hospitali",
+    "title": "Hospitali ya Guru Nanak",
     "skipToContent": "Ruka hadi maudhui makuu",
-    "language": "Lugha"
+    "language": "Lugha",
+    "mainNav": "Menyu kuu",
+    "subtitle": "Mfumo wa usimamizi wa hospitali",
+    "languages": {
+      "en": "English",
+      "sw": "Kiswahili"
+    }
+  },
+  "nav": {
+    "home": "Mwanzo",
+    "users": "Akaunti za wafanyakazi",
+    "auditLogs": "Kumbukumbu za ukaguzi",
+    "account": "Akaunti yangu",
+    "roles": "Majukumu na ruhusa"
   },
   "home": {
-    "heading": "Karibu",
-    "intro": "Chagua sehemu kwenye menyu ili kuanza."
+    "greeting": "Karibu, {name}",
+    "workingAs": "Unafanya kazi kama {role}",
+    "yourRoles": "Majukumu yako",
+    "yourScreens": "Skrini zako",
+    "roleMissing": "Akaunti yako haina jukumu la {chosen}. Umeingia kwa: {actual}. Muulize msimamizi wa hospitali ikiwa hili si sahihi.",
+    "comingSoon": "Skrini za matibabu za jukumu lako zinatengenezwa na zitaonekana hapa.",
+    "tiles": {
+      "users": "Unda na simamia akaunti za wafanyakazi, majukumu na hali.",
+      "roles": "Tazama na rekebisha kile kila jukumu linaruhusiwa.",
+      "auditLogs": "Kagua kuingia na mabadiliko.",
+      "account": "Badilisha nenosiri lako au toka kila mahali."
+    }
   },
   "notFound": {
     "heading": "Ukurasa haupatikani",
     "backHome": "Rudi mwanzo"
+  },
+  "accessDenied": {
+    "heading": "Huna ruhusa",
+    "body": "Akaunti yako haina ruhusa ya kufungua skrini hii. Muulize msimamizi wa hospitali ikiwa unaihitaji.",
+    "patientAccount": "Programu hii ya wavuti ni ya wafanyakazi wa hospitali. Wagonjwa wanaweza kutumia programu ya simu.",
+    "backHome": "Rudi mwanzo"
+  },
+  "auth": {
+    "heading": "Ingia",
+    "intro": "Tumia akaunti yako ya mfanyakazi wa hospitali.",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "submit": "Ingia",
+    "submitting": "Inaingia…",
+    "signOut": "Toka",
+    "emailRequired": "Weka barua pepe yako.",
+    "emailInvalid": "Weka barua pepe sahihi.",
+    "passwordRequired": "Weka nenosiri lako.",
+    "invalidCredentials": "Barua pepe au nenosiri si sahihi.",
+    "suspended": "Akaunti yako imesimamishwa. Wasiliana na msimamizi wa hospitali.",
+    "signingInAs": "Unaingia kama",
+    "changeRole": "Badilisha jukumu",
+    "chooseRole": "Chagua jukumu lako kwanza",
+    "roleIsLabel": "Ruhusa zako zinatoka kwenye akaunti yako, si kwenye jukumu ulilochagua."
+  },
+  "roles": {
+    "super_admin": "Msimamizi mkuu wa mfumo",
+    "hospital_admin": "Msimamizi wa hospitali",
+    "supervisor": "Msimamizi wa zamu",
+    "receptionist": "Mhudumu wa mapokezi",
+    "nurse": "Muuguzi",
+    "doctor": "Daktari",
+    "lab_technician": "Mtaalamu wa maabara",
+    "pharmacist": "Mfamasia",
+    "accountant": "Mhasibu",
+    "patient": "Mgonjwa",
+    "voice_agent": "Wakala wa sauti (huduma)"
   },
   "errors": {
     "network": "Imeshindwa kufikia seva. Angalia muunganisho na ujaribu tena.",
     "forbidden": "Huna ruhusa ya kuona taarifa hii.",
     "unauthorized": "Kipindi chako kimeisha. Tafadhali ingia tena.",
     "notFound": "Kipengee ulichoomba hakikupatikana.",
-    "server": "Hitilafu imetokea kwenye seva. Tafadhali jaribu tena."
+    "server": "Hitilafu imetokea kwenye seva. Tafadhali jaribu tena.",
+    "validation": "Baadhi ya sehemu zinahitaji kurekebishwa.",
+    "rateLimited": "Majaribio mengi mno. Subiri dakika moja kisha ujaribu tena.",
+    "requestId": "Kumbukumbu: {id}"
+  },
+  "common": {
+    "loading": "Inapakia…",
+    "retry": "Jaribu tena",
+    "cancel": "Ghairi",
+    "saving": "Inahifadhi…",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "pageOf": "Ukurasa {page} kati ya {total}",
+    "pagination": "Kurasa",
+    "none": "—",
+    "unsavedChanges": "Una mabadiliko ambayo hayajahifadhiwa. Ondoka kwenye ukurasa huu na uyapoteze?"
+  },
+  "users": {
+    "listHeading": "Akaunti za wafanyakazi",
+    "newUser": "Akaunti mpya",
+    "searchLabel": "Tafuta jina, barua pepe, simu au nambari ya mfanyakazi",
+    "roleFilter": "Jukumu",
+    "anyRole": "Majukumu yote",
+    "statusFilter": "Hali",
+    "anyStatus": "Hali zote",
+    "sortLabel": "Panga kwa",
+    "directionLabel": "Mpangilio",
+    "sort": {
+      "name": "Jina",
+      "email": "Barua pepe",
+      "created_at": "Tarehe ya kuundwa",
+      "last_login_at": "Mara ya mwisho kuingia"
+    },
+    "direction": {
+      "asc": "A hadi Z / za zamani kwanza",
+      "desc": "Z hadi A / mpya kwanza"
+    },
+    "empty": "Hakuna akaunti zinazolingana na vichujio hivi.",
+    "total": "Akaunti {total}",
+    "never": "Hajawahi",
+    "status": {
+      "active": "Hai",
+      "suspended": "Imesimamishwa"
+    },
+    "backToList": "Rudi kwenye akaunti za wafanyakazi",
+    "backToAccount": "Rudi kwenye akaunti",
+    "createHeading": "Akaunti mpya",
+    "editHeading": "Hariri akaunti",
+    "create": "Unda akaunti",
+    "saveChanges": "Hifadhi mabadiliko",
+    "passwordHintCreate": "Angalau herufi 8. Mfumo halisi unaweza kuhitaji nenosiri lenye nguvu zaidi.",
+    "passwordHintEdit": "Acha wazi ili kubaki na nenosiri la sasa. Nenosiri jipya humtoa mtumiaji kwenye vifaa vyote.",
+    "fields": {
+      "name": "Jina kamili",
+      "email": "Barua pepe",
+      "phone": "Simu",
+      "employeeNo": "Nambari ya mfanyakazi",
+      "password": "Nenosiri",
+      "passwordConfirmation": "Thibitisha nenosiri",
+      "roles": "Majukumu",
+      "status": "Hali",
+      "lastLogin": "Mara ya mwisho kuingia",
+      "created": "Iliundwa"
+    },
+    "validation": {
+      "nameRequired": "Weka jina kamili.",
+      "nameTooLong": "Jina ni refu mno (herufi 255 zaidi).",
+      "emailRequired": "Weka barua pepe.",
+      "emailInvalid": "Weka barua pepe sahihi.",
+      "phoneTooLong": "Nambari ya simu ni ndefu mno (herufi 30 zaidi).",
+      "employeeNoTooLong": "Nambari ya mfanyakazi ni ndefu mno (herufi 50 zaidi).",
+      "passwordRequired": "Weka nenosiri.",
+      "passwordTooShort": "Tumia angalau herufi 8.",
+      "passwordMismatch": "Manenosiri hayalingani.",
+      "rolesRequired": "Chagua angalau jukumu moja."
+    },
+    "blocked": {
+      "self": "Hii ni akaunti yako. Msimamizi mwingine lazima abadilishe majukumu au hali yake.",
+      "superAdmin": "Msimamizi mkuu wa mfumo pekee ndiye anayeweza kubadilisha akaunti hii."
+    },
+    "actions": {
+      "edit": "Hariri taarifa",
+      "rolesHeading": "Majukumu",
+      "saveRoles": "Hifadhi majukumu",
+      "rolesHint": "Mabadiliko yanaanza kutumika kwenye hatua inayofuata ya mtumiaji.",
+      "rolesSaved": "Majukumu yamesasishwa.",
+      "statusHeading": "Hali ya akaunti",
+      "suspend": "Simamisha akaunti",
+      "reactivate": "Rejesha akaunti",
+      "suspendWarning": "Mtumiaji anatolewa kwenye vifaa vyote mara moja.",
+      "reason": "Sababu (si lazima, huhifadhiwa kwenye kumbukumbu za ukaguzi)",
+      "confirmSuspend": "Simamisha sasa",
+      "confirmReactivate": "Rejesha sasa",
+      "statusSaved": "Hali ya akaunti imesasishwa.",
+      "deleteHeading": "Futa akaunti",
+      "delete": "Futa akaunti",
+      "deleteWarning": "Mtumiaji hataweza kuingia tena. Rekodi inahifadhiwa kwa ajili ya ukaguzi.",
+      "confirmDelete": "Futa sasa",
+      "deleted": "Akaunti imefutwa.",
+      "historyOfAccount": "Historia ya akaunti hii",
+      "actionsByAccount": "Vitendo vya akaunti hii"
+    }
+  },
+  "audit": {
+    "heading": "Kumbukumbu za ukaguzi",
+    "intro": "Rekodi ya kusoma tu ya kuingia na mabadiliko ya akaunti na majukumu. Rekodi haziwezi kuhaririwa wala kufutwa.",
+    "filteredByActor": "Inaonyesha vitendo vya akaunti moja.",
+    "filteredBySubject": "Inaonyesha historia ya akaunti moja.",
+    "clearFilter": "Onyesha rekodi zote",
+    "eventFilter": "Tukio",
+    "anyEvent": "Matukio yote",
+    "tagFilter": "Aina",
+    "anyTag": "Aina zote",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "requestIdFilter": "Kumbukumbu ya ombi",
+    "empty": "Hakuna rekodi zinazolingana na vichujio hivi.",
+    "total": "Rekodi {total}",
+    "showDetails": "Maelezo",
+    "hideDetails": "Ficha",
+    "noChanges": "Hakuna mabadiliko ya sehemu yaliyorekodiwa kwa tukio hili.",
+    "system": "Mfumo",
+    "unknownActor": "Mtumiaji asiyejulikana",
+    "validation": {
+      "toBeforeFrom": "Tarehe ya mwisho haiwezi kuwa kabla ya tarehe ya kuanzia."
+    },
+    "columns": {
+      "time": "Muda",
+      "event": "Tukio",
+      "actor": "Imefanywa na",
+      "subject": "Rekodi",
+      "details": "Maelezo",
+      "field": "Sehemu",
+      "before": "Kabla",
+      "after": "Baada",
+      "tags": "Aina",
+      "ip": "Anwani ya IP",
+      "request": "Ombi",
+      "device": "Kifaa"
+    },
+    "subjects": {
+      "user": "Akaunti",
+      "role": "Jukumu"
+    },
+    "tags": {
+      "auth": "Kuingia",
+      "security": "Usalama",
+      "rbac": "Majukumu na ruhusa",
+      "console": "Kazi ya mfumo"
+    },
+    "fields": {
+      "status": "Hali",
+      "reason": "Sababu",
+      "roles": "Majukumu",
+      "permissions": "Ruhusa",
+      "email": "Barua pepe",
+      "name": "Jina",
+      "phone": "Simu",
+      "employee_no": "Nambari ya mfanyakazi",
+      "password": "Nenosiri"
+    },
+    "events": {
+      "login": "Ameingia",
+      "login_failed": "Kuingia kumeshindwa",
+      "logout": "Ametoka",
+      "password_changed": "Nenosiri limebadilishwa",
+      "status_changed": "Hali imebadilishwa",
+      "roles_changed": "Majukumu yamebadilishwa",
+      "permissions_changed": "Ruhusa zimebadilishwa",
+      "created": "Imeundwa",
+      "updated": "Imesasishwa",
+      "deleted": "Imefutwa",
+      "restored": "Imerejeshwa",
+      "force_deleted": "Imefutwa kabisa",
+      "viewed": "Imetazamwa",
+      "unknown": "Tukio jingine"
+    }
+  },
+  "account": {
+    "heading": "Akaunti yangu",
+    "profileHint": "Ili kubadilisha jina, barua pepe au majukumu yako, muulize msimamizi wa hospitali.",
+    "password": {
+      "heading": "Badilisha nenosiri",
+      "intro": "Kubadilisha nenosiri kunakuacha umeingia hapa na kukutoa kwenye vifaa vingine vyote.",
+      "current": "Nenosiri la sasa",
+      "new": "Nenosiri jipya",
+      "confirm": "Thibitisha nenosiri jipya",
+      "rules": "Angalau herufi 8, zenye herufi na nambari. Mfumo halisi unaweza pia kuhitaji herufi kubwa na ndogo na alama.",
+      "submit": "Badilisha nenosiri",
+      "changed": "Nenosiri limebadilishwa. Umetolewa kwenye vifaa vyako vingine."
+    },
+    "devices": {
+      "heading": "Toka kila mahali",
+      "intro": "Tumia hii ikiwa ulisahau kutoka kwenye kompyuta ya pamoja, au kifaa kimepotea.",
+      "signOutAll": "Toka kwenye vifaa vyote",
+      "warning": "Utatolewa kwenye kila kifaa, pamoja na hiki.",
+      "confirm": "Toka kila mahali sasa",
+      "signingOut": "Inatoka…"
+    },
+    "validation": {
+      "currentRequired": "Weka nenosiri lako la sasa.",
+      "newRequired": "Weka nenosiri jipya.",
+      "tooShort": "Tumia angalau herufi 8.",
+      "lettersAndNumbers": "Tumia herufi na nambari pamoja.",
+      "sameAsCurrent": "Nenosiri jipya lazima liwe tofauti na la sasa.",
+      "mismatch": "Manenosiri mapya hayalingani."
+    }
+  },
+  "permissions": {
+    "modules": {
+      "users": "Akaunti za wafanyakazi",
+      "roles": "Majukumu",
+      "patients": "Wagonjwa",
+      "appointments": "Miadi",
+      "medical_records": "Rekodi za matibabu",
+      "prescriptions": "Maagizo ya dawa",
+      "lab_orders": "Maagizo ya maabara",
+      "pharmacy": "Hifadhi ya dawa",
+      "billing": "Malipo",
+      "reports": "Ripoti",
+      "audit_logs": "Kumbukumbu za ukaguzi",
+      "settings": "Mipangilio",
+      "visits": "Ziara na foleni",
+      "vitals": "Vipimo muhimu",
+      "patient_links": "Huenda ni nakala",
+      "imaging": "Picha za uchunguzi",
+      "theatre": "Chumba cha upasuaji",
+      "inventory": "Hifadhi ya vifaa",
+      "shifts": "Zamu na mbadala",
+      "doctors": "Madaktari",
+      "feedback": "Maoni ya wagonjwa"
+    },
+    "actions": {
+      "view": "Tazama",
+      "create": "Unda",
+      "update": "Hariri",
+      "delete": "Futa",
+      "suspend": "Simamisha",
+      "assign_roles": "Toa majukumu",
+      "view_own": "Tazama zako",
+      "update_own": "Hariri zako",
+      "create_own": "Unda zako",
+      "cancel": "Ghairi",
+      "cancel_own": "Ghairi zako",
+      "dispense": "Toa dawa",
+      "record_results": "Rekodi matokeo",
+      "refund": "Rudisha pesa",
+      "export": "Hamisha",
+      "request": "Omba",
+      "schedule": "Panga ratiba",
+      "confirm_cover": "Thibitisha mbadala"
+    }
+  },
+  "rolesAdmin": {
+    "heading": "Majukumu na ruhusa",
+    "intro": "Kile kila jukumu linaruhusiwa kufanya. Seva hukagua kila ruhusa; skrini hii inaonyesha na kuhariri tu.",
+    "columns": {
+      "role": "Jukumu",
+      "description": "Maelezo",
+      "users": "Watumiaji",
+      "permissions": "Ruhusa",
+      "type": "Aina",
+      "permission": "Ruhusa"
+    },
+    "system": "Jukumu la mfumo",
+    "custom": "Jukumu maalum",
+    "matrixHeading": "Ruhusa zote kwa kila jukumu",
+    "matrixIntro": "Alama ya tiki inamaanisha jukumu lina ruhusa hiyo.",
+    "granted": "Imetolewa",
+    "notGranted": "Haijatolewa",
+    "backToList": "Rudi kwenye majukumu na ruhusa",
+    "usersWithRole": "Watumiaji {count} wana jukumu hili.",
+    "blocked": {
+      "noPermission": "Unaweza kutazama jukumu hili lakini huwezi kulibadilisha.",
+      "superAdminRole": "Msimamizi mkuu wa mfumo pekee ndiye anayeweza kubadilisha jukumu la msimamizi mkuu."
+    },
+    "systemWarning": "Hili ni jukumu la mfumo. Mabadiliko yanayofanywa hapa yanarudishwa kwenye mpangilio uliokubaliwa wakati wa sasisho lijalo la mfumo. Waombe timu ya backend wafanye mabadiliko ya kudumu kwenye config/rbac.php.",
+    "otherPermissions": "Ruhusa nyingine za jukumu hili:",
+    "blockingIntro": "Huwezi kuhifadhi wakati jukumu lina ruhusa ambazo wewe mwenyewe huna. Ziondoe, au muulize msimamizi mkuu wa mfumo:",
+    "review": "Kagua mabadiliko",
+    "discard": "Tupa mabadiliko",
+    "confirmHeading": "Thibitisha mabadiliko ya ruhusa",
+    "adding": "Zinaongezwa",
+    "removing": "Zinaondolewa",
+    "confirmEffect": "Hii inaathiri watumiaji {count} kuanzia hatua yao inayofuata.",
+    "confirm": "Hifadhi ruhusa",
+    "saved": "Ruhusa za jukumu zimesasishwa."
+  },
+  "brand": {
+    "logoAlt": "Hospitali ya Guru Nanak Ramgarhia Sikh"
+  },
+  "welcome": {
+    "heading": "Mfumo wa usimamizi wa hospitali",
+    "intro": "Chagua jukumu lako ili uingie.",
+    "groups": {
+      "clinical": "Huduma za matibabu",
+      "support": "Mapokezi na fedha",
+      "administration": "Usimamizi na utawala"
+    },
+    "signIn": "Ingia",
+    "patients": "Wagonjwa: tafadhali tumieni programu ya simu ya Hospitali ya Guru Nanak.",
+    "staffOnly": "Kwa wafanyakazi wa hospitali walioidhinishwa pekee. Kuingia na mabadiliko hurekodiwa kwenye kumbukumbu za ukaguzi.",
+    "signInWithoutRole": "Ingia bila kuchagua jukumu"
+  },
+  "roleInfo": {
+    "receptionist": "Usajili, ukaguzi wa SHA, miadi na foleni.",
+    "nurse": "Uchunguzi wa awali, vipimo muhimu, maelezo ya uuguzi na wodi.",
+    "doctor": "Mashauriano, utambuzi, maagizo ya dawa na vipimo.",
+    "lab_technician": "Sampuli za maabara na picha, matokeo na utoaji.",
+    "pharmacist": "Kutoa dawa na hifadhi ya dawa.",
+    "accountant": "Malipo, uthibitisho wa ada na kurudisha pesa.",
+    "supervisor": "Ratiba ya upasuaji, hifadhi ya vifaa na zamu mbadala.",
+    "hospital_admin": "Akaunti za wafanyakazi, majukumu, ripoti na ukaguzi.",
+    "super_admin": "Usimamizi kamili wa mfumo."
+  },
+  "status": {
+    "unknown": "Hali isiyojulikana ({status})",
+    "visit": {
+      "booked": "Imewekwa miadi",
+      "registered": "Amesajiliwa",
+      "fee_cleared": "Ada imelipwa",
+      "triage_done": "Uchunguzi wa awali umekamilika",
+      "queued": "Yuko kwenye foleni",
+      "called": "Ameitwa",
+      "with_doctor": "Yuko na daktari",
+      "orders_pending": "Maagizo yanasubiri",
+      "results_ready": "Matokeo yako tayari",
+      "prescribed": "Ameandikiwa dawa",
+      "dispensed": "Dawa zimetolewa",
+      "cleared": "Ameruhusiwa",
+      "closed": "Imefungwa",
+      "admitted": "Amelazwa",
+      "theatre": "Yuko chumba cha upasuaji",
+      "post_op": "Baada ya upasuaji",
+      "discharged": "Ameruhusiwa kutoka hospitali"
+    },
+    "lab": {
+      "ordered": "Imeagizwa",
+      "payment_cleared": "Malipo yamekamilika",
+      "sample_collected": "Sampuli imechukuliwa",
+      "received": "Imepokelewa maabara",
+      "in_analysis": "Inachunguzwa",
+      "result_entered": "Matokeo yameingizwa",
+      "verified": "Imethibitishwa",
+      "released": "Imetolewa",
+      "rejected": "Imekataliwa"
+    },
+    "theatre": {
+      "requested": "Imeombwa",
+      "pre_op_assessment": "Tathmini kabla ya upasuaji",
+      "consent_signed": "Idhini imesainiwa",
+      "scheduled": "Imepangwa",
+      "in_pre_op": "Maandalizi ya upasuaji",
+      "in_theatre": "Ndani ya chumba cha upasuaji",
+      "surgery_in_progress": "Upasuaji unaendelea",
+      "surgery_complete": "Upasuaji umekamilika",
+      "recovery": "Anapata nafuu",
+      "handed_to_ward": "Amekabidhiwa wodi"
+    }
+  },
+  "stepper": {
+    "label": {
+      "visit": "Maendeleo ya ziara",
+      "lab": "Maendeleo ya agizo la maabara",
+      "theatre": "Maendeleo ya upasuaji"
+    },
+    "branchLabel": "Maendeleo ya mgonjwa aliyelazwa",
+    "branchNote": "Ziara hii iko kwenye njia ya kulazwa.",
+    "exception": "Hali: {status}. Kipengee hiki kiko nje ya njia ya kawaida. Angalia maelezo yake.",
+    "unknown": "{status}. Skrini bado haitambui hali hii, kwa hivyo maendeleo hayaonyeshwi.",
+    "state": {
+      "done": "imekamilika",
+      "current": "hatua ya sasa",
+      "upcoming": "haijaanza"
+    }
+  },
+  "dev": {
+    "gallery": "Maonyesho ya vipengele (uundaji pekee)",
+    "galleryIntro": "Vipengele vya pamoja vya matibabu vyenye hali za mfano. Hakuna data ya mgonjwa.",
+    "statusBadges": "Beji za hali",
+    "steppers": "Hatua za maendeleo",
+    "compact": "Fupi"
   }
 }

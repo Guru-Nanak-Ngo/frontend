@@ -14,11 +14,16 @@ Headline problem: **Right patient, right record** (same-name patients, one summa
 6. **No patient data in URLs, localStorage, console logs or error messages.** Hiding a button is not security: handle 403 responses gracefully.
 7. **No secrets in the repo.** Use `.env.example` with placeholders.
 
-## Roles (exactly these seven)
-`front_office`, `nurse`, `doctor`, `lab_tech`, `pharmacy`, `supervisor`, `admin`.
+## Roles (these ten; keys match the backend `config/rbac.php`)
+`super_admin`, `hospital_admin`, `supervisor`, `receptionist`, `nurse`, `doctor`, `lab_technician`, `pharmacist`, `accountant`, `patient`.
 
-- Doctors see vitals and notes only for visits assigned to them (or covered by them). Handle the access-denied state.
-- Lab tech also covers imaging. Supervisor covers theatre scheduling, inventory and shift cover. Pharmacy covers pharmacy stock.
+Full table, permissions and the backend proposal: `docs/roles.md`.
+
+- Build the UI from the `permissions` array returned by `/auth/me`, not from role names. A user can hold several roles (for example `nurse` + `supervisor`).
+- `receptionist` is the front office. `hospital_admin` is the admin; `super_admin` is IT/system owner.
+- Doctors see vitals and notes only for visits assigned to them (or covered by them). Covering is a scope, not a role. Handle the access-denied state.
+- `lab_technician` also covers imaging. `supervisor` covers theatre scheduling, inventory and shift cover. `pharmacist` covers pharmacy stock. `accountant` covers billing and fee clearance.
+- `patient` is self-service on mobile and the voice agent only. It never logs in to this web app.
 
 ## Domain reference
 - Visit status: `booked`, `registered`, `fee_cleared`, `triage_done`, `queued`, `called`, `with_doctor`, `orders_pending`, `results_ready`, `prescribed`, `dispensed`, `cleared`, `closed`. Branch: `admitted`, `theatre`, `post_op`, `discharged`.
