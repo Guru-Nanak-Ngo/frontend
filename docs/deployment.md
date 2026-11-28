@@ -45,6 +45,8 @@ dokku config:unset <frontend-app> VITE_API_BASE_URL
 git push dokku main            # or: dokku ps:rebuild <frontend-app>
 ```
 
+**Deployed build (checked 2026-11-29): older than `main`.** It has pass cards but not the Settings screen. Redeploy `main` to bring it up to date.
+
 Check afterwards: sign in at `https://nanak-web.techlup.co.ke`. In the browser's network tab, login goes to `nanak-web.techlup.co.ke/api/v1/auth/login` and returns `200`.
 
 > The demo logins (password `password`) work on the production API. Don't enter real patient data until the backend turns demo data off (team-requests **B16**).

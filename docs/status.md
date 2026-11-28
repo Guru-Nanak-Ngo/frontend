@@ -1,0 +1,73 @@
+# Project Status (Front End)
+
+**As of:** 2026-11-29 · **`main`:** `3b00987` · **Checked against:** backend `89025b6`, mobile `e7cd85e`, voice-agent `54c3cf5`
+
+A one-page summary for the team. Details live in [features.md](features.md) (screens), [api-contract.md](api-contract.md) (endpoints), [team-requests.md](team-requests.md) (what we need from others) and [deployment.md](deployment.md).
+
+---
+
+## 1. What's built
+
+| Area | Screens | Who sees it (default roles) |
+| --- | --- | --- |
+| Landing and sign-in | Role picker with side panel and heartbeat animation, sign-in, home tiles | Everyone |
+| My account | Change password, sign out everywhere | All staff |
+| **Pass cards** | **Scan card** button on every screen, scan dialog with identity confirmation, link card, replace card, collect-the-card prompt after discharge | Scan: receptionist, nurse, doctor, lab, pharmacy, admins. Link: receptionist, nurse. Replace: receptionist, admins |
+| **Registration** | Today's provisional patients, duplicate check with scores and staff-confirmed merge, SHA verification by OTP, manual KYC | Receptionist, nurse, admins (merge: receptionist, admins) |
+| Reception board | Day board per doctor (now serving, queue), one-click approve, check in, start, complete | All staff with appointments |
+| Appointments | Booking with slot picker ("any doctor" or a chosen doctor), appointment page with timeline, reschedule, decline, cancel, no-show | Booking: receptionist, doctor, admins |
+| Patients | Register list and search, new patient, record page (banner, masked ID, insurance cover, card, history), edit, archive | View: most staff. Archive: admins |
+| Staff accounts | List, create, edit, roles, suspend, delete | Admins |
+| Roles and permissions | Role list, permission matrix, role editor | Admins |
+| **Settings** | Tabs per group (hospital, appointments, registration, triage, visits, billing, M-Pesa), forms drawn from the backend, masked secrets, M-Pesa test and rotate | **Super admin, hospital admin** |
+| Audit log | Filters, change details, links to records | Admins |
+
+Shared pieces: `PatientBanner`, `StatusBadge`, `ProgressStepper`, `QrScanInput`, `SlotPicker`, the reason-required confirm panels, and English and Kiswahili for all our own text.
+
+Quality: **222 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) is bundled.
+
+## 2. Production
+
+| | |
+| --- | --- |
+| Front end | `https://nanak-web.techlup.co.ke`, served by `server.mjs`, which forwards `/api` (no CORS needed) |
+| API | `https://nanak-api.techlup.co.ke/api/v1`. Sign-in works through the front end (checked 2026-11-29) |
+| Deployed build | **Older than `main`:** it has pass cards but **not the Settings screen** (`3b00987`). **Redeploy `main` to get Settings** |
+
+Redeploy: push `main` the way you deployed before (for example `git push dokku main`). Keep `VITE_API_BASE_URL` **unset**. See [deployment.md](deployment.md).
+
+> ⚠️ Demo logins (password `password`) work on the production API (**B16**). Don't enter real patient data until the backend turns demo data off.
+
+## 3. Not built yet (and why)
+
+| Area | Status |
+| --- | --- |
+| Triage and vital signs (nurse) | **Backend ready** (`89025b6`). Next front-end candidate: triage queue, record vitals, confirm or override the suggested priority |
+| Doctor queue and consultation | Backend has `appointments/doctor-queue`. Clinical notes, diagnoses and prescriptions APIs don't exist yet |
+| Payments at reception (M-Pesa, cash, waive) | **Backend ready.** Front end not built. Appointments list `collect_payment` / `waive_fee` when relevant |
+| Departments, practitioners, schedules, fees (admin) | **Backend ready.** Front end not built |
+| Lab, imaging, pharmacy, theatre, ward | No backend APIs yet |
+| DHA records, diagnosis and medicine pickers | No backend APIs yet |
+| Card "expired" state, live card events, identity-confirmation log | Proposed to the backend (**B19**) |
+
+## 4. Waiting on other teams (most important first)
+
+1. **B16:** turn off demo logins and demo data on public servers before real data. *Urgent.*
+2. **B19:** pass cards that expire at discharge and are never reused, plus an identity-confirmation log.
+3. **B15:** allergies and the name alert on the patient, so `PatientBanner` can show them.
+4. **B6:** the `supervisor` role (the landing page already offers it).
+5. **B14 / Q18 / Q19:** full-name patient search, and search terms kept out of URLs.
+6. **B17:** a pointer to the existing record in the register 409.
+7. **B18:** the demo patient still has an Indian phone number.
+8. **T1 / Q13:** sign-off on call audio and transcripts going to ElevenLabs and Gemini. The voice-agent's new live console (`54c3cf5`) also shows patient speech, so keep it off, or restrict access, on shared servers (V4).
+9. **T3 / T4:** brand approval and a Kiswahili review.
+
+## 5. Decisions made
+
+| Date | Decision |
+| --- | --- |
+| 2026-11-28 | Ten roles (backend keys plus `supervisor`). The UI checks permissions, never role names |
+| 2026-11-29 | Work directly on `main`, no feature branches; docs updated with every change |
+| 2026-11-29 | Production front end runs `server.mjs` (same-origin `/api` proxy) instead of `npx serve` |
+| 2026-11-29 | **Merge rule (CLAUDE.md rule 3):** flag duplicates; merge only a provisional record into an existing one, **after staff confirm**. Never automatic |
+| 2026-11-29 | Pass cards built on the backend's `/tags` API now; card expiry proposed to the backend (B19). `qr-scanner` approved as a dependency |
