@@ -379,7 +379,31 @@
     "signIn": "Ingia",
     "patients": "Wagonjwa: tafadhali tumieni programu ya simu ya Hospitali ya Guru Nanak.",
     "staffOnly": "Kwa wafanyakazi wa hospitali walioidhinishwa pekee. Kuingia na mabadiliko hurekodiwa kwenye kumbukumbu za ukaguzi.",
-    "signInWithoutRole": "Ingia bila kuchagua jukumu"
+    "signInWithoutRole": "Ingia bila kuchagua jukumu",
+    "chooseHint": "Chagua jukumu unalofanyia kazi leo. Utaingia kwa akaunti yako ya mfanyakazi.",
+    "panel": {
+      "label": "Kuhusu mfumo",
+      "lead": "Mfumo mmoja wa usajili, huduma za matibabu, maabara, famasia na utawala katika Hospitali ya Guru Nanak Ramgarhia Sikh, Nairobi.",
+      "foot": "Umejengwa kwa ajili ya mtandao wa ndani wa hospitali. Kwa wafanyakazi walioidhinishwa pekee.",
+      "points": {
+        "rightPatient": {
+          "title": "Mgonjwa sahihi, rekodi sahihi",
+          "text": "Wagonjwa wenye majina yanayofanana huwekewa alama ili wafanyakazi wakague, hawaunganishwi kiotomatiki."
+        },
+        "staffDecide": {
+          "title": "Wafanyakazi ndio huamua",
+          "text": "Chochote mfumo unachopendekeza ni pendekezo tu. Wafanyakazi hukithibitisha, na mfumo hurekodi aliyethibitisha."
+        },
+        "roles": {
+          "title": "Skrini sahihi kwa kila jukumu",
+          "text": "Kila jukumu huona kile kinachohitajika, na kila badiliko huhifadhiwa kwenye kumbukumbu za ukaguzi."
+        },
+        "languages": {
+          "title": "Kiingereza na Kiswahili",
+          "text": "Badilisha lugha wakati wowote kutoka upau wa juu."
+        }
+      }
+    }
   },
   "roleInfo": {
     "receptionist": "Usajili, ukaguzi wa SHA, miadi na foleni.",

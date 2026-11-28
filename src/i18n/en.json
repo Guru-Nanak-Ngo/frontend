@@ -379,7 +379,31 @@
     "signIn": "Sign in",
     "patients": "Patients: please use the Guru Nanak Hospital mobile app.",
     "staffOnly": "For authorised hospital staff only. Sign-ins and changes are recorded in the audit log.",
-    "signInWithoutRole": "Sign in without choosing a role"
+    "signInWithoutRole": "Sign in without choosing a role",
+    "chooseHint": "Pick the role you are working in today. You'll sign in with your own staff account.",
+    "panel": {
+      "label": "About the system",
+      "lead": "One system for registration, clinical care, lab, pharmacy and administration at Guru Nanak Ramgarhia Sikh Hospital, Nairobi.",
+      "foot": "Built for the hospital's own network. For authorised staff only.",
+      "points": {
+        "rightPatient": {
+          "title": "Right patient, right record",
+          "text": "Patients with the same name are flagged for staff to check, never merged automatically."
+        },
+        "staffDecide": {
+          "title": "Staff decide",
+          "text": "Anything the system suggests is a proposal. Staff confirm it, and the system records who did."
+        },
+        "roles": {
+          "title": "The right screens for each role",
+          "text": "Each role sees what it needs, and every change is kept in the audit log."
+        },
+        "languages": {
+          "title": "English and Kiswahili",
+          "text": "Switch language at any time from the top bar."
+        }
+      }
+    }
   },
   "roleInfo": {
     "receptionist": "Registration, SHA lookup, appointments and the queue.",

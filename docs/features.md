@@ -6,7 +6,7 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 
 - Logo, emblem and favicon come from the hospital's public website (gurunanakhospital.co.ke), fetched 2026-11-28 and **bundled** in `src/assets/brand/` and `public/favicon.png`. Nothing loads from the internet at runtime.
 - Colours live only in `src/styles/tokens.css`: logo royal blue `#0528e3`, website theme blue `#0621b4`, logo light blue `#1f66fb`, logo yellow `#facf07`. Yellow is never used for text on white; it's paired with dark blue text. Text and background pairs meet 4.5:1 contrast.
-- `components/BrandLogo.vue` renders the full logo or the round emblem.
+- `components/BrandLogo.vue` renders the full logo (`full`), the white-text logo for blue backgrounds (`light`) or the round emblem (`emblem`).
 - Pending the team's final confirmation of brand use (CLAUDE.md: placeholders until confirmed).
 
 ## Landing page (`src/features/welcome/`)
@@ -15,6 +15,7 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 | --- | --- | --- |
 | `/welcome` | Anyone signed out (signed-in users go to home) | none |
 
+- **Side panel** (left; on top on small screens): the white-text hospital logo, a one-line description of the system, four design principles (right patient right record, staff decide, role-based screens with audit, English and Kiswahili), and a heartbeat line with a pulse sweeping across it (`components/PulseLine.vue`, inline SVG and CSS, no assets). The pulse is hidden from screen readers and stops for users who prefer reduced motion. On small screens the panel shrinks to logo, title and pulse so the role tiles stay in view.
 - Shows the nine staff roles from [roles.md](roles.md), grouped into clinical care, front office and finance, and management. Each tile links to `/login?role=<key>`. `patient` is never offered; patients are pointed to the mobile app.
 - **The chosen role is a label only.** It shows on sign-in ("Signing in as Nurse") and personalises the greeting. It is kept in memory, never stored and never sent to the server. Access always comes from the account's real roles and permissions. If the account doesn't hold the chosen role, home shows a warning listing the roles it does hold.
 - Only known staff role keys are accepted from `?role=`. Anything else is ignored.

@@ -1,10 +1,18 @@
 <script setup lang="ts">
-/** Hospital logo, bundled locally (closed network). `emblem` = round mark only. */
+/**
+ * Hospital logo, bundled locally (closed network).
+ * `full` = logo with dark text, `light` = logo with white text (for brand-blue
+ * backgrounds), `emblem` = round mark only.
+ */
 import emblemUrl from '@/assets/brand/emblem.svg'
+import logoLightUrl from '@/assets/brand/logo-light.png'
 import logoUrl from '@/assets/brand/logo.png'
 import { t } from '@/i18n'
 
-withDefaults(defineProps<{ variant?: 'full' | 'emblem'; size?: string }>(), { variant: 'full', size: undefined })
+withDefaults(defineProps<{ variant?: 'full' | 'light' | 'emblem'; size?: string }>(), {
+  variant: 'full',
+  size: undefined,
+})
 </script>
 
 <template>
@@ -17,7 +25,7 @@ withDefaults(defineProps<{ variant?: 'full' | 'emblem'; size?: string }>(), { va
   />
   <img
     v-else
-    :src="logoUrl"
+    :src="variant === 'light' ? logoLightUrl : logoUrl"
     :alt="t('brand.logoAlt')"
     class="brand-logo"
     :style="size ? { height: size } : undefined"
@@ -35,5 +43,6 @@ withDefaults(defineProps<{ variant?: 'full' | 'emblem'; size?: string }>(), { va
   height: 4.5rem;
   width: auto;
   max-width: 100%;
+  object-fit: contain;
 }
 </style>

@@ -44,5 +44,9 @@ describe('WelcomeView', () => {
     expect(tiles.map((a) => a.attributes('href'))).toContain('/login?role=nurse')
     expect(wrapper.text()).toContain('Nurse')
     expect(wrapper.text()).toContain('Patients: please use')
+    // Side panel: about text, and a decorative pulse hidden from screen readers.
+    expect(wrapper.find('aside').attributes('aria-label')).toBe('About the system')
+    expect(wrapper.text()).toContain('Right patient, right record')
+    expect(wrapper.find('.pulse').attributes('aria-hidden')).toBe('true')
   })
 })
