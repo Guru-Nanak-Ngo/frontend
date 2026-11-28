@@ -37,6 +37,11 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
   const roles = ref<string[]>([])
   const permissions = ref<string[]>([])
+  /**
+   * Role picked on the landing page. Memory only, and never sent to the server.
+   * It only labels the session: access comes from `roles` and `permissions`.
+   */
+  const chosenRole = ref<string | null>(null)
 
   let restoring: Promise<void> | null = null
 
@@ -44,6 +49,11 @@ export const useAuthStore = defineStore('auth', () => {
 
   /** Staff may use the web app. Patient and service accounts (voice agent) may not. */
   const isWebUser = computed(() => roles.value.some((role) => !NON_WEB_ROLES.includes(role)))
+
+  /** The chosen role, if the account really holds it. */
+  const activeRole = computed(() => (chosenRole.value && roles.value.includes(chosenRole.value) ? chosenRole.value : null))
+  /** True when a role was chosen that the account doesn't hold. */
+  const chosenRoleMissing = computed(() => chosenRole.value !== null && !roles.value.includes(chosenRole.value))
 
   function can(permission: string): boolean {
     return permissions.value.includes(permission)
@@ -60,12 +70,14 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = null
     roles.value = []
     permissions.value = []
+    chosenRole.value = null
     restoring = null
     writeToken(null)
   }
 
-  async function login(email: string, password: string): Promise<void> {
+  async function login(email: string, password: string, role: string | null = null): Promise<void> {
     const result = await authApi.login(email, password, authApi.deviceName())
+    chosenRole.value = role
     token.value = result.token
     writeToken(result.token)
     setSession(result)
@@ -111,5 +123,21 @@ export const useAuthStore = defineStore('auth', () => {
     clear()
   }
 
-  return { token, user, roles, permissions, isAuthenticated, isWebUser, can, login, restore, logout, logoutAll, clear }
+  return {
+    token,
+    user,
+    roles,
+    permissions,
+    chosenRole,
+    activeRole,
+    chosenRoleMissing,
+    isAuthenticated,
+    isWebUser,
+    can,
+    login,
+    restore,
+    logout,
+    logoutAll,
+    clear,
+  }
 })

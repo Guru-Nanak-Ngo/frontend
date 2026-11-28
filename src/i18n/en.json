@@ -1,9 +1,14 @@
 {
   "app": {
-    "title": "Hospital System",
+    "title": "Guru Nanak Hospital",
     "skipToContent": "Skip to main content",
     "language": "Language",
-    "mainNav": "Main menu"
+    "mainNav": "Main menu",
+    "subtitle": "Hospital management system",
+    "languages": {
+      "en": "English",
+      "sw": "Kiswahili"
+    }
   },
   "nav": {
     "home": "Home",
@@ -13,8 +18,18 @@
     "roles": "Roles and permissions"
   },
   "home": {
-    "heading": "Welcome",
-    "intro": "Choose a module from the menu to begin."
+    "greeting": "Welcome, {name}",
+    "workingAs": "Working as {role}",
+    "yourRoles": "Your roles",
+    "yourScreens": "Your screens",
+    "roleMissing": "Your account doesn't have the {chosen} role. You are signed in with: {actual}. Ask a hospital administrator if this is wrong.",
+    "comingSoon": "The clinical screens for your role are being built and will appear here.",
+    "tiles": {
+      "users": "Create and manage staff accounts, roles and status.",
+      "roles": "See and adjust what each role may do.",
+      "auditLogs": "Review sign-ins and changes.",
+      "account": "Change your password or sign out everywhere."
+    }
   },
   "notFound": {
     "heading": "Page not found",
@@ -34,12 +49,15 @@
     "submit": "Sign in",
     "submitting": "Signing in…",
     "signOut": "Sign out",
-    "signedInAs": "Signed in as {name}",
     "emailRequired": "Enter your email.",
     "emailInvalid": "Enter a valid email address.",
     "passwordRequired": "Enter your password.",
     "invalidCredentials": "The email or password is incorrect.",
-    "suspended": "Your account is suspended. Contact the hospital administrator."
+    "suspended": "Your account is suspended. Contact the hospital administrator.",
+    "signingInAs": "Signing in as",
+    "changeRole": "Change role",
+    "chooseRole": "Choose your role first",
+    "roleIsLabel": "Your access comes from your account, not from the role you chose."
   },
   "roles": {
     "super_admin": "Super administrator",
@@ -346,5 +364,32 @@
     "confirmEffect": "This affects {count} users from their next action.",
     "confirm": "Save permissions",
     "saved": "Role permissions updated."
+  },
+  "brand": {
+    "logoAlt": "Guru Nanak Ramgarhia Sikh Hospital"
+  },
+  "welcome": {
+    "heading": "Hospital management system",
+    "intro": "Choose your role to sign in.",
+    "groups": {
+      "clinical": "Clinical care",
+      "support": "Front office and finance",
+      "administration": "Management and administration"
+    },
+    "signIn": "Sign in",
+    "patients": "Patients: please use the Guru Nanak Hospital mobile app.",
+    "staffOnly": "For authorised hospital staff only. Sign-ins and changes are recorded in the audit log.",
+    "signInWithoutRole": "Sign in without choosing a role"
+  },
+  "roleInfo": {
+    "receptionist": "Registration, SHA lookup, appointments and the queue.",
+    "nurse": "Triage, vitals, nursing notes and ward care.",
+    "doctor": "Consultations, diagnoses, prescriptions and orders.",
+    "lab_technician": "Lab and imaging samples, results and release.",
+    "pharmacist": "Dispensing and pharmacy stock.",
+    "accountant": "Billing, fee clearance and refunds.",
+    "supervisor": "Theatre scheduling, inventory and shift cover.",
+    "hospital_admin": "Staff accounts, roles, reports and audit.",
+    "super_admin": "Full system administration."
   }
 }

@@ -22,11 +22,14 @@ export function safeRedirect(value: unknown): string | null {
 
 export function resolveAccess(to: RouteLocationNormalized, auth: AccessState): true | RouteLocationRaw {
   if (to.meta.public) {
-    if (to.name === 'login' && auth.isAuthenticated) return safeRedirect(to.query.redirect) ?? { name: 'home' }
+    if ((to.name === 'login' || to.name === 'welcome') && auth.isAuthenticated) {
+      return safeRedirect(to.query.redirect) ?? { name: 'home' }
+    }
     return true
   }
   if (!auth.isAuthenticated) {
-    return to.name === 'home' ? { name: 'login' } : { name: 'login', query: { redirect: to.fullPath } }
+    // The landing page lets staff pick their role; deep links go straight to sign-in.
+    return to.name === 'home' ? { name: 'welcome' } : { name: 'login', query: { redirect: to.fullPath } }
   }
   if (to.name === 'access-denied') return true
   if (!auth.isWebUser) return { name: 'access-denied' }

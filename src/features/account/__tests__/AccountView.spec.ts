@@ -19,7 +19,7 @@ async function render() {
     history: createMemoryHistory(),
     routes: [
       { path: '/', name: 'account', component: AccountView },
-      { path: '/login', name: 'login', component: { template: '<div />' } },
+      { path: '/welcome', name: 'welcome', component: { template: '<div />' } },
     ],
   })
   await router.push('/')
@@ -82,7 +82,7 @@ describe('AccountView', () => {
     expect(wrapper.find('#account-current_password-error').text()).toBe('The password is incorrect.')
   })
 
-  it('asks for confirmation, then signs out everywhere and goes to login', async () => {
+  it('asks for confirmation, then signs out everywhere and goes to the landing page', async () => {
     vi.mocked(authApi.logoutAll).mockResolvedValue()
     const { wrapper, router } = await render()
     await wrapper.findAll('button').find((b) => b.text() === 'Sign out of all devices')!.trigger('click')
@@ -91,6 +91,6 @@ describe('AccountView', () => {
     await flushPromises()
     expect(authApi.logoutAll).toHaveBeenCalledOnce()
     expect(useAuthStore().isAuthenticated).toBe(false)
-    expect(router.currentRoute.value.name).toBe('login')
+    expect(router.currentRoute.value.name).toBe('welcome')
   })
 })

@@ -2,6 +2,29 @@
 
 What each screen does, who can open it, and which endpoints it calls. Update this file in the same PR that changes a screen.
 
+## Branding
+
+- Logo, emblem and favicon come from the hospital's public website (gurunanakhospital.co.ke), fetched 2026-11-28 and **bundled** in `src/assets/brand/` and `public/favicon.png`. Nothing loads from the internet at runtime.
+- Colours live only in `src/styles/tokens.css`: logo royal blue `#0528e3`, website theme blue `#0621b4`, logo light blue `#1f66fb`, logo yellow `#facf07`. Yellow is never used for text on white; it's paired with dark blue text. Text and background pairs meet 4.5:1 contrast.
+- `components/BrandLogo.vue` renders the full logo or the round emblem.
+- Pending the team's final confirmation of brand use (CLAUDE.md: placeholders until confirmed).
+
+## Landing page (`src/features/welcome/`)
+
+| Route | Who | Endpoints |
+| --- | --- | --- |
+| `/welcome` | Anyone signed out (signed-in users go to home) | none |
+
+- Shows the nine staff roles from [roles.md](roles.md), grouped into clinical care, front office and finance, and management. Each tile links to `/login?role=<key>`. `patient` is never offered; patients are pointed to the mobile app.
+- **The chosen role is a label only.** It shows on sign-in ("Signing in as Nurse") and personalises the greeting. It is kept in memory, never stored and never sent to the server. Access always comes from the account's real roles and permissions. If the account doesn't hold the chosen role, home shows a warning listing the roles it does hold.
+- Only known staff role keys are accepted from `?role=`. Anything else is ignored.
+- Opening `/` while signed out lands here. Deep links still go straight to sign-in and come back afterwards. Sign out returns here.
+
+## Home (`src/features/home/HomeView.vue`)
+
+- Greeting, the role you're working as, and tiles for every screen your permissions allow (`src/app/navigation.ts`, shared with the header menu).
+- Roles whose clinical screens don't exist yet see only "My account", plus a note that their screens are coming.
+
 ## Sign in and session
 
 | Route | Who | Endpoints |

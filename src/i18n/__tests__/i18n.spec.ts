@@ -35,8 +35,8 @@ describe('i18n', () => {
     expect(t('does.not.exist')).toBe('does.not.exist')
   })
   it('fills in {placeholders}', () => {
-    expect(t('auth.signedInAs', { name: 'Demo Nurse' })).toBe('Signed in as Demo Nurse')
-    expect(t('auth.signedInAs')).toBe('Signed in as {name}')
+    expect(t('home.greeting', { name: 'Demo Nurse' })).toBe('Welcome, Demo Nurse')
+    expect(t('home.greeting')).toBe('Welcome, {name}')
   })
 
   it('has a label for every agreed role', () => {

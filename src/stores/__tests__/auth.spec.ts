@@ -146,4 +146,20 @@ describe('auth store', () => {
     await expect(auth.logoutAll()).rejects.toMatchObject({ kind: 'network' })
     expect(auth.isAuthenticated).toBe(true)
   })
+
+  it('remembers the chosen role only as a label, and flags one the account lacks', async () => {
+    vi.mocked(authApi.login).mockResolvedValue(loginResult)
+    const auth = useAuthStore()
+    await auth.login('receptionist@gurunanak.test', 'password', 'receptionist')
+    expect(auth.activeRole).toBe('receptionist')
+    expect(auth.chosenRoleMissing).toBe(false)
+    expect(sessionStorage.getItem(TOKEN_STORAGE_KEY)).toBe('tok-1')
+    expect(JSON.stringify(sessionStorage)).not.toContain('receptionist')
+
+    await auth.logout()
+    await auth.login('receptionist@gurunanak.test', 'password', 'doctor')
+    expect(auth.activeRole).toBeNull()
+    expect(auth.chosenRoleMissing).toBe(true)
+    expect(auth.can('patients.view')).toBe(true)
+  })
 })

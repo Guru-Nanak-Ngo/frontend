@@ -1,9 +1,14 @@
 {
   "app": {
-    "title": "Mfumo wa Hospitali",
+    "title": "Hospitali ya Guru Nanak",
     "skipToContent": "Ruka hadi maudhui makuu",
     "language": "Lugha",
-    "mainNav": "Menyu kuu"
+    "mainNav": "Menyu kuu",
+    "subtitle": "Mfumo wa usimamizi wa hospitali",
+    "languages": {
+      "en": "English",
+      "sw": "Kiswahili"
+    }
   },
   "nav": {
     "home": "Mwanzo",
@@ -13,8 +18,18 @@
     "roles": "Majukumu na ruhusa"
   },
   "home": {
-    "heading": "Karibu",
-    "intro": "Chagua sehemu kwenye menyu ili kuanza."
+    "greeting": "Karibu, {name}",
+    "workingAs": "Unafanya kazi kama {role}",
+    "yourRoles": "Majukumu yako",
+    "yourScreens": "Skrini zako",
+    "roleMissing": "Akaunti yako haina jukumu la {chosen}. Umeingia kwa: {actual}. Muulize msimamizi wa hospitali ikiwa hili si sahihi.",
+    "comingSoon": "Skrini za matibabu za jukumu lako zinatengenezwa na zitaonekana hapa.",
+    "tiles": {
+      "users": "Unda na simamia akaunti za wafanyakazi, majukumu na hali.",
+      "roles": "Tazama na rekebisha kile kila jukumu linaruhusiwa.",
+      "auditLogs": "Kagua kuingia na mabadiliko.",
+      "account": "Badilisha nenosiri lako au toka kila mahali."
+    }
   },
   "notFound": {
     "heading": "Ukurasa haupatikani",
@@ -34,12 +49,15 @@
     "submit": "Ingia",
     "submitting": "Inaingia…",
     "signOut": "Toka",
-    "signedInAs": "Umeingia kama {name}",
     "emailRequired": "Weka barua pepe yako.",
     "emailInvalid": "Weka barua pepe sahihi.",
     "passwordRequired": "Weka nenosiri lako.",
     "invalidCredentials": "Barua pepe au nenosiri si sahihi.",
-    "suspended": "Akaunti yako imesimamishwa. Wasiliana na msimamizi wa hospitali."
+    "suspended": "Akaunti yako imesimamishwa. Wasiliana na msimamizi wa hospitali.",
+    "signingInAs": "Unaingia kama",
+    "changeRole": "Badilisha jukumu",
+    "chooseRole": "Chagua jukumu lako kwanza",
+    "roleIsLabel": "Ruhusa zako zinatoka kwenye akaunti yako, si kwenye jukumu ulilochagua."
   },
   "roles": {
     "super_admin": "Msimamizi mkuu wa mfumo",
@@ -346,5 +364,32 @@
     "confirmEffect": "Hii inaathiri watumiaji {count} kuanzia hatua yao inayofuata.",
     "confirm": "Hifadhi ruhusa",
     "saved": "Ruhusa za jukumu zimesasishwa."
+  },
+  "brand": {
+    "logoAlt": "Hospitali ya Guru Nanak Ramgarhia Sikh"
+  },
+  "welcome": {
+    "heading": "Mfumo wa usimamizi wa hospitali",
+    "intro": "Chagua jukumu lako ili uingie.",
+    "groups": {
+      "clinical": "Huduma za matibabu",
+      "support": "Mapokezi na fedha",
+      "administration": "Usimamizi na utawala"
+    },
+    "signIn": "Ingia",
+    "patients": "Wagonjwa: tafadhali tumieni programu ya simu ya Hospitali ya Guru Nanak.",
+    "staffOnly": "Kwa wafanyakazi wa hospitali walioidhinishwa pekee. Kuingia na mabadiliko hurekodiwa kwenye kumbukumbu za ukaguzi.",
+    "signInWithoutRole": "Ingia bila kuchagua jukumu"
+  },
+  "roleInfo": {
+    "receptionist": "Usajili, ukaguzi wa SHA, miadi na foleni.",
+    "nurse": "Uchunguzi wa awali, vipimo muhimu, maelezo ya uuguzi na wodi.",
+    "doctor": "Mashauriano, utambuzi, maagizo ya dawa na vipimo.",
+    "lab_technician": "Sampuli za maabara na picha, matokeo na utoaji.",
+    "pharmacist": "Kutoa dawa na hifadhi ya dawa.",
+    "accountant": "Malipo, uthibitisho wa ada na kurudisha pesa.",
+    "supervisor": "Ratiba ya upasuaji, hifadhi ya vifaa na zamu mbadala.",
+    "hospital_admin": "Akaunti za wafanyakazi, majukumu, ripoti na ukaguzi.",
+    "super_admin": "Usimamizi kamili wa mfumo."
   }
 }

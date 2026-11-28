@@ -1,0 +1,30 @@
+/**
+ * Screens a signed-in user can open. Drives the header menu and the home
+ * dashboard tiles. `permission` hides an entry from users who lack it; the
+ * route guard and the server still enforce access.
+ */
+export interface NavItem {
+  to: string
+  labelKey: string
+  descriptionKey: string
+  permission?: string
+  /** Shown in the header menu (the account link lives elsewhere). */
+  inMenu: boolean
+}
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  { to: '/admin/users', labelKey: 'nav.users', descriptionKey: 'home.tiles.users', permission: 'users.view', inMenu: true },
+  { to: '/admin/roles', labelKey: 'nav.roles', descriptionKey: 'home.tiles.roles', permission: 'roles.view', inMenu: true },
+  {
+    to: '/admin/audit-logs',
+    labelKey: 'nav.auditLogs',
+    descriptionKey: 'home.tiles.auditLogs',
+    permission: 'audit_logs.view',
+    inMenu: true,
+  },
+  { to: '/account', labelKey: 'nav.account', descriptionKey: 'home.tiles.account', inMenu: false },
+]
+
+export function visibleNavItems(can: (permission: string) => boolean): NavItem[] {
+  return NAV_ITEMS.filter((item) => !item.permission || can(item.permission))
+}

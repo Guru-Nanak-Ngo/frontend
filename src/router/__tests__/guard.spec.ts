@@ -17,12 +17,17 @@ const patientOnly: AccessState = { isAuthenticated: true, isWebUser: false, can:
 describe('resolveAccess', () => {
   it('sends signed-out users to login, remembering where they were going', () => {
     expect(resolveAccess(route('users'), signedOut)).toEqual({ name: 'login', query: { redirect: '/users' } })
-    expect(resolveAccess(route('home'), signedOut)).toEqual({ name: 'login' })
+    expect(resolveAccess(route('home'), signedOut)).toEqual({ name: 'welcome' })
   })
 
   it('lets anyone open public routes', () => {
     expect(resolveAccess(route('not-found', { public: true }), signedOut)).toBe(true)
     expect(resolveAccess(route('login', { public: true }), signedOut)).toBe(true)
+  })
+
+  it('moves signed-in users away from the landing page', () => {
+    expect(resolveAccess(route('welcome', { public: true }), staff())).toEqual({ name: 'home' })
+    expect(resolveAccess(route('welcome', { public: true }), signedOut)).toBe(true)
   })
 
   it('moves signed-in users away from the login page', () => {

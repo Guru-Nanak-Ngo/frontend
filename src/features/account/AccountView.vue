@@ -81,7 +81,7 @@ async function signOutEverywhere(): Promise<void> {
   signOutAllError.value = null
   try {
     await auth.logoutAll()
-    await router.replace({ name: 'login' })
+    await router.replace({ name: 'welcome' })
   } catch (err) {
     signOutAllError.value = err
   } finally {
