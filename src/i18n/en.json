@@ -390,10 +390,6 @@
           "title": "Right patient, right record",
           "text": "Patients with the same name are flagged for staff to check, never merged automatically."
         },
-        "staffDecide": {
-          "title": "Staff decide",
-          "text": "Anything the system suggests is a proposal. Staff confirm it, and the system records who did."
-        },
         "roles": {
           "title": "The right screens for each role",
           "text": "Each role sees what it needs, and every change is kept in the audit log."

@@ -7,7 +7,7 @@ import PulseLine from '@/components/PulseLine.vue'
 import { t } from '@/i18n'
 import { ROLE_GROUPS, STAFF_ROLES } from './roleCatalog'
 
-const highlights = ['rightPatient', 'staffDecide', 'roles', 'languages'] as const
+const highlights = ['rightPatient', 'roles', 'languages'] as const
 
 const groups = computed(() =>
   ROLE_GROUPS.map((group) => ({ group, roles: STAFF_ROLES.filter((role) => role.group === group) })),
