@@ -2,7 +2,11 @@
   "app": {
     "title": "Mfumo wa Hospitali",
     "skipToContent": "Ruka hadi maudhui makuu",
-    "language": "Lugha"
+    "language": "Lugha",
+    "mainNav": "Menyu kuu"
+  },
+  "nav": {
+    "home": "Mwanzo"
   },
   "home": {
     "heading": "Karibu",
@@ -12,11 +16,47 @@
     "heading": "Ukurasa haupatikani",
     "backHome": "Rudi mwanzo"
   },
+  "accessDenied": {
+    "heading": "Huna ruhusa",
+    "body": "Akaunti yako haina ruhusa ya kufungua skrini hii. Muulize msimamizi wa hospitali ikiwa unaihitaji.",
+    "patientAccount": "Programu hii ya wavuti ni ya wafanyakazi wa hospitali. Wagonjwa wanaweza kutumia programu ya simu.",
+    "backHome": "Rudi mwanzo"
+  },
+  "auth": {
+    "heading": "Ingia",
+    "intro": "Tumia akaunti yako ya mfanyakazi wa hospitali.",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "submit": "Ingia",
+    "submitting": "Inaingia…",
+    "signOut": "Toka",
+    "signedInAs": "Umeingia kama {name}",
+    "emailRequired": "Weka barua pepe yako.",
+    "emailInvalid": "Weka barua pepe sahihi.",
+    "passwordRequired": "Weka nenosiri lako.",
+    "invalidCredentials": "Barua pepe au nenosiri si sahihi.",
+    "suspended": "Akaunti yako imesimamishwa. Wasiliana na msimamizi wa hospitali."
+  },
+  "roles": {
+    "super_admin": "Msimamizi mkuu wa mfumo",
+    "hospital_admin": "Msimamizi wa hospitali",
+    "supervisor": "Msimamizi wa zamu",
+    "receptionist": "Mhudumu wa mapokezi",
+    "nurse": "Muuguzi",
+    "doctor": "Daktari",
+    "lab_technician": "Mtaalamu wa maabara",
+    "pharmacist": "Mfamasia",
+    "accountant": "Mhasibu",
+    "patient": "Mgonjwa"
+  },
   "errors": {
     "network": "Imeshindwa kufikia seva. Angalia muunganisho na ujaribu tena.",
     "forbidden": "Huna ruhusa ya kuona taarifa hii.",
     "unauthorized": "Kipindi chako kimeisha. Tafadhali ingia tena.",
     "notFound": "Kipengee ulichoomba hakikupatikana.",
-    "server": "Hitilafu imetokea kwenye seva. Tafadhali jaribu tena."
+    "server": "Hitilafu imetokea kwenye seva. Tafadhali jaribu tena.",
+    "validation": "Baadhi ya sehemu zinahitaji kurekebishwa.",
+    "rateLimited": "Majaribio mengi mno. Subiri dakika moja kisha ujaribu tena.",
+    "requestId": "Kumbukumbu: {id}"
   }
 }

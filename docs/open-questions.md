@@ -18,12 +18,10 @@ Raised 2026-11-28, after reviewing the backend at commit `45c5dad`.
 
 ## Front-end follow-ups found during review
 
-These are front-end tasks, not backend questions. Each needs an owner before work starts.
-
-| # | Task | Owner |
+| # | Task | Status |
 | --- | --- | --- |
-| F1 | `src/api/client.ts` sends cookies (`credentials: 'include'`), but the backend uses **Bearer tokens**. Add an `Authorization` header from the auth store, and drop `credentials: 'include'` (backend CORS has `supports_credentials: false`) | unassigned |
-| F2 | The API client returns the raw body. Unwrap the `{ success, data, meta, errors }` envelope, and return `meta.pagination` for lists | unassigned |
-| F3 | `422` maps to the generic `client` error. Surface `errors` for form fields, add a `rate_limited` kind for `429`, and capture the `X-Request-Id` header for error screens | unassigned |
-| F4 | Set the default `VITE_API_BASE_URL`, or add a Vite dev proxy, to match `/api/v1` (depends on Q4) | unassigned |
-| F5 | Auth store: login, `/auth/me` on start, token in memory + `sessionStorage`, 401 → login, logout | unassigned |
+| F1 | API client sends `Authorization: Bearer`, no cookies | Done 2026-11-28 (`feature/auth-login`) |
+| F2 | API client unwraps the `{ success, data, meta, errors }` envelope and returns `meta.pagination` | Done 2026-11-28 |
+| F3 | `422` → `validation` with `fieldErrors`, `429` → `rate_limited`, `X-Request-Id` captured on errors | Done 2026-11-28 |
+| F4 | Default `VITE_API_BASE_URL=/api/v1` plus a Vite dev proxy (`DEV_API_TARGET`). Assumes same-origin in production (Q4 still open) | Done 2026-11-28 |
+| F5 | Auth store (memory + `sessionStorage`), `/auth/me` on start, 401 → login, logout, login screen, permission-based route guard | Done 2026-11-28 |

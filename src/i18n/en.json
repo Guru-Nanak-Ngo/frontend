@@ -2,7 +2,11 @@
   "app": {
     "title": "Hospital System",
     "skipToContent": "Skip to main content",
-    "language": "Language"
+    "language": "Language",
+    "mainNav": "Main menu"
+  },
+  "nav": {
+    "home": "Home"
   },
   "home": {
     "heading": "Welcome",
@@ -12,11 +16,47 @@
     "heading": "Page not found",
     "backHome": "Back to home"
   },
+  "accessDenied": {
+    "heading": "Access denied",
+    "body": "Your account does not have access to this screen. Ask the hospital administrator if you need it.",
+    "patientAccount": "This web app is for hospital staff. Patients can use the mobile app.",
+    "backHome": "Back to home"
+  },
+  "auth": {
+    "heading": "Sign in",
+    "intro": "Use your hospital staff account.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {name}",
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "invalidCredentials": "The email or password is incorrect.",
+    "suspended": "Your account is suspended. Contact the hospital administrator."
+  },
+  "roles": {
+    "super_admin": "Super administrator",
+    "hospital_admin": "Hospital administrator",
+    "supervisor": "Supervisor",
+    "receptionist": "Receptionist",
+    "nurse": "Nurse",
+    "doctor": "Doctor",
+    "lab_technician": "Lab technician",
+    "pharmacist": "Pharmacist",
+    "accountant": "Accountant",
+    "patient": "Patient"
+  },
   "errors": {
     "network": "Cannot reach the server. Check the connection and try again.",
     "forbidden": "You do not have access to this information.",
     "unauthorized": "Your session has ended. Please sign in again.",
     "notFound": "The requested item was not found.",
-    "server": "Something went wrong on the server. Please try again."
+    "server": "Something went wrong on the server. Please try again.",
+    "validation": "Some fields need attention.",
+    "rateLimited": "Too many attempts. Wait a minute and try again.",
+    "requestId": "Reference: {id}"
   }
 }

@@ -2,8 +2,13 @@
  * Typed API client: the only place the front end talks to the backend.
  * Endpoints and payload shapes must come from docs/api-contract.md.
  *
- * Privacy: errors carry only an HTTP status and a category. Response bodies,
- * URLs and request data are never put into error messages or logged.
+ * The backend wraps every response in an envelope:
+ *   { success, message, data, meta, errors }
+ * This client unwraps it and returns `data` (and `meta` where needed).
+ *
+ * Privacy: errors carry only an HTTP status, a category, the request ID and
+ * (on 422) field names with server messages. Response bodies, URLs and request
+ * data are never put into error messages or logged.
  */
 
 export type ApiErrorKind =
@@ -11,6 +16,8 @@ export type ApiErrorKind =
   | 'unauthorized'
   | 'forbidden'
   | 'not_found'
+  | 'validation'
+  | 'rate_limited'
   | 'client'
   | 'server'
 
@@ -20,19 +27,34 @@ export const apiErrorMessageKey: Record<ApiErrorKind, string> = {
   unauthorized: 'errors.unauthorized',
   forbidden: 'errors.forbidden',
   not_found: 'errors.notFound',
+  validation: 'errors.validation',
+  rate_limited: 'errors.rateLimited',
   client: 'errors.server',
   server: 'errors.server',
 }
 
+export type FieldErrors = Record<string, string[]>
+
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
   readonly status: number | null
+  /** Correlation ID from the `X-Request-Id` header. Safe to show to staff. */
+  readonly requestId: string | null
+  /** Field errors from a 422 response, keyed by field name. */
+  readonly fieldErrors: FieldErrors
 
-  constructor(kind: ApiErrorKind, status: number | null) {
+  constructor(
+    kind: ApiErrorKind,
+    status: number | null,
+    requestId: string | null = null,
+    fieldErrors: FieldErrors = {},
+  ) {
     super(`API error: ${kind}${status === null ? '' : ` (${status})`}`)
     this.name = 'ApiError'
     this.kind = kind
     this.status = status
+    this.requestId = requestId
+    this.fieldErrors = fieldErrors
   }
 }
 
@@ -40,11 +62,50 @@ export function kindForStatus(status: number): ApiErrorKind {
   if (status === 401) return 'unauthorized'
   if (status === 403) return 'forbidden'
   if (status === 404) return 'not_found'
+  if (status === 422) return 'validation'
+  if (status === 429) return 'rate_limited'
   if (status >= 500) return 'server'
   return 'client'
 }
 
-const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? '/api').replace(/\/+$/, '')
+export interface Pagination {
+  current_page: number
+  per_page: number
+  total: number | null
+  last_page: number | null
+}
+
+export interface ApiMeta {
+  pagination?: Pagination
+}
+
+export interface ApiEnvelope<T> {
+  success: boolean
+  message: string
+  data: T
+  meta: ApiMeta
+  errors: FieldErrors | null
+}
+
+export interface ApiResult<T> {
+  data: T
+  meta: ApiMeta
+}
+
+const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? '/api/v1').replace(/\/+$/, '')
+
+let tokenProvider: () => string | null = () => null
+let unauthorizedHandler: (() => void) | null = null
+
+/** The auth store registers where the Bearer token comes from. */
+export function setTokenProvider(provider: () => string | null): void {
+  tokenProvider = provider
+}
+
+/** Called on every 401, so the session can be cleared and the user sent to login. */
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  unauthorizedHandler = handler
+}
 
 export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
@@ -53,17 +114,32 @@ export interface RequestOptions {
   signal?: AbortSignal
 }
 
-export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+function isEnvelope(value: unknown): value is ApiEnvelope<unknown> {
+  return typeof value === 'object' && value !== null && 'success' in value && 'data' in value
+}
+
+async function readEnvelope(response: Response): Promise<ApiEnvelope<unknown> | null> {
+  try {
+    const body: unknown = await response.json()
+    return isEnvelope(body) ? body : null
+  } catch {
+    return null
+  }
+}
+
+/** Sends a request and returns the unwrapped `data` and `meta`. */
+export async function request<T>(path: string, options: RequestOptions = {}): Promise<ApiResult<T>> {
   const { method = 'GET', body, signal } = options
+  const token = tokenProvider()
   let response: Response
   try {
     response = await fetch(`${baseUrl}${path}`, {
       method,
       signal,
-      credentials: 'include',
       headers: {
         Accept: 'application/json',
         ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
@@ -72,7 +148,24 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     throw new ApiError('network', null)
   }
 
-  if (!response.ok) throw new ApiError(kindForStatus(response.status), response.status)
-  if (response.status === 204) return undefined as T
-  return (await response.json()) as T
+  const requestId = response.headers.get('X-Request-Id')
+
+  if (!response.ok) {
+    const kind = kindForStatus(response.status)
+    if (kind === 'unauthorized') unauthorizedHandler?.()
+    const fieldErrors = kind === 'validation' ? ((await readEnvelope(response))?.errors ?? {}) : {}
+    throw new ApiError(kind, response.status, requestId, fieldErrors)
+  }
+
+  if (response.status === 204) return { data: undefined as T, meta: {} }
+
+  const envelope = await readEnvelope(response)
+  // A non-JSON or non-envelope body (e.g. an HTML page from a proxy) is a server problem.
+  if (!envelope) throw new ApiError('server', response.status, requestId)
+  return { data: envelope.data as T, meta: envelope.meta ?? {} }
+}
+
+/** Shorthand when only `data` is needed. */
+export async function requestData<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  return (await request<T>(path, options)).data
 }

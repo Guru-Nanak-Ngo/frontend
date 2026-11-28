@@ -2,7 +2,7 @@
 
 ## 1. Prerequisites
 
-- Node 22.18+ or 24 LTS (see `.nvmrc`). Node 20 is too old for the test tooling.
+- Node 22.18+ or 24 LTS (see `.nvmrc`; run `nvm use`). Node 20 is too old: the tests fail to start with an `undici` error.
 - To run the backend locally: PHP 8.4, Composer and MySQL. Ask the backend team if you would rather use a shared dev server on the closed network.
 
 ## 2. Run the backend locally
@@ -34,13 +34,16 @@ cp .env.example .env.local
 npm run dev                     # http://localhost:5173
 ```
 
-Set `VITE_API_BASE_URL` in `.env.local` to the backend's versioned base URL:
+The defaults in `.env.example` work for local development:
 
 ```
-VITE_API_BASE_URL=http://localhost:8000/api/v1
+VITE_API_BASE_URL=/api/v1              # what the browser calls (same origin)
+DEV_API_TARGET=http://localhost:8000   # where the Vite dev server forwards /api
 ```
 
-> The default in `.env.example` is `/api`. That only works once a same-origin reverse proxy or a Vite dev proxy forwards `/api` to the backend. See [open-questions.md](open-questions.md) (Q4).
+The browser only ever calls its own origin. In development, the Vite dev proxy forwards `/api` to `DEV_API_TARGET`, so you don't need any backend CORS setup. On the closed network, a reverse proxy should do the same job (assumption, see Q4 in [open-questions.md](open-questions.md)). If the backend runs on another machine or port, change `DEV_API_TARGET` only.
+
+Open http://localhost:5173 and sign in with a demo login below. The session lasts until the tab closes. The token is kept in `sessionStorage`, never `localStorage`.
 
 ## 4. Demo logins (fictional, non-production only)
 

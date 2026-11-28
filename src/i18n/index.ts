@@ -24,9 +24,15 @@ function lookup(tree: Tree, key: string): string | undefined {
   return typeof node === 'string' ? node : undefined
 }
 
-/** Translate a dotted key. Falls back to English, then to the key itself. */
-export function t(key: string): string {
-  return lookup(messages[locale.value], key) ?? lookup(messages.en, key) ?? key
+/**
+ * Translate a dotted key. Falls back to English, then to the key itself.
+ * `{name}` placeholders are replaced from `params`.
+ */
+export function t(key: string, params: Record<string, string | number> = {}): string {
+  const text = lookup(messages[locale.value], key) ?? lookup(messages.en, key) ?? key
+  return text.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in params ? String(params[name]) : match,
+  )
 }
 
 export function setLocale(next: Locale): void {
