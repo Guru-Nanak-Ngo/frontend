@@ -1,7 +1,7 @@
 # Requests to Other Teams
 
 **From:** front end · **Updated:** 2026-11-29
-**Checked against:** backend `89025b6`, mobile `e7cd85e`, voice-agent `54c3cf5`
+**Checked against:** backend `8f0c9e5`, mobile `e7cd85e`, voice-agent `848c1eb`
 
 **Summary for everyone:** [status.md](status.md). **Update 2026-11-29:** the backend shipped patients, departments and schedules, appointments (with `allowed_actions` and queue numbers), payments (M-Pesa, cash, waive) and settings. Thank you. The front end is now building screens on them (see [api-contract.md](api-contract.md)). Remaining requests are below.
 
@@ -53,7 +53,7 @@ In priority order. Items 1–4 unblock the headline feature.
 
 | # | Decision | Why | Details | Status |
 | --- | --- | --- | --- | --- |
-| T1 | **Outside processors and the closed network.** Call audio goes to ElevenLabs and transcripts go to Google Gemini, both outside Kenya. Does the closed-network rule cover the whole system? Who signs off under the Data Protection Act 2019 (consent, cross-border transfer, ODPC)? | CLAUDE.md rule 4 and patient privacy | Q13 | Open |
+| T1 | **Outside processors and the closed network.** Call audio goes to ElevenLabs and transcripts go to Google Gemini; since backend `5f3d413` consultation audio also goes to **Azure Speech** and transcripts to **Claude** for drafted notes. All are outside Kenya. Does the closed-network rule cover the whole system? Who signs off under the Data Protection Act 2019 (consent, cross-border transfer, ODPC)? | CLAUDE.md rule 4 and patient privacy | Q13 | Open |
 | T2 | **Production setup:** the public hosted API, or the hospital's closed network with a reverse proxy? | Decides `VITE_API_BASE_URL`, CORS and how the system is hosted | Q4 · [deployment.md](deployment.md) | Open |
 | T3 | **Approve the brand:** the hospital logo and colours taken from gurunanakhospital.co.ke | CLAUDE.md treats brand as a placeholder until confirmed | [features.md](features.md) → Branding | Open |
 | T4 | **Kiswahili review** of UI text, especially role names and clinical status labels (`src/i18n/sw.json`) | Written by the front end, not by a native clinical speaker | `src/i18n/sw.json` | Open |

@@ -1,6 +1,6 @@
 # Project Status (Front End)
 
-**As of:** 2026-11-29 · **`main`:** `3b00987` · **Checked against:** backend `89025b6`, mobile `e7cd85e`, voice-agent `54c3cf5`
+**As of:** 2026-11-29 · **`main`:** `3b00987` · **Checked against:** backend `8f0c9e5`, mobile `e7cd85e`, voice-agent `848c1eb`
 
 A one-page summary for the team. Details live in [features.md](features.md) (screens), [api-contract.md](api-contract.md) (endpoints), [team-requests.md](team-requests.md) (what we need from others) and [deployment.md](deployment.md).
 
@@ -45,7 +45,9 @@ Redeploy: push `main` the way you deployed before (for example `git push dokku m
 | Doctor queue and consultation | **Next candidate:** backend has `appointments/doctor-queue` (ordered by triage priority). Clinical notes, diagnoses and prescriptions APIs don't exist yet |
 | Payments at reception (M-Pesa, cash, waive) | **Backend ready.** Front end not built. Appointments list `collect_payment` / `waive_fee` when relevant |
 | Departments, practitioners, schedules, fees (admin) | **Backend ready.** Front end not built |
-| Lab, imaging, pharmacy, theatre, ward | No backend APIs yet |
+| Lab (orders, samples, results) | **Backend ready** (`8f0c9e5`). Front end not built. Specimen labels can reuse the card printing |
+| Consultation notes | **Backend ready** (`8c5c9cd`): mobile Take Notes app plus Claude drafts signed by the doctor. Web review and sign not built |
+| Imaging, pharmacy, theatre, ward | No backend APIs yet |
 | DHA records, diagnosis and medicine pickers | No backend APIs yet |
 | Card "expired" state, live card events, identity-confirmation log | Proposed to the backend (**B19**) |
 
