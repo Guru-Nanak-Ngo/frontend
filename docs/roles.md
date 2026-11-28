@@ -1,6 +1,6 @@
 # Roles and Permissions
 
-**Status:** Adopted by the front end on 2026-11-28. Waiting for the backend to add `supervisor` and the new modules (see [backend-rbac-proposal.md](backend-rbac-proposal.md)).
+**Status:** Adopted by the front end on 2026-11-28. Waiting for the backend to add `supervisor` and the new modules (see [backend-rbac-proposal.md](backend-rbac-proposal.md), tracked as B6 in [team-requests.md](team-requests.md)).
 
 We use the backend's role keys, plus one new role: `supervisor`. This list covers the seven original front-end roles and the nine backend roles.
 

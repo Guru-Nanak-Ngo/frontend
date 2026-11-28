@@ -2,7 +2,7 @@
 
 **For:** backend owner (`Guru-Nanak-Ngo/backend`)
 **From:** front end, 2026-11-28
-**Status:** Proposed. Not applied to the backend yet.
+**Status:** Proposed. Not applied to the backend yet (checked `383ed6c`, 2026-11-29). Tracked as **B6** in [team-requests.md](team-requests.md).
 
 The front end has adopted the ten roles in [roles.md](roles.md). The backend already has nine of them. This proposal adds the `supervisor` role and the permission modules the clinical screens will need. All existing keys stay the same, so nothing that works today breaks.
 
