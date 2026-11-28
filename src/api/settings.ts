@@ -1,0 +1,57 @@
+/**
+ * Admin settings (backend docs/settings.md). The backend sends a schema per
+ * group, so the form is drawn from it rather than hard-coded.
+ * Secrets are never returned: only { has_value, preview }.
+ */
+import { request, requestData } from './client'
+
+export type SettingType = 'bool' | 'int' | 'decimal' | 'enum' | 'string' | 'email' | 'url' | 'text' | (string & {})
+
+export interface SettingSchema {
+  type: SettingType
+  /** English, from the backend. */
+  label?: string
+  description?: string
+  options?: Record<string, string>
+  min?: number
+  max?: number
+  secret?: boolean
+  default?: unknown
+}
+
+export interface SecretValue {
+  has_value: boolean
+  preview: string | null
+}
+
+export interface SettingsGroup {
+  group: string
+  label: string
+  can_update: boolean
+  values: Record<string, unknown>
+  schema: Record<string, SettingSchema>
+}
+
+/** Every group this user may view: { key: { label, can_update, values } }. */
+export async function listSettingsGroups(): Promise<Record<string, { label: string; can_update: boolean }>> {
+  return requestData<Record<string, { label: string; can_update: boolean }>>('/settings')
+}
+
+export function getSettingsGroup(group: string): Promise<SettingsGroup> {
+  return requestData<SettingsGroup>(`/settings/${encodeURIComponent(group)}`)
+}
+
+/** Partial update. A secret left out is kept; `null` clears it. */
+export async function saveSettingsGroup(group: string, changes: Record<string, unknown>): Promise<{ data: SettingsGroup; changed: boolean }> {
+  const result = await request<SettingsGroup>(`/settings/${encodeURIComponent(group)}`, { method: 'PUT', body: changes })
+  return { data: result.data, changed: Object.keys(changes).length > 0 }
+}
+
+export function testMpesa(): Promise<{ environment: string; connected: boolean }> {
+  return requestData<{ environment: string; connected: boolean }>('/settings/mpesa/test', { method: 'POST' })
+}
+
+/** The old callback URL stops working immediately. */
+export function rotateMpesaCallback(): Promise<{ callback_url: string }> {
+  return requestData<{ callback_url: string }>('/settings/mpesa/rotate-callback-token', { method: 'POST' })
+}

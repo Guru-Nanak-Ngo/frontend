@@ -18,7 +18,8 @@
     "roles": "Majukumu na ruhusa",
     "patients": "Wagonjwa",
     "reception": "Ubao wa mapokezi",
-    "registration": "Usajili"
+    "registration": "Usajili",
+    "settings": "Mipangilio"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -34,7 +35,8 @@
       "account": "Badilisha nenosiri lako au toka kila mahali.",
       "patients": "Tafuta, sajili na sasisha rekodi za wagonjwa.",
       "reception": "Miadi ya leo na foleni kwa kila daktari: idhinisha, pokea, anza na kamilisha.",
-      "registration": "Sajili wagonjwa wanaofika: kagua nakala, thibitisha na SHA, kamilisha KYC."
+      "registration": "Sajili wagonjwa wanaofika: kagua nakala, thibitisha na SHA, kamilisha KYC.",
+      "settings": "Taarifa za hospitali, sheria za miadi, usajili, uchunguzi wa awali, malipo na M-Pesa."
     }
   },
   "notFound": {
@@ -953,6 +955,49 @@
     "discharge": {
       "collect": "Ziara ilifungwa {time}. Kadi haijaunganishwa tena: ichukue kutoka kwa mgonjwa.",
       "noVisit": "Hakuna ziara iliyo wazi. Kadi inaweza kuunganishwa baada ya kumpokea mgonjwa."
+    }
+  },
+  "settings": {
+    "heading": "Mipangilio",
+    "intro": "Mipangilio ya hospitali nzima. Mabadiliko yanaanza kutumika mara moja na hurekodiwa kwenye kumbukumbu za ukaguzi.",
+    "none": "Huna ruhusa ya mipangilio yoyote.",
+    "readOnly": "Unaweza kutazama mipangilio hii lakini huwezi kuibadilisha.",
+    "groups": {
+      "hospital": "Hospitali",
+      "appointments": "Miadi",
+      "registration": "Usajili",
+      "triage": "Uchunguzi wa awali",
+      "visits": "Ziara",
+      "billing": "Malipo",
+      "mpesa": "M-Pesa"
+    },
+    "save": "Hifadhi mabadiliko",
+    "discard": "Tupa mabadiliko",
+    "saved": "Mipangilio imehifadhiwa.",
+    "noChanges": "Hakuna mabadiliko ya kuhifadhi.",
+    "unsaved": "Mabadiliko {count} hayajahifadhiwa",
+    "range": "Inaruhusiwa: {min} hadi {max}",
+    "secretSaved": "Imehifadhiwa ({preview}). Acha wazi ili kubaki nayo",
+    "secretEmpty": "Haijawekwa",
+    "clearSecret": "Futa thamani iliyohifadhiwa",
+    "validation": {
+      "number": "Weka nambari sahihi.",
+      "min": "Lazima iwe angalau {min}.",
+      "max": "Lazima isizidi {max}."
+    },
+    "mpesa": {
+      "title": "Muunganisho",
+      "callbackUrl": "URL ya callback",
+      "callbackHint": "Hutumwa na kila STK push. Ibandike kwenye tovuti ya Daraja tu ukiombwa.",
+      "test": "Jaribu muunganisho",
+      "testing": "Inajaribu…",
+      "connected": "Imeunganishwa na Safaricom Daraja ({env}).",
+      "failed": "Imeshindwa kuunganisha na Safaricom. Kagua key, secret na mazingira, kisha ujaribu tena.",
+      "saveFirst": "Hifadhi mabadiliko yako kabla ya kujaribu muunganisho.",
+      "rotate": "Badilisha URL ya callback",
+      "rotateWarning": "Toa URL mpya ya callback? URL ya zamani itaacha kufanya kazi mara moja. Fanya hivi tu ukidhani imevuja.",
+      "rotateConfirm": "Ndiyo, badilisha sasa",
+      "rotated": "URL mpya ya callback imetolewa."
     }
   }
 }

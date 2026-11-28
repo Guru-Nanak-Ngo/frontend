@@ -18,7 +18,8 @@
     "roles": "Roles and permissions",
     "patients": "Patients",
     "reception": "Reception board",
-    "registration": "Registration"
+    "registration": "Registration",
+    "settings": "Settings"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -34,7 +35,8 @@
       "account": "Change your password or sign out everywhere.",
       "patients": "Search, register and update patient records.",
       "reception": "Today's appointments and queues by doctor: approve, check in, start and complete.",
-      "registration": "Register arriving patients: check duplicates, verify with SHA, complete KYC."
+      "registration": "Register arriving patients: check duplicates, verify with SHA, complete KYC.",
+      "settings": "Hospital details, booking rules, registration, triage, billing and M-Pesa."
     }
   },
   "notFound": {
@@ -953,6 +955,49 @@
     "discharge": {
       "collect": "Visit closed {time}. The card is no longer linked: collect it from the patient.",
       "noVisit": "No open visit. A card can be linked after check-in."
+    }
+  },
+  "settings": {
+    "heading": "Settings",
+    "intro": "Hospital-wide configuration. Changes take effect immediately and are recorded in the audit log.",
+    "none": "You don't have access to any settings.",
+    "readOnly": "You can view these settings but not change them.",
+    "groups": {
+      "hospital": "Hospital",
+      "appointments": "Appointments",
+      "registration": "Registration",
+      "triage": "Triage",
+      "visits": "Visits",
+      "billing": "Billing",
+      "mpesa": "M-Pesa"
+    },
+    "save": "Save changes",
+    "discard": "Discard changes",
+    "saved": "Settings saved.",
+    "noChanges": "No changes to save.",
+    "unsaved": "{count} unsaved change(s)",
+    "range": "Allowed: {min} to {max}",
+    "secretSaved": "Saved ({preview}). Leave blank to keep",
+    "secretEmpty": "Not set",
+    "clearSecret": "Clear the saved value",
+    "validation": {
+      "number": "Enter a valid number.",
+      "min": "Must be at least {min}.",
+      "max": "Must be at most {max}."
+    },
+    "mpesa": {
+      "title": "Connection",
+      "callbackUrl": "Callback URL",
+      "callbackHint": "Sent with every STK push. Paste it into the Daraja portal only if asked.",
+      "test": "Test connection",
+      "testing": "Testing…",
+      "connected": "Connected to Safaricom Daraja ({env}).",
+      "failed": "Could not connect to Safaricom. Check the key, secret and environment, then try again.",
+      "saveFirst": "Save your changes before testing the connection.",
+      "rotate": "Rotate callback URL",
+      "rotateWarning": "Issue a new callback URL? The old URL stops working immediately. Do this only if you think it has leaked.",
+      "rotateConfirm": "Yes, rotate now",
+      "rotated": "New callback URL issued."
     }
   }
 }

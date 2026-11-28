@@ -125,6 +125,12 @@ const router = createRouter({
       meta: { permission: 'roles.view' },
     },
     {
+      path: '/admin/settings',
+      name: 'admin-settings',
+      component: () => import('@/features/admin-settings/SettingsView.vue'),
+      meta: { permission: 'settings.view' },
+    },
+    {
       path: '/admin/audit-logs',
       name: 'admin-audit-logs',
       component: () => import('@/features/admin-audit-logs/AuditLogListView.vue'),

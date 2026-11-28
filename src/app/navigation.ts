@@ -25,6 +25,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     permission: 'audit_logs.view',
     inMenu: true,
   },
+  { to: '/admin/settings', labelKey: 'nav.settings', descriptionKey: 'home.tiles.settings', permission: 'settings.view', inMenu: true },
   { to: '/account', labelKey: 'nav.account', descriptionKey: 'home.tiles.account', inMenu: false },
 ]
 
