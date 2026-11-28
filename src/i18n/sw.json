@@ -16,7 +16,8 @@
     "auditLogs": "Kumbukumbu za ukaguzi",
     "account": "Akaunti yangu",
     "roles": "Majukumu na ruhusa",
-    "patients": "Wagonjwa"
+    "patients": "Wagonjwa",
+    "reception": "Ubao wa mapokezi"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -30,7 +31,8 @@
       "roles": "Tazama na rekebisha kile kila jukumu linaruhusiwa.",
       "auditLogs": "Kagua kuingia na mabadiliko.",
       "account": "Badilisha nenosiri lako au toka kila mahali.",
-      "patients": "Tafuta, sajili na sasisha rekodi za wagonjwa."
+      "patients": "Tafuta, sajili na sasisha rekodi za wagonjwa.",
+      "reception": "Miadi ya leo na foleni kwa kila daktari: idhinisha, pokea, anza na kamilisha."
     }
   },
   "notFound": {
@@ -601,6 +603,131 @@
       "phoneRequired": "Weka nambari ya simu.",
       "phoneInvalid": "Weka nambari ya simu ya mkononi ya Kenya, mfano 0712 345 678.",
       "emailInvalid": "Weka barua pepe sahihi."
+    }
+  },
+  "reception": {
+    "heading": "Ubao wa mapokezi",
+    "today": "Leo",
+    "updated": "imesasishwa {time}",
+    "refresh": "Onyesha upya",
+    "date": "Tarehe",
+    "department": "Idara",
+    "allDepartments": "Idara zote",
+    "backToToday": "Rudi leo",
+    "totals": "Miadi kwa hali",
+    "empty": "Hakuna miadi kwa siku hii.",
+    "queueCount": "{count} wanasubiri",
+    "nowServing": "Anahudumiwa sasa",
+    "nobody": "Hakuna aliye kwenye mashauriano",
+    "waiting": "Wanasubiri (wamepokelewa)",
+    "more": "Vitendo zaidi",
+    "done": {
+      "approve": "Imeidhinishwa: {name}.",
+      "check_in": "Amepokelewa: {name}.",
+      "checkInQueue": "Amepokelewa: {name}. Nambari ya foleni {queue}.",
+      "start": "Mashauriano yameanza: {name}.",
+      "complete": "Imekamilika: {name}.",
+      "no_show": "Ameandikwa hakufika: {name}.",
+      "reject": "Imekataliwa: {name}.",
+      "cancel": "Imeghairiwa: {name}."
+    }
+  },
+  "appointments": {
+    "heading": "Miadi",
+    "backToBoard": "Rudi kwenye ubao wa mapokezi",
+    "actionsLabel": "Vitendo",
+    "openPatient": "Fungua rekodi ya mgonjwa",
+    "queueToken": "Foleni {n}",
+    "reason": "Sababu",
+    "note": "Maelezo (si lazima)",
+    "reasonRequired": "Weka sababu.",
+    "noFee": "Hakuna ada",
+    "notYetHere": "Kubadilisha muda na malipo ya miadi hii bado hakupatikani kwenye skrini hii.",
+    "status": {
+      "pending_payment": "Inasubiri malipo",
+      "pending": "Inasubiri idhini",
+      "approved": "Imethibitishwa",
+      "checked_in": "Amepokelewa",
+      "in_progress": "Kwenye mashauriano",
+      "completed": "Imekamilika",
+      "cancelled": "Imeghairiwa",
+      "rejected": "Imekataliwa",
+      "no_show": "Hakufika",
+      "expired": "Imeisha muda (haijalipwa)"
+    },
+    "actions": {
+      "approve": "Idhinisha",
+      "check_in": "Pokea",
+      "start": "Anza mashauriano",
+      "complete": "Kamilisha",
+      "no_show": "Andika hakufika",
+      "reject": "Kataa",
+      "cancel": "Ghairi miadi"
+    },
+    "confirm": {
+      "approve": "Idhinisha miadi hii?",
+      "check_in": "Mpokee mgonjwa?",
+      "start": "Anza mashauriano?",
+      "complete": "Andika mashauriano yamekamilika?",
+      "no_show": "Andika mgonjwa hakufika?",
+      "reject": "Kataa ombi hili? Mgonjwa ataelezwa sababu.",
+      "cancel": "Ghairi miadi hii? Mgonjwa ataelezwa sababu."
+    },
+    "sections": {
+      "booking": "Uhifadhi",
+      "patient": "Mgonjwa",
+      "fee": "Ada",
+      "timeline": "Mfuatano wa matukio"
+    },
+    "fields": {
+      "department": "Idara",
+      "practitioner": "Daktari",
+      "visitType": "Aina ya ziara",
+      "channel": "Imehifadhiwa kupitia",
+      "reason": "Sababu ya ziara",
+      "staffNotes": "Maelezo ya wafanyakazi (ndani)",
+      "amount": "Kiasi",
+      "paymentStatus": "Malipo"
+    },
+    "visitType": {
+      "new": "Mpya",
+      "follow_up": "Ufuatiliaji",
+      "review": "Mapitio"
+    },
+    "channel": {
+      "staff": "Mapokezi",
+      "walk_in": "Aliyefika bila miadi",
+      "public_web": "Uhifadhi mtandaoni",
+      "patient_app": "Programu ya mgonjwa"
+    },
+    "payment": {
+      "not_required": "Haihitajiki",
+      "unpaid": "Haijalipwa",
+      "pending": "Malipo yanasubiri",
+      "paid": "Imelipwa",
+      "waived": "Imesamehewa",
+      "failed": "Malipo yameshindwa"
+    },
+    "actorType": {
+      "staff": "Wafanyakazi",
+      "patient": "Mgonjwa",
+      "system": "Mfumo"
+    },
+    "events": {
+      "booked": "Imehifadhiwa",
+      "approved": "Imeidhinishwa",
+      "rejected": "Imekataliwa",
+      "cancelled": "Imeghairiwa",
+      "rescheduled": "Muda umebadilishwa",
+      "checked_in": "Amepokelewa",
+      "started": "Mashauriano yameanza",
+      "completed": "Imekamilika",
+      "no_show": "Hakufika",
+      "expired": "Imeisha muda",
+      "payment_requested": "Malipo yameombwa",
+      "payment_received": "Malipo yamepokelewa",
+      "payment_failed": "Malipo yameshindwa",
+      "payment_waived": "Ada imesamehewa"
     }
   }
 }

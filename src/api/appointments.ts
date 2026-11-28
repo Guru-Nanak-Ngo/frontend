@@ -1,0 +1,108 @@
+/**
+ * Appointments (docs/api-contract.md → Appointments, backend docs/appointments.md).
+ * Buttons come from `allowed_actions`; the server checks every action.
+ */
+import { requestData } from './client'
+import { APPOINTMENT_ACTIONS } from '@/domain/appointments'
+
+export interface AppointmentPatient {
+  id: string
+  patient_no: string
+  full_name: string
+  phone: string
+  gender: string | null
+  age: number | null
+}
+
+export interface TimelineEntry {
+  event: string
+  from: string | null
+  to: string
+  actor: { name: string } | null
+  actor_type: 'staff' | 'patient' | 'system'
+  reason: string | null
+  meta: Record<string, unknown> | null
+  at: string
+}
+
+export interface Appointment {
+  id: string
+  reference: string
+  status: { value: string; label: string }
+  start_at: string
+  end_at: string
+  visit_type: { value: string; label: string }
+  reason: string | null
+  staff_notes?: string | null
+  channel: string
+  queue_number: number | null
+  patient?: AppointmentPatient
+  department?: { slug: string; name: string }
+  practitioner?: { id: string; name: string }
+  fee: { amount: number; currency: string; payment_status: string; payment_due_at: string | null }
+  reschedule_count: number
+  cancellation_reason: string | null
+  rejection_reason: string | null
+  checked_in_at: string | null
+  started_at: string | null
+  completed_at: string | null
+  allowed_actions: string[]
+  timeline?: TimelineEntry[]
+  created_at: string | null
+}
+
+export interface QueueSummary {
+  id: string
+  reference: string
+  queue_number: number | null
+  patient: string
+  start_at: string
+  checked_in_at: string | null
+}
+
+export interface BoardColumn {
+  practitioner: { id: string; name: string }
+  counts: Record<string, number>
+  now_serving: QueueSummary | null
+  queue: QueueSummary[]
+  appointments: Appointment[]
+}
+
+export interface Board {
+  date: string
+  totals: Record<string, number>
+  practitioners: BoardColumn[]
+}
+
+function query(params: Record<string, string | undefined>): string {
+  const q = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) if (value) q.set(key, value)
+  const text = q.toString()
+  return text ? `?${text}` : ''
+}
+
+const appointmentPath = (id: string) => `/appointments/${encodeURIComponent(id)}`
+
+/** One day's reception board. Rejected and expired bookings are left out by the backend. */
+export function getBoard(date: string, department?: string, signal?: AbortSignal): Promise<Board> {
+  return requestData<Board>(`/appointments/board${query({ date, department })}`, { signal })
+}
+
+export function getAppointment(id: string): Promise<Appointment> {
+  return requestData<Appointment>(appointmentPath(id))
+}
+
+export interface ActionInput {
+  reason?: string
+  note?: string
+}
+
+/** Runs an action from `allowed_actions`. Returns the updated appointment (with timeline). */
+export function runAppointmentAction(id: string, action: string, input: ActionInput = {}): Promise<Appointment> {
+  const spec = APPOINTMENT_ACTIONS[action]
+  if (!spec) throw new Error(`Unsupported appointment action: ${action}`)
+  const body: Record<string, string> = {}
+  if (spec.needsReason && input.reason) body.reason = input.reason
+  if (spec.allowsNote && input.note) body.note = input.note
+  return requestData<Appointment>(`${appointmentPath(id)}/${spec.endpoint}`, { method: 'POST', body })
+}

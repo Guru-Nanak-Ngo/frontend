@@ -28,6 +28,19 @@ const router = createRouter({
       component: () => import('@/features/account/AccountView.vue'),
     },
     {
+      path: '/reception',
+      name: 'reception',
+      component: () => import('@/features/reception/ReceptionBoardView.vue'),
+      meta: { permission: 'appointments.view' },
+    },
+    {
+      path: '/appointments/:id',
+      name: 'appointment',
+      component: () => import('@/features/appointments/AppointmentDetailView.vue'),
+      props: true,
+      meta: { permission: 'appointments.view' },
+    },
+    {
       path: '/patients',
       name: 'patients',
       component: () => import('@/features/patients/PatientListView.vue'),

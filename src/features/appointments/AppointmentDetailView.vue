@@ -1,0 +1,345 @@
+<script setup lang="ts">
+/**
+ * One appointment: patient banner, details, timeline and its actions.
+ * Buttons are exactly the API's `allowed_actions` (supported subset).
+ * Reject and cancel need a reason; approve, complete and no-show take an optional note.
+ */
+import { computed, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
+import { getAppointment, runAppointmentAction, type Appointment } from '@/api/appointments'
+import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
+import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
+import PatientBanner from '@/components/PatientBanner.vue'
+import { APPOINTMENT_ACTIONS, supportedActions, unsupportedActions } from '@/domain/appointments'
+import { formatKenyanPhone } from '@/domain/phone'
+import { t } from '@/i18n'
+import { formatDate, formatDateTime, formatTime } from '@/i18n/format'
+import { useAuthStore } from '@/stores/auth'
+
+const props = defineProps<{ id: string }>()
+
+const auth = useAuthStore()
+
+const appointment = ref<Appointment | null>(null)
+const loading = ref(true)
+const loadError = ref<unknown>(null)
+
+const pending = ref<string | null>(null)
+const reason = ref('')
+const note = ref('')
+const reasonError = ref(false)
+const saving = ref(false)
+const actionError = ref<unknown>(null)
+const notice = ref<string | null>(null)
+
+const actions = computed(() => supportedActions(appointment.value?.allowed_actions ?? []))
+const notYetSupported = computed(() => unsupportedActions(appointment.value?.allowed_actions ?? []))
+const spec = computed(() => (pending.value ? APPOINTMENT_ACTIONS[pending.value] : null))
+const timeline = computed(() => [...(appointment.value?.timeline ?? [])].reverse())
+
+async function load(): Promise<void> {
+  loading.value = true
+  loadError.value = null
+  try {
+    appointment.value = await getAppointment(props.id)
+  } catch (err) {
+    loadError.value = err
+    appointment.value = null
+  } finally {
+    loading.value = false
+  }
+}
+
+watch(() => props.id, load, { immediate: true })
+
+function choose(action: string): void {
+  pending.value = action
+  reason.value = ''
+  note.value = ''
+  reasonError.value = false
+  actionError.value = null
+  notice.value = null
+}
+
+async function confirm(): Promise<void> {
+  const current = appointment.value
+  const action = pending.value
+  if (!current || !action || saving.value || !spec.value) return
+  if (spec.value.needsReason && !reason.value.trim()) {
+    reasonError.value = true
+    return
+  }
+  saving.value = true
+  actionError.value = null
+  try {
+    appointment.value = await runAppointmentAction(current.id, action, {
+      reason: reason.value.trim() || undefined,
+      note: note.value.trim() || undefined,
+    })
+    notice.value =
+      action === 'check_in' && appointment.value.queue_number !== null
+        ? t('reception.done.checkInQueue', { name: current.patient?.full_name ?? '', queue: appointment.value.queue_number })
+        : t(`reception.done.${action}`, { name: current.patient?.full_name ?? '' })
+    pending.value = null
+  } catch (err) {
+    actionError.value = err
+    void load()
+  } finally {
+    saving.value = false
+  }
+}
+
+function visitTypeLabel(type: { value: string; label: string }): string {
+  const key = `appointments.visitType.${type.value}`
+  const text = t(key)
+  return text === key ? type.label : text
+}
+
+function eventLabel(event: string): string {
+  const key = `appointments.events.${event}`
+  const text = t(key)
+  return text === key ? event : text
+}
+
+function statusLabel(value: string | null): string {
+  if (!value) return ''
+  const key = `appointments.status.${value}`
+  const text = t(key)
+  return text === key ? value : text
+}
+</script>
+
+<template>
+  <section>
+    <RouterLink class="back-link" :to="{ name: 'reception' }">{{ t('appointments.backToBoard') }}</RouterLink>
+
+    <p v-if="loading && !appointment" class="state-message" role="status">{{ t('common.loading') }}</p>
+
+    <ApiErrorMessage v-else-if="loadError" :error="loadError">
+      <button type="button" @click="load">{{ t('common.retry') }}</button>
+    </ApiErrorMessage>
+
+    <template v-else-if="appointment">
+      <PatientBanner
+        v-if="appointment.patient"
+        :patient="appointment.patient"
+        :token="appointment.queue_number !== null ? t('appointments.queueToken', { n: appointment.queue_number }) : null"
+      />
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">{{ t('appointments.heading') }} {{ appointment.reference }}</h1>
+          <p class="page-intro">
+            {{ formatDate(appointment.start_at.slice(0, 10)) }}, {{ formatTime(appointment.start_at) }}–{{ formatTime(appointment.end_at) }}
+          </p>
+        </div>
+        <AppointmentStatusBadge :status="appointment.status" />
+      </div>
+
+      <p v-if="notice" class="notice" role="status">{{ notice }}</p>
+      <ApiErrorMessage v-if="actionError" :error="actionError" />
+
+      <div v-if="actions.length" class="actions" role="group" :aria-label="t('appointments.actionsLabel')">
+        <button
+          v-for="action in actions"
+          :key="action"
+          type="button"
+          :class="{ secondary: APPOINTMENT_ACTIONS[action]?.needsReason || action === 'no_show' }"
+          :aria-pressed="pending === action"
+          :disabled="saving"
+          @click="choose(action)"
+        >
+          {{ t(`appointments.actions.${action}`) }}
+        </button>
+      </div>
+      <p v-if="notYetSupported.length" class="hint">{{ t('appointments.notYetHere') }}</p>
+
+      <form v-if="pending && spec" class="confirm-panel" @submit.prevent="confirm">
+        <p class="confirm-title">{{ t(`appointments.confirm.${pending}`) }}</p>
+        <div v-if="spec.needsReason" class="field">
+          <label for="action-reason">{{ t('appointments.reason') }} *</label>
+          <textarea
+            id="action-reason"
+            v-model="reason"
+            rows="2"
+            maxlength="500"
+            :aria-invalid="reasonError ? 'true' : 'false'"
+            :aria-describedby="reasonError ? 'action-reason-error' : undefined"
+          />
+          <p v-if="reasonError" id="action-reason-error" class="field-error">{{ t('appointments.reasonRequired') }}</p>
+        </div>
+        <div v-else-if="spec.allowsNote" class="field">
+          <label for="action-note">{{ t('appointments.note') }}</label>
+          <textarea id="action-note" v-model="note" rows="2" maxlength="1000" />
+        </div>
+        <div class="confirm-buttons">
+          <button type="submit" :class="{ danger: spec.needsReason }" :disabled="saving">
+            {{ saving ? t('common.saving') : t(`appointments.actions.${pending}`) }}
+          </button>
+          <button type="button" class="secondary" :disabled="saving" @click="pending = null">{{ t('common.cancel') }}</button>
+        </div>
+      </form>
+
+      <div class="sections">
+        <section aria-labelledby="booking-heading">
+          <h2 id="booking-heading">{{ t('appointments.sections.booking') }}</h2>
+          <dl class="definition-list">
+            <dt>{{ t('appointments.fields.department') }}</dt>
+            <dd>{{ appointment.department?.name ?? t('common.none') }}</dd>
+            <dt>{{ t('appointments.fields.practitioner') }}</dt>
+            <dd>{{ appointment.practitioner?.name ?? t('common.none') }}</dd>
+            <dt>{{ t('appointments.fields.visitType') }}</dt>
+            <dd>{{ visitTypeLabel(appointment.visit_type) }}</dd>
+            <dt>{{ t('appointments.fields.channel') }}</dt>
+            <dd>{{ t(`appointments.channel.${appointment.channel}`) }}</dd>
+            <dt>{{ t('appointments.fields.reason') }}</dt>
+            <dd>{{ appointment.reason ?? t('common.none') }}</dd>
+            <template v-if="appointment.staff_notes !== undefined">
+              <dt>{{ t('appointments.fields.staffNotes') }}</dt>
+              <dd>{{ appointment.staff_notes ?? t('common.none') }}</dd>
+            </template>
+          </dl>
+        </section>
+
+        <section aria-labelledby="patient-heading">
+          <h2 id="patient-heading">{{ t('appointments.sections.patient') }}</h2>
+          <dl v-if="appointment.patient" class="definition-list">
+            <dt>{{ t('patients.fields.phone') }}</dt>
+            <dd>{{ formatKenyanPhone(appointment.patient.phone) }}</dd>
+          </dl>
+          <p v-if="appointment.patient && auth.can('patients.view')">
+            <RouterLink :to="{ name: 'patient', params: { id: appointment.patient.id } }">
+              {{ t('appointments.openPatient') }}
+            </RouterLink>
+          </p>
+          <h2 class="fee-heading">{{ t('appointments.sections.fee') }}</h2>
+          <dl class="definition-list">
+            <dt>{{ t('appointments.fields.amount') }}</dt>
+            <dd>{{ appointment.fee.amount > 0 ? `${appointment.fee.currency} ${appointment.fee.amount}` : t('appointments.noFee') }}</dd>
+            <dt>{{ t('appointments.fields.paymentStatus') }}</dt>
+            <dd>{{ t(`appointments.payment.${appointment.fee.payment_status}`) }}</dd>
+          </dl>
+        </section>
+      </div>
+
+      <section v-if="timeline.length" class="timeline-section" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">{{ t('appointments.sections.timeline') }}</h2>
+        <ol class="timeline">
+          <li v-for="(entry, index) in timeline" :key="`${entry.at}-${index}`">
+            <span class="when">{{ formatDateTime(entry.at) }}</span>
+            <span class="what">
+              <strong>{{ eventLabel(entry.event) }}</strong>
+              <span v-if="entry.from && entry.from !== entry.to" class="muted">
+                {{ statusLabel(entry.from) }} → {{ statusLabel(entry.to) }}
+              </span>
+              <span class="muted">· {{ entry.actor?.name ?? t(`appointments.actorType.${entry.actor_type}`) }}</span>
+              <span v-if="entry.reason" class="reason">“{{ entry.reason }}”</span>
+            </span>
+          </li>
+        </ol>
+      </section>
+    </template>
+  </section>
+</template>
+
+<style scoped>
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.actions button[aria-pressed='true'] {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.confirm-panel {
+  margin: var(--space-3) 0 var(--space-4);
+  padding: var(--space-3);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-surface-muted);
+  max-width: 36rem;
+}
+
+.confirm-title {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.sections h2,
+.timeline-section h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.0625rem;
+}
+
+.fee-heading {
+  margin-top: var(--space-4) !important;
+}
+
+.timeline-section {
+  margin-top: var(--space-5);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--space-3);
+  border-left: 3px solid var(--color-brand-tint);
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-3) - 7px);
+  top: 0.95rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-brand);
+}
+
+.when {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.reason {
+  flex-basis: 100%;
+  font-style: italic;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 40rem) {
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+</style>

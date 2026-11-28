@@ -22,3 +22,31 @@ export function formatDate(isoDate: string | null | undefined): string | null {
   if (Number.isNaN(date.getTime())) return null
   return new Intl.DateTimeFormat(intlLocale[locale.value], { dateStyle: 'medium' }).format(date)
 }
+
+/** The hospital's time zone. Clinic times are always shown in Nairobi time. */
+export const HOSPITAL_TIME_ZONE = 'Africa/Nairobi'
+
+/** "09:30" in Nairobi time, whatever the PC's own time zone. */
+export function formatTime(iso: string | null | undefined): string | null {
+  if (!iso) return null
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return null
+  return new Intl.DateTimeFormat(intlLocale[locale.value], {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: HOSPITAL_TIME_ZONE,
+  }).format(date)
+}
+
+/** Today's date in Nairobi as YYYY-MM-DD. */
+export function hospitalToday(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: HOSPITAL_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now)
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
+  return `${get('year')}-${get('month')}-${get('day')}`
+}

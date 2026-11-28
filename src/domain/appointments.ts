@@ -1,0 +1,98 @@
+/**
+ * Appointment statuses and actions as the backend defines them (backend
+ * docs/appointments.md, AppointmentResource). These are backend-owned
+ * values, shown as given. They are not CLAUDE.md's visit statuses (Q16).
+ * What a user may do is always the API's `allowed_actions`; this file only
+ * says how to call each action and how to show it.
+ */
+export const APPOINTMENT_STATUSES = [
+  'pending_payment',
+  'pending',
+  'approved',
+  'checked_in',
+  'in_progress',
+  'completed',
+  'cancelled',
+  'rejected',
+  'no_show',
+  'expired',
+] as const
+export type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number]
+
+export const PAYMENT_STATUSES = ['not_required', 'unpaid', 'pending', 'paid', 'waived', 'failed'] as const
+
+/** Statuses shown in the board's totals strip, in workflow order. */
+export const BOARD_TOTALS: readonly AppointmentStatus[] = [
+  'pending_payment',
+  'pending',
+  'approved',
+  'checked_in',
+  'in_progress',
+  'completed',
+  'no_show',
+  'cancelled',
+]
+
+export type Tone = 'neutral' | 'success' | 'warning' | 'alert'
+
+export function appointmentTone(status: string): Tone {
+  switch (status) {
+    case 'pending_payment':
+    case 'pending':
+      return 'warning'
+    case 'checked_in':
+    case 'in_progress':
+    case 'completed':
+      return 'success'
+    case 'cancelled':
+    case 'rejected':
+    case 'no_show':
+    case 'expired':
+      return 'alert'
+    default:
+      return 'neutral'
+  }
+}
+
+export interface ActionSpec {
+  /** Path segment after /appointments/{id}/. */
+  endpoint: string
+  /** `reason` is required by the backend. */
+  needsReason: boolean
+  /** An optional `note` can be sent. */
+  allowsNote: boolean
+  /** Safe to run with one click on the board (no input needed). */
+  quick: boolean
+}
+
+/**
+ * Actions this screen can perform. Others the API may list (`reschedule`,
+ * `collect_payment`, `waive_fee`) need a slot picker or payment flow that
+ * isn't built yet, so they're not offered. Never shown unless in `allowed_actions`.
+ */
+export const APPOINTMENT_ACTIONS: Record<string, ActionSpec> = {
+  approve: { endpoint: 'approve', needsReason: false, allowsNote: true, quick: true },
+  check_in: { endpoint: 'check-in', needsReason: false, allowsNote: false, quick: true },
+  start: { endpoint: 'start', needsReason: false, allowsNote: false, quick: true },
+  complete: { endpoint: 'complete', needsReason: false, allowsNote: true, quick: true },
+  no_show: { endpoint: 'no-show', needsReason: false, allowsNote: true, quick: false },
+  reject: { endpoint: 'reject', needsReason: true, allowsNote: false, quick: false },
+  cancel: { endpoint: 'cancel', needsReason: true, allowsNote: false, quick: false },
+}
+
+/** Order buttons are shown in: forward steps first, then exits. */
+const ACTION_ORDER = ['approve', 'check_in', 'start', 'complete', 'no_show', 'reject', 'cancel']
+
+/** The supported subset of `allowed_actions`, in display order. */
+export function supportedActions(allowed: readonly string[]): string[] {
+  return ACTION_ORDER.filter((action) => allowed.includes(action))
+}
+
+export function quickActions(allowed: readonly string[]): string[] {
+  return supportedActions(allowed).filter((action) => APPOINTMENT_ACTIONS[action]?.quick)
+}
+
+/** Actions the API allows that this screen can't do yet (shown as a hint). */
+export function unsupportedActions(allowed: readonly string[]): string[] {
+  return allowed.filter((action) => !(action in APPOINTMENT_ACTIONS))
+}

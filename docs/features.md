@@ -56,6 +56,29 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 - **Change password:** checks before sending (8+ characters, letters and numbers, different from the current one, confirmation matches). Production is stricter, and the server's message appears next to the field. You stay signed in here, and every other device is signed out. The password fields are cleared after every attempt.
 - **Sign out everywhere:** needs a confirm step. It signs out every device, including this one, then goes to sign in. If the call fails, you stay signed in and see the error, so you never believe other devices are signed out when they aren't.
 
+## Reception board (`src/features/reception/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/reception` | `appointments.view` | `GET /appointments/board?date=&department=`, `GET /departments?active_only=1` (filter, `departments.view`), `POST /appointments/{id}/{action}` |
+
+- One day's clinic board, defaulting to **today in Nairobi time**, with a date picker, "Back to today", and a department filter. All times show in Nairobi time (`formatTime`, `hospitalToday`), whatever the PC's own time zone.
+- **Totals strip:** counts per status (awaiting payment, awaiting approval, confirmed, checked in, in consultation, completed, did not attend, cancelled).
+- **One column per doctor:** **Now serving** (queue number and patient), **Waiting** (checked-in patients in queue-number order), then that doctor's appointments by time, with status badges.
+- **Buttons come only from each appointment's `allowed_actions`.** One-click steps run on the board: approve, check in, start, complete. After a step the board reloads and shows e.g. "Checked in: … Queue number 3". Steps that need a reason (decline, cancel) or a decision (no-show) go through **More actions** to the appointment page.
+- Refreshes every minute while the tab is visible, and straight away when you come back to the tab.
+
+## Appointment (`src/features/appointments/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/appointments/:id` | `appointments.view` | `GET /appointments/{id}`, `POST /appointments/{id}/{approve\|reject\|cancel\|check-in\|start\|complete\|no-show}` |
+
+- `PatientBanner` (with the queue number as the token once checked in), booking details (department, doctor, visit type, channel, reason, internal staff notes), patient phone with a link to the record, fee and payment status, and the **timeline** (each event, status change, who did it, and the reason).
+- Actions are exactly the supported part of `allowed_actions`: approve, check in, start, complete, no-show, decline, cancel. Each needs a confirm step. **Decline and cancel need a reason** (the backend requires it, and the patient is told). Approve, complete and no-show take an optional note.
+- **Not on this screen yet:** reschedule (needs a slot picker) and payments (`collect_payment`, `waive_fee`). When the API allows them, a hint says so. They are never faked.
+- Appointment statuses, actions, events, channels and payment states are translated (en/sw). Anything new from the backend falls back to the backend's own label.
+
 ## Patients (`src/features/patients/`)
 
 | Route | Permission | Endpoints |
@@ -134,6 +157,9 @@ Rules (in `userRules.ts`, with unit tests):
 | `components/ApiErrorMessage.vue` | Translated error message plus request ID. Never shows response bodies |
 | `components/StatusBadge.vue` | Coloured status label. Pass translated text |
 | `components/PatientBanner.vue` | Patient identity strip: name, sex, age, DOB, GNH number, optional visit/token. See Patients |
+| `domain/appointments.ts` | Backend appointment statuses, tones, and how each `allowed_actions` entry maps to an endpoint (`check_in` → `check-in`, …). Display and wiring only, never transition rules |
+| `components/AppointmentStatusBadge.vue` | Appointment status with our translation, falling back to the backend's label |
+| `i18n/format.ts` → `formatTime`, `hospitalToday` | Clinic times and "today" in Africa/Nairobi |
 | `domain/phone.ts` | Kenyan mobile helpers (`normalizeKenyanPhone`, `formatKenyanPhone`), mirroring the backend's `PhoneNumber` |
 | `i18n/format.ts` → `formatDate` | Calendar dates (DOB) without time-zone shifts |
 | `domain/workflows.ts` | Visit, lab and theatre status lists, copied exactly from CLAUDE.md, plus display helpers (`statusTone`, `statusLabelKey`, `stepperModel`). **Display only:** what a user may do next comes from the API's `allowed_actions`, never from list order |

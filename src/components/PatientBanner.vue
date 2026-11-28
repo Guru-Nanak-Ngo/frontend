@@ -15,7 +15,8 @@ const props = defineProps<{
     patient_no: string
     gender: string | null
     age: number | null
-    date_of_birth: string | null
+    /** Leave out (undefined) when the screen's data has no DOB; null shows "not recorded". */
+    date_of_birth?: string | null
   }
   /** Visit number or queue token, when the screen has one (e.g. V-000042, queue 3). */
   token?: string | null
@@ -32,7 +33,7 @@ const dob = computed(() => formatDate(props.patient.date_of_birth))
       <p class="facts">
         <span>{{ sex ?? t('patients.banner.sexUnknown') }}</span>
         <span>{{ patient.age !== null ? t('patients.banner.age', { age: patient.age }) : t('patients.banner.ageUnknown') }}</span>
-        <span>{{ t('patients.banner.dob') }}: {{ dob ?? t('patients.banner.dobUnknown') }}</span>
+        <span v-if="patient.date_of_birth !== undefined">{{ t('patients.banner.dob') }}: {{ dob ?? t('patients.banner.dobUnknown') }}</span>
       </p>
     </div>
     <dl class="ids">

@@ -16,7 +16,8 @@
     "auditLogs": "Audit log",
     "account": "My account",
     "roles": "Roles and permissions",
-    "patients": "Patients"
+    "patients": "Patients",
+    "reception": "Reception board"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -30,7 +31,8 @@
       "roles": "See and adjust what each role may do.",
       "auditLogs": "Review sign-ins and changes.",
       "account": "Change your password or sign out everywhere.",
-      "patients": "Search, register and update patient records."
+      "patients": "Search, register and update patient records.",
+      "reception": "Today's appointments and queues by doctor: approve, check in, start and complete."
     }
   },
   "notFound": {
@@ -601,6 +603,131 @@
       "phoneRequired": "Enter a phone number.",
       "phoneInvalid": "Enter a Kenyan mobile number, e.g. 0712 345 678.",
       "emailInvalid": "Enter a valid email address."
+    }
+  },
+  "reception": {
+    "heading": "Reception board",
+    "today": "Today",
+    "updated": "updated {time}",
+    "refresh": "Refresh",
+    "date": "Date",
+    "department": "Department",
+    "allDepartments": "All departments",
+    "backToToday": "Back to today",
+    "totals": "Appointments by status",
+    "empty": "No appointments for this day.",
+    "queueCount": "{count} waiting",
+    "nowServing": "Now serving",
+    "nobody": "Nobody in consultation",
+    "waiting": "Waiting (checked in)",
+    "more": "More actions",
+    "done": {
+      "approve": "Approved: {name}.",
+      "check_in": "Checked in: {name}.",
+      "checkInQueue": "Checked in: {name}. Queue number {queue}.",
+      "start": "Consultation started: {name}.",
+      "complete": "Completed: {name}.",
+      "no_show": "Marked as no-show: {name}.",
+      "reject": "Declined: {name}.",
+      "cancel": "Cancelled: {name}."
+    }
+  },
+  "appointments": {
+    "heading": "Appointment",
+    "backToBoard": "Back to reception board",
+    "actionsLabel": "Actions",
+    "openPatient": "Open patient record",
+    "queueToken": "Queue {n}",
+    "reason": "Reason",
+    "note": "Note (optional)",
+    "reasonRequired": "Enter a reason.",
+    "noFee": "No fee",
+    "notYetHere": "Rescheduling and payments for this appointment aren't available on this screen yet.",
+    "status": {
+      "pending_payment": "Awaiting payment",
+      "pending": "Awaiting approval",
+      "approved": "Confirmed",
+      "checked_in": "Checked in",
+      "in_progress": "In consultation",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "rejected": "Declined",
+      "no_show": "Did not attend",
+      "expired": "Expired (unpaid)"
+    },
+    "actions": {
+      "approve": "Approve",
+      "check_in": "Check in",
+      "start": "Start consultation",
+      "complete": "Complete",
+      "no_show": "Mark no-show",
+      "reject": "Decline",
+      "cancel": "Cancel appointment"
+    },
+    "confirm": {
+      "approve": "Approve this appointment?",
+      "check_in": "Check the patient in?",
+      "start": "Start the consultation?",
+      "complete": "Mark the consultation complete?",
+      "no_show": "Mark the patient as did not attend?",
+      "reject": "Decline this request? The patient is told the reason.",
+      "cancel": "Cancel this appointment? The patient is told the reason."
+    },
+    "sections": {
+      "booking": "Booking",
+      "patient": "Patient",
+      "fee": "Fee",
+      "timeline": "Timeline"
+    },
+    "fields": {
+      "department": "Department",
+      "practitioner": "Doctor",
+      "visitType": "Visit type",
+      "channel": "Booked via",
+      "reason": "Reason for visit",
+      "staffNotes": "Staff notes (internal)",
+      "amount": "Amount",
+      "paymentStatus": "Payment"
+    },
+    "visitType": {
+      "new": "New",
+      "follow_up": "Follow-up",
+      "review": "Review"
+    },
+    "channel": {
+      "staff": "Front office",
+      "walk_in": "Walk-in",
+      "public_web": "Online booking",
+      "patient_app": "Patient app"
+    },
+    "payment": {
+      "not_required": "Not required",
+      "unpaid": "Unpaid",
+      "pending": "Payment pending",
+      "paid": "Paid",
+      "waived": "Waived",
+      "failed": "Payment failed"
+    },
+    "actorType": {
+      "staff": "Staff",
+      "patient": "Patient",
+      "system": "System"
+    },
+    "events": {
+      "booked": "Booked",
+      "approved": "Approved",
+      "rejected": "Declined",
+      "cancelled": "Cancelled",
+      "rescheduled": "Rescheduled",
+      "checked_in": "Checked in",
+      "started": "Consultation started",
+      "completed": "Completed",
+      "no_show": "Did not attend",
+      "expired": "Expired",
+      "payment_requested": "Payment requested",
+      "payment_received": "Payment received",
+      "payment_failed": "Payment failed",
+      "payment_waived": "Fee waived"
     }
   }
 }
