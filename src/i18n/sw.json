@@ -7,7 +7,8 @@
   },
   "nav": {
     "home": "Mwanzo",
-    "users": "Akaunti za wafanyakazi"
+    "users": "Akaunti za wafanyakazi",
+    "auditLogs": "Kumbukumbu za ukaguzi"
   },
   "home": {
     "heading": "Karibu",
@@ -154,7 +155,84 @@
       "delete": "Futa akaunti",
       "deleteWarning": "Mtumiaji hataweza kuingia tena. Rekodi inahifadhiwa kwa ajili ya ukaguzi.",
       "confirmDelete": "Futa sasa",
-      "deleted": "Akaunti imefutwa."
+      "deleted": "Akaunti imefutwa.",
+      "historyOfAccount": "Historia ya akaunti hii",
+      "actionsByAccount": "Vitendo vya akaunti hii"
+    }
+  },
+  "audit": {
+    "heading": "Kumbukumbu za ukaguzi",
+    "intro": "Rekodi ya kusoma tu ya kuingia na mabadiliko ya akaunti na majukumu. Rekodi haziwezi kuhaririwa wala kufutwa.",
+    "filteredByActor": "Inaonyesha vitendo vya akaunti moja.",
+    "filteredBySubject": "Inaonyesha historia ya akaunti moja.",
+    "clearFilter": "Onyesha rekodi zote",
+    "eventFilter": "Tukio",
+    "anyEvent": "Matukio yote",
+    "tagFilter": "Aina",
+    "anyTag": "Aina zote",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "requestIdFilter": "Kumbukumbu ya ombi",
+    "empty": "Hakuna rekodi zinazolingana na vichujio hivi.",
+    "total": "Rekodi {total}",
+    "showDetails": "Maelezo",
+    "hideDetails": "Ficha",
+    "noChanges": "Hakuna mabadiliko ya sehemu yaliyorekodiwa kwa tukio hili.",
+    "system": "Mfumo",
+    "unknownActor": "Mtumiaji asiyejulikana",
+    "validation": {
+      "toBeforeFrom": "Tarehe ya mwisho haiwezi kuwa kabla ya tarehe ya kuanzia."
+    },
+    "columns": {
+      "time": "Muda",
+      "event": "Tukio",
+      "actor": "Imefanywa na",
+      "subject": "Rekodi",
+      "details": "Maelezo",
+      "field": "Sehemu",
+      "before": "Kabla",
+      "after": "Baada",
+      "tags": "Aina",
+      "ip": "Anwani ya IP",
+      "request": "Ombi",
+      "device": "Kifaa"
+    },
+    "subjects": {
+      "user": "Akaunti",
+      "role": "Jukumu"
+    },
+    "tags": {
+      "auth": "Kuingia",
+      "security": "Usalama",
+      "rbac": "Majukumu na ruhusa",
+      "console": "Kazi ya mfumo"
+    },
+    "fields": {
+      "status": "Hali",
+      "reason": "Sababu",
+      "roles": "Majukumu",
+      "permissions": "Ruhusa",
+      "email": "Barua pepe",
+      "name": "Jina",
+      "phone": "Simu",
+      "employee_no": "Nambari ya mfanyakazi",
+      "password": "Nenosiri"
+    },
+    "events": {
+      "login": "Ameingia",
+      "login_failed": "Kuingia kumeshindwa",
+      "logout": "Ametoka",
+      "password_changed": "Nenosiri limebadilishwa",
+      "status_changed": "Hali imebadilishwa",
+      "roles_changed": "Majukumu yamebadilishwa",
+      "permissions_changed": "Ruhusa zimebadilishwa",
+      "created": "Imeundwa",
+      "updated": "Imesasishwa",
+      "deleted": "Imefutwa",
+      "restored": "Imerejeshwa",
+      "force_deleted": "Imefutwa kabisa",
+      "viewed": "Imetazamwa",
+      "unknown": "Tukio jingine"
     }
   }
 }

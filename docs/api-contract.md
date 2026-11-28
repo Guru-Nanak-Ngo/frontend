@@ -140,5 +140,5 @@ Nothing below exists in the backend. Each entry lists only what `CLAUDE.md` alre
 | P8 | Vitals and notes | Scoped to visits assigned to or covered by the doctor. `403` otherwise | Matches the `_own` permission pattern? (Q2) |
 | P9 | Lab, imaging | Lab order steps (values in CLAUDE.md) and `allowed_actions` | `lab_orders.*` permissions exist, endpoints don't |
 | P10 | Theatre, inventory, shift cover | Theatre steps (values in CLAUDE.md). Cover suggestions are proposals that staff confirm | `supervisor` role proposed in [backend-rbac-proposal.md](backend-rbac-proposal.md) |
-| P11 | ~~Audit logs~~ | **Live since `a5113cc`.** See [Audit logs](#audit-logs-backenddocsaudit-logsmd) above | Front-end screen not built yet |
+| P11 | ~~Audit logs~~ | **Live since `a5113cc`.** See [Audit logs](#audit-logs-backenddocsaudit-logsmd) above | Front-end screen built (`/admin/audit-logs`, see [features.md](features.md)) |
 | P12 | Confirmation audit | Every automated proposal (duplicate, drafted note, cover) records the confirming user | Probably a field on each confirm action (Q7) |

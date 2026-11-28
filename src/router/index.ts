@@ -43,6 +43,12 @@ const router = createRouter({
       meta: { permission: 'users.update' },
     },
     {
+      path: '/admin/audit-logs',
+      name: 'admin-audit-logs',
+      component: () => import('@/features/admin-audit-logs/AuditLogListView.vue'),
+      meta: { permission: 'audit_logs.view' },
+    },
+    {
       path: '/access-denied',
       name: 'access-denied',
       component: () => import('@/features/home/AccessDeniedView.vue'),

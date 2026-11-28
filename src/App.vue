@@ -11,6 +11,7 @@ const router = useRouter()
 const navItems: { to: string; labelKey: string; permission?: string }[] = [
   { to: '/', labelKey: 'nav.home' },
   { to: '/admin/users', labelKey: 'nav.users', permission: 'users.view' },
+  { to: '/admin/audit-logs', labelKey: 'nav.auditLogs', permission: 'audit_logs.view' },
 ]
 
 const visibleNav = computed(() =>

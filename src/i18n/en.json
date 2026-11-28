@@ -7,7 +7,8 @@
   },
   "nav": {
     "home": "Home",
-    "users": "Staff accounts"
+    "users": "Staff accounts",
+    "auditLogs": "Audit log"
   },
   "home": {
     "heading": "Welcome",
@@ -154,7 +155,84 @@
       "delete": "Delete account",
       "deleteWarning": "The user can no longer sign in. The record is kept for the audit trail.",
       "confirmDelete": "Delete now",
-      "deleted": "Account deleted."
+      "deleted": "Account deleted.",
+      "historyOfAccount": "History of this account",
+      "actionsByAccount": "Actions by this account"
+    }
+  },
+  "audit": {
+    "heading": "Audit log",
+    "intro": "Read-only record of sign-ins and changes to accounts and roles. Entries can't be edited or deleted.",
+    "filteredByActor": "Showing actions by one account.",
+    "filteredBySubject": "Showing the history of one account.",
+    "clearFilter": "Show all entries",
+    "eventFilter": "Event",
+    "anyEvent": "All events",
+    "tagFilter": "Category",
+    "anyTag": "All categories",
+    "from": "From",
+    "to": "To",
+    "requestIdFilter": "Request reference",
+    "empty": "No entries match these filters.",
+    "total": "{total} entries",
+    "showDetails": "Details",
+    "hideDetails": "Hide",
+    "noChanges": "No field changes recorded for this event.",
+    "system": "System",
+    "unknownActor": "Unknown user",
+    "validation": {
+      "toBeforeFrom": "The end date can't be before the start date."
+    },
+    "columns": {
+      "time": "Time",
+      "event": "Event",
+      "actor": "Done by",
+      "subject": "Record",
+      "details": "Details",
+      "field": "Field",
+      "before": "Before",
+      "after": "After",
+      "tags": "Category",
+      "ip": "IP address",
+      "request": "Request",
+      "device": "Device"
+    },
+    "subjects": {
+      "user": "Account",
+      "role": "Role"
+    },
+    "tags": {
+      "auth": "Sign-in",
+      "security": "Security",
+      "rbac": "Roles and permissions",
+      "console": "System task"
+    },
+    "fields": {
+      "status": "Status",
+      "reason": "Reason",
+      "roles": "Roles",
+      "permissions": "Permissions",
+      "email": "Email",
+      "name": "Name",
+      "phone": "Phone",
+      "employee_no": "Employee number",
+      "password": "Password"
+    },
+    "events": {
+      "login": "Signed in",
+      "login_failed": "Failed sign-in",
+      "logout": "Signed out",
+      "password_changed": "Password changed",
+      "status_changed": "Status changed",
+      "roles_changed": "Roles changed",
+      "permissions_changed": "Permissions changed",
+      "created": "Created",
+      "updated": "Updated",
+      "deleted": "Deleted",
+      "restored": "Restored",
+      "force_deleted": "Permanently deleted",
+      "viewed": "Viewed",
+      "unknown": "Other event"
     }
   }
 }

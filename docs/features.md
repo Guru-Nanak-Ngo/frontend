@@ -39,6 +39,18 @@ Rules (in `userRules.ts`, with unit tests):
 - The form warns before you leave with unsaved changes. Submit is disabled while saving.
 - Search and filters stay in page state, not in the URL.
 
+## Audit log (`src/features/admin-audit-logs/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/admin/audit-logs` | `audit_logs.view` | `GET /audit-logs` (event, tag, from/to, request_id, user_id, subject_type + subject_id, page) |
+
+- Read-only. There are no edit or delete controls, because the backend has none.
+- Filters stay in page state. The account screen links here with `?user_id=` ("Actions by this account") or `?subject_type=user&subject_id=` ("History of this account"). Both values are opaque ULIDs.
+- "Details" expands one entry: before/after values per field, category, IP, request reference and device.
+- Values can include an attempted email (failed sign-in) or a suspension reason. They are only shown on screen: never logged, and never put in a URL.
+- Events the UI doesn't know yet show as "Other event" instead of breaking the list.
+
 ## Shared building blocks
 
 | Piece | Use it for |

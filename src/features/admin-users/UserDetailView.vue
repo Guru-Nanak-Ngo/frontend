@@ -165,6 +165,15 @@ async function confirmDelete(): Promise<void> {
         <dd>{{ formatDateTime(user.created_at) ?? t('common.none') }}</dd>
       </dl>
 
+      <p v-if="auth.can('audit_logs.view')" class="history-links">
+        <RouterLink :to="{ name: 'admin-audit-logs', query: { subject_type: 'user', subject_id: user.id } }">
+          {{ t('users.actions.historyOfAccount') }}
+        </RouterLink>
+        <RouterLink :to="{ name: 'admin-audit-logs', query: { user_id: user.id } }">
+          {{ t('users.actions.actionsByAccount') }}
+        </RouterLink>
+      </p>
+
       <p v-if="block === 'self'" class="info">{{ t('users.blocked.self') }}</p>
       <p v-else-if="block === 'super_admin_protected'" class="info">{{ t('users.blocked.superAdmin') }}</p>
 
@@ -293,6 +302,12 @@ fieldset {
 .confirm-buttons {
   display: flex;
   gap: var(--space-2);
+}
+
+.history-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
 }
 
 .hint,
