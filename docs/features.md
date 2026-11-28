@@ -9,13 +9,21 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 - `components/BrandLogo.vue` renders the full logo (`full`), the white-text logo for blue backgrounds (`light`) or the round emblem (`emblem`).
 - Pending the team's final confirmation of brand use (CLAUDE.md: placeholders until confirmed).
 
+### Layout and responsiveness
+
+- Shared UI primitives live in `src/styles/base.css` (cards, forms, tables, filters, message blocks, definition lists) and are driven by `src/styles/tokens.css`. No dependency, font or asset is fetched at runtime.
+- The header stays at the top while scrolling. Below 56rem its menu scrolls horizontally instead of wrapping into a tall stack; the user's name hides below 40rem while the avatar and role remain.
+- Breakpoints: 56rem (landing panel stacks, header menu scrolls), 48rem (sign-in panel becomes one column), 40rem (tighter padding, definition lists stack, table cells compact). Grids use `auto-fill`/`minmax(min(100%, …))` so tiles collapse to one column on phones.
+- Wide tables scroll inside `.table-wrap`; the page itself does not scroll sideways. Checked at 1440px, 1024px and 390px: no horizontal page overflow on the landing or sign-in screens.
+- Entrance and hover motion is subtle and stops under `prefers-reduced-motion`. Focus rings and touch target sizes are unchanged.
+
 ## Landing page (`src/features/welcome/`)
 
 | Route | Who | Endpoints |
 | --- | --- | --- |
 | `/welcome` | Anyone signed out (signed-in users go to home) | none |
 
-- **Side panel** (left; on top on small screens): the white-text hospital logo, a one-line description of the system, three design principles (right patient right record, role-based screens with audit, English and Kiswahili), and a heartbeat line with a pulse sweeping across it (`components/PulseLine.vue`, inline SVG and CSS, no assets). The pulse is hidden from screen readers and stops for users who prefer reduced motion. On small screens the panel shrinks to logo, title and pulse so the role tiles stay in view.
+- **Side panel** (left; on top on small screens): the white-text hospital logo, a one-line description of the system, three design principles (right patient right record, role-based screens with audit, English and Kiswahili), and a heartbeat line with a pulse sweeping across it (`components/PulseLine.vue`, inline SVG and CSS, no assets). The pulse is hidden from screen readers and stops for users who prefer reduced motion. On small screens the panel shrinks to logo, title, lead and pulse so the role tiles stay in view.
 - Shows the nine staff roles from [roles.md](roles.md), grouped into clinical care, front office and finance, and management. Each tile links to `/login?role=<key>`. `patient` is never offered; patients are pointed to the mobile app.
 - **The chosen role is a label only.** It shows on sign-in ("Signing in as Nurse") and personalises the greeting. It is kept in memory, never stored and never sent to the server. Access always comes from the account's real roles and permissions. If the account doesn't hold the chosen role, home shows a warning listing the roles it does hold.
 - Only known staff role keys are accepted from `?role=`. Anything else is ignored.

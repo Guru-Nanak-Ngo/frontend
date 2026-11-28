@@ -96,8 +96,10 @@ onBeforeUnmount(() => {
 
 <template>
   <section>
-    <div class="heading-row">
-      <h1>{{ t('users.listHeading') }}</h1>
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">{{ t('users.listHeading') }}</h1>
+      </div>
       <RouterLink v-if="auth.can('users.create')" class="button" :to="{ name: 'admin-user-new' }">
         {{ t('users.newUser') }}
       </RouterLink>
@@ -142,9 +144,9 @@ onBeforeUnmount(() => {
       <button type="button" @click="load">{{ t('common.retry') }}</button>
     </ApiErrorMessage>
 
-    <p v-else-if="loading && !users.length" role="status">{{ t('common.loading') }}</p>
+    <p v-else-if="loading && !users.length" class="state-message" role="status">{{ t('common.loading') }}</p>
 
-    <p v-else-if="!users.length" role="status">{{ t('users.empty') }}</p>
+    <p v-else-if="!users.length" class="state-message" role="status">{{ t('users.empty') }}</p>
 
     <template v-else>
       <p class="total" role="status">
@@ -187,53 +189,22 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.heading-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-}
-
-.filters label {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
 .filters .search {
-  flex: 1 1 18rem;
+  flex: 2 1 18rem;
 }
 
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-  text-align: left;
-  vertical-align: top;
-}
-
-table[aria-busy='true'] {
-  opacity: 0.6;
+.table-wrap table {
+  min-width: 46rem;
 }
 
 .total {
-  color: var(--color-text-muted);
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
 }
 </style>

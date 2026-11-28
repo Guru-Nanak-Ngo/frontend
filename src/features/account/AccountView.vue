@@ -92,9 +92,9 @@ async function signOutEverywhere(): Promise<void> {
 
 <template>
   <section class="account">
-    <h1>{{ t('account.heading') }}</h1>
+    <h1 class="page-title">{{ t('account.heading') }}</h1>
 
-    <dl v-if="auth.user" class="details">
+    <dl v-if="auth.user" class="definition-list">
       <dt>{{ t('users.fields.name') }}</dt>
       <dd>{{ auth.user.name }}</dd>
       <dt>{{ t('users.fields.email') }}</dt>
@@ -200,76 +200,23 @@ async function signOutEverywhere(): Promise<void> {
 
 <style scoped>
 .account {
-  max-width: 40rem;
-}
-
-.details {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--space-1) var(--space-3);
-}
-
-.details dt {
-  font-weight: 600;
-}
-
-.details dd {
-  margin: 0;
+  max-width: 44rem;
 }
 
 .panel {
   margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
 }
 
 .panel h2 {
-  margin-top: 0;
-  font-size: 1.125rem;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin-bottom: var(--space-3);
-  max-width: 24rem;
-}
-
-input[aria-invalid='true'] {
-  border-color: var(--color-alert);
-}
-
-.field-error {
-  margin: 0;
-  color: var(--color-alert);
-}
-
-.hint {
   margin: 0 0 var(--space-2);
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-lg);
 }
 
-.notice {
-  padding: var(--space-2) var(--space-3);
-  border-left: 4px solid var(--color-success);
-  background: var(--color-success-surface);
-  color: var(--color-success);
-}
-
-.confirm {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+.panel form {
+  max-width: 28rem;
 }
 
 .confirm p {
   margin: 0;
-}
-
-.confirm-buttons {
-  display: flex;
-  gap: var(--space-2);
 }
 </style>
