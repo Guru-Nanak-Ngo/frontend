@@ -13,7 +13,9 @@ import {
   listSettingsGroups,
   rotateMpesaCallback,
   saveSettingsGroup,
+  testClaude,
   testMpesa,
+  testSpeech,
   type SettingsGroup,
 } from '@/api/settings'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
@@ -43,6 +45,9 @@ const notice = ref<string | null>(null)
 const mpesaBusy = ref<'test' | 'rotate' | null>(null)
 const mpesaMessage = ref<{ ok: boolean; text: string } | null>(null)
 const confirmRotate = ref(false)
+
+const aiBusy = ref<'claude' | 'speech' | null>(null)
+const aiMessage = ref<{ ok: boolean; text: string } | null>(null)
 
 const changes = computed(() => (group.value ? buildChanges(group.value, form.value) : {}))
 const dirty = computed(() => Object.keys(changes.value).length > 0)
@@ -78,6 +83,7 @@ async function selectGroup(key: string, force = false): Promise<void> {
   active.value = key
   notice.value = null
   mpesaMessage.value = null
+  aiMessage.value = null
   confirmRotate.value = false
   void router.replace({ query: { ...route.query, group: key } })
   loading.value = true
@@ -174,6 +180,34 @@ async function rotate(): Promise<void> {
     mpesaMessage.value = { ok: false, text: err instanceof ApiError && err.kind === 'forbidden' ? t('errors.forbidden') : t('errors.server') }
   } finally {
     mpesaBusy.value = null
+  }
+}
+
+/** Failure text by status: the backend's own message is English only, so we show ours. */
+function aiFailure(err: unknown, service: 'claude' | 'speech'): string {
+  if (!(err instanceof ApiError)) return t('errors.server')
+  if (err.kind === 'forbidden') return t('errors.forbidden')
+  if (err.kind === 'network') return t('errors.network')
+  if (err.status === 422) return t(`settings.ai.rejected.${service}`)
+  if (err.status === 503) return t('settings.ai.unreachable')
+  return t('settings.ai.failed')
+}
+
+async function runAiTest(service: 'claude' | 'speech'): Promise<void> {
+  aiBusy.value = service
+  aiMessage.value = null
+  try {
+    if (service === 'claude') {
+      const result = await testClaude()
+      aiMessage.value = { ok: result.connected, text: t('settings.ai.claudeOk', { model: result.model }) }
+    } else {
+      const result = await testSpeech()
+      aiMessage.value = { ok: result.connected, text: t('settings.ai.speechOk', { region: result.region }) }
+    }
+  } catch (err) {
+    aiMessage.value = { ok: false, text: aiFailure(err, service) }
+  } finally {
+    aiBusy.value = null
   }
 }
 
@@ -313,6 +347,22 @@ onMounted(loadGroups)
               <p v-if="errorFor(key)" class="field-error">{{ errorFor(key) }}</p>
             </div>
           </div>
+
+          <!-- AI extras -->
+          <section v-if="group.group === 'ai'" class="mpesa" aria-labelledby="ai-title">
+            <h2 id="ai-title">{{ t('settings.ai.title') }}</h2>
+            <p class="warning">{{ t('settings.ai.privacy') }}</p>
+            <p v-if="aiMessage" :class="aiMessage.ok ? 'notice' : 'warning'" role="status">{{ aiMessage.text }}</p>
+            <div class="buttons">
+              <button type="button" class="secondary" :disabled="aiBusy !== null || dirty" @click="runAiTest('claude')">
+                {{ aiBusy === 'claude' ? t('settings.mpesa.testing') : t('settings.ai.testClaude') }}
+              </button>
+              <button type="button" class="secondary" :disabled="aiBusy !== null || dirty" @click="runAiTest('speech')">
+                {{ aiBusy === 'speech' ? t('settings.mpesa.testing') : t('settings.ai.testSpeech') }}
+              </button>
+            </div>
+            <p v-if="dirty" class="hint">{{ t('settings.mpesa.saveFirst') }}</p>
+          </section>
 
           <!-- M-Pesa extras -->
           <section v-if="group.group === 'mpesa'" class="mpesa" aria-labelledby="mpesa-title">

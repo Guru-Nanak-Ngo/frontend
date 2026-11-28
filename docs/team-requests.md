@@ -1,7 +1,7 @@
 # Requests to Other Teams
 
 **From:** front end · **Updated:** 2026-11-29
-**Checked against:** backend `600859a`, mobile `e7cd85e`, voice-agent `cba6544`
+**Checked against:** backend `600859a`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `cba6544`
 
 **Summary for everyone:** [status.md](status.md). **Update 2026-11-29:** the backend shipped patients, departments and schedules, appointments (with `allowed_actions` and queue numbers), payments (M-Pesa, cash, waive) and settings. Thank you. The front end is now building screens on them (see [api-contract.md](api-contract.md)). Remaining requests are below.
 
@@ -58,6 +58,7 @@ In priority order. Items 1–4 unblock the headline feature.
 | T3 | **Approve the brand:** the hospital logo and colours taken from gurunanakhospital.co.ke | CLAUDE.md treats brand as a placeholder until confirmed | [features.md](features.md) → Branding | Open |
 | T4 | **Kiswahili review** of UI text, especially role names and clinical status labels (`src/i18n/sw.json`) | Written by the front end, not by a native clinical speaker | `src/i18n/sw.json` | Open |
 | T5 | **Review and merge the front-end PRs, in order:** `auth-login` → `admin-users` → `admin-audit-logs` → `account-settings` → `admin-roles` → `ui-brand-landing` → `deploy-procfile` → `status-stepper`. Or merge `feature/status-stepper` alone, since it contains all of them | `main` only has the scaffold. The docs and the ten-role `CLAUDE.md` are not on `main` yet | GitHub `Guru-Nanak-Ngo/frontend` | Open |
+| T6 | **Mobile app scope** (Q21): the mobile `feat/auth` branch is a receptionist front-desk app that scans patient QR tags, not the patient self-service app CLAUDE.md describes. Decide its scope next to the web reception, and keep both on the same scan and identity-confirmation rules (confirm name and DOB; never open a record from a lost, retired or unlinked card). Suggestion for the mobile team: allow sign-in by **permission** (`tags.scan`) rather than role names, as the web app does | Avoid two front desks with different rules | Q21 | Open |
 
 ---
 

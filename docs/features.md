@@ -258,13 +258,15 @@ Rules (in `userRules.ts`, with unit tests):
 
 | Route | Permission | Endpoints |
 | --- | --- | --- |
-| `/admin/settings` (`?group=` selects the tab) | `settings.view` (super admin, hospital admin) | `GET /settings`, `GET/PUT /settings/{group}`, `POST /settings/mpesa/test`, `POST /settings/mpesa/rotate-callback-token` |
+| `/admin/settings` (`?group=` selects the tab) | `settings.view` (super admin, hospital admin) | `GET /settings`, `GET/PUT /settings/{group}`, `POST /settings/mpesa/test`, `POST /settings/mpesa/rotate-callback-token`, `POST /settings/ai/test-claude`, `POST /settings/ai/test-speech` |
 
-- **One tab per group the user may view,** as returned by `GET /settings`: hospital, appointments, registration, triage, visits, billing, M-Pesa. Tab names are translated. Arrow keys move between tabs.
+- **One tab per group the user may view,** as returned by `GET /settings`: hospital, appointments, registration, triage, visits, **laboratory**, **AI notes**, billing, M-Pesa. Tab names are translated. The AI tab needs `settings.update` even to view. Arrow keys move between tabs.
 - **Forms are drawn from the backend's schema** (`bool`, `int`, `decimal`, `enum`, `string`, `email`, `url`, `text`, with min/max and options), so new backend settings appear without front-end changes. Field labels and option text come from the backend in English (Q6).
 - **Saves only the changed fields** (`PUT` is partial). It shows how many changes are unsaved, warns before leaving or switching tab, checks number ranges before sending, shows server 422 errors per field, and says "No changes to save" when nothing changed.
 - **Secrets** (M-Pesa key, secret, passkey) are never shown or pre-filled. A saved one shows as "Saved (••••7890). Leave blank to keep". Typing replaces it, and **Clear the saved value** sends `null`.
 - **M-Pesa:** shows the callback URL. **Test connection** checks the saved credentials with Safaricom (save first). **Rotate callback URL** needs a confirm step, because the old URL stops working immediately.
+- **Laboratory:** "Require scanning the patient wristband before collecting samples" (backend `600859a`). Off by default. The lab screens that use it are not built yet.
+- **AI notes:** master switch, Anthropic key, Claude model, Azure Speech key and region, default language (all from the backend schema; keys are secrets). A warning says that switching it on sends consultation audio to Azure and transcripts to Anthropic, outside the hospital network, and needs privacy sign-off first (T1). **Test Claude connection** and **Test Azure Speech connection** check the saved keys through our backend (save first). Results are shown in our own words by status: 422 = key rejected or not set, 503 = server can't reach the service, other = try again. The front end never calls Anthropic or Azure itself.
 - **Read-only** when `can_update` is false: inputs disabled, no save bar, a lock on the tab.
 - Every save is audited by the backend (`settings_changed`, secrets redacted).
 - Accountants can view the billing group through the API but have no `settings.view`, so the screen is admin-only for now.

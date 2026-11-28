@@ -55,3 +55,13 @@ export function testMpesa(): Promise<{ environment: string; connected: boolean }
 export function rotateMpesaCallback(): Promise<{ callback_url: string }> {
   return requestData<{ callback_url: string }>('/settings/mpesa/rotate-callback-token', { method: 'POST' })
 }
+
+/** Checks the saved Anthropic key with one small call made by the backend. 422 = rejected or not set, 503 = unreachable. */
+export function testClaude(): Promise<{ connected: boolean; model: string }> {
+  return requestData<{ connected: boolean; model: string }>('/settings/ai/test-claude', { method: 'POST' })
+}
+
+/** Checks the saved Azure Speech key and region (backend call). 422 = rejected or not set, 503 = unreachable. */
+export function testSpeech(): Promise<{ connected: boolean; region: string }> {
+  return requestData<{ connected: boolean; region: string }>('/settings/ai/test-speech', { method: 'POST' })
+}

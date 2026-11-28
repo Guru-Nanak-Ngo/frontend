@@ -975,7 +975,9 @@
       "triage": "Uchunguzi wa awali",
       "visits": "Ziara",
       "billing": "Malipo",
-      "mpesa": "M-Pesa"
+      "mpesa": "M-Pesa",
+      "lab": "Maabara",
+      "ai": "Maelezo ya AI"
     },
     "save": "Hifadhi mabadiliko",
     "discard": "Tupa mabadiliko",
@@ -1004,6 +1006,20 @@
       "rotateWarning": "Toa URL mpya ya callback? URL ya zamani itaacha kufanya kazi mara moja. Fanya hivi tu ukidhani imevuja.",
       "rotateConfirm": "Ndiyo, badilisha sasa",
       "rotated": "URL mpya ya callback imetolewa."
+    },
+    "ai": {
+      "title": "Miunganisho",
+      "testClaude": "Jaribu muunganisho wa Claude",
+      "testSpeech": "Jaribu muunganisho wa Azure Speech",
+      "claudeOk": "Imeunganishwa na Claude ({model}).",
+      "speechOk": "Imeunganishwa na Azure Speech ({region}).",
+      "rejected": {
+        "claude": "Ufunguo wa API wa Anthropic umekataliwa au haujawekwa. Uangalie, uhifadhi, kisha ujaribu tena.",
+        "speech": "Ufunguo au eneo la Azure Speech limekataliwa au halijawekwa. Viangalie, uhifadhi, kisha ujaribu tena."
+      },
+      "unreachable": "Seva haikuweza kufikia huduma. Angalia muunganisho wa intaneti wa seva.",
+      "failed": "Jaribio limeshindikana. Jaribu tena baada ya dakika moja.",
+      "privacy": "Maelezo ya AI yakiwashwa, sauti ya mashauriano hutumwa kwa Azure Speech na maandishi kwa Anthropic (Claude), nje ya mtandao wa hospitali. Washa hili tu baada ya idhini ya faragha ya hospitali (ombi la timu T1)."
     }
   },
   "triage": {

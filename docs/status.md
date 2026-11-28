@@ -1,6 +1,6 @@
 # Project Status (Front End)
 
-**As of:** 2026-11-29 · **Checked against:** backend `600859a`, mobile `e7cd85e`, voice-agent `cba6544`
+**As of:** 2026-11-29 · **Checked against:** backend `600859a`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `cba6544`
 
 A one-page summary for the team. Details live in [features.md](features.md) (screens), [api-contract.md](api-contract.md) (endpoints), [team-requests.md](team-requests.md) (what we need from others) and [deployment.md](deployment.md).
 
@@ -21,12 +21,12 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 | Patients | Register list and search, new patient, record page (banner, masked ID, insurance cover, card, history), edit, archive | View: most staff. Archive: admins |
 | Staff accounts | List, create, edit, roles, suspend, delete | Admins |
 | Roles and permissions | Role list, permission matrix, role editor | Admins |
-| **Settings** | Tabs per group (hospital, appointments, registration, triage, visits, billing, M-Pesa), forms drawn from the backend, masked secrets, M-Pesa test and rotate | **Super admin, hospital admin** |
+| **Settings** | Tabs per group (hospital, appointments, registration, triage, visits, laboratory, AI notes, billing, M-Pesa), forms drawn from the backend, masked secrets, M-Pesa test and rotate, Claude and Azure Speech connection tests with a privacy warning | **Super admin, hospital admin** |
 | Audit log | Filters, change details, links to records | Admins |
 
 Shared pieces: `PatientBanner`, `StatusBadge`, `ProgressStepper`, `QrScanInput`, `SlotPicker`, the reason-required confirm panels, and English and Kiswahili for all our own text.
 
-Quality: **254 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
+Quality: **255 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
 
 ## 2. Production
 
@@ -64,6 +64,7 @@ Redeploy: push `main` the way you deployed before (for example `git push dokku m
 7. **B18:** the demo patient still has an Indian phone number.
 8. **T1 / Q13:** sign-off on call audio and transcripts going to ElevenLabs and Gemini. The voice-agent's new live console (`54c3cf5`) also shows patient speech, so keep it off, or restrict access, on shared servers (V4).
 9. **T3 / T4:** brand approval and a Kiswahili review.
+10. **T6 / Q21:** the mobile app is becoming a receptionist front-desk app (`feat/auth`). Agree its scope next to web reception.
 
 ## 5. Decisions made
 

@@ -975,7 +975,9 @@
       "triage": "Triage",
       "visits": "Visits",
       "billing": "Billing",
-      "mpesa": "M-Pesa"
+      "mpesa": "M-Pesa",
+      "lab": "Laboratory",
+      "ai": "AI notes"
     },
     "save": "Save changes",
     "discard": "Discard changes",
@@ -1004,6 +1006,20 @@
       "rotateWarning": "Issue a new callback URL? The old URL stops working immediately. Do this only if you think it has leaked.",
       "rotateConfirm": "Yes, rotate now",
       "rotated": "New callback URL issued."
+    },
+    "ai": {
+      "title": "Connections",
+      "testClaude": "Test Claude connection",
+      "testSpeech": "Test Azure Speech connection",
+      "claudeOk": "Connected to Claude ({model}).",
+      "speechOk": "Connected to Azure Speech ({region}).",
+      "rejected": {
+        "claude": "The Anthropic API key was rejected or is not set. Check it, save, then test again.",
+        "speech": "The Azure Speech key or region was rejected or is not set. Check them, save, then test again."
+      },
+      "unreachable": "The server could not reach the service. Check the server's internet connection.",
+      "failed": "The test failed. Try again in a minute.",
+      "privacy": "When AI notes are on, consultation audio is sent to Azure Speech and transcripts to Anthropic (Claude), outside the hospital network. Only switch this on after the hospital's privacy sign-off (team request T1)."
     }
   },
   "triage": {

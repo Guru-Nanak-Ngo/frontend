@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import { ApiError } from '@/api/client'
 import type { SettingsGroup } from '@/api/settings'
 import SettingsView from '../SettingsView.vue'
 import { buildChanges, formFromGroup, inputKind, validateSettings } from '../settingsRules'
@@ -12,6 +13,8 @@ vi.mock('@/api/settings', () => ({
   saveSettingsGroup: vi.fn<typeof import('@/api/settings').saveSettingsGroup>(),
   testMpesa: vi.fn<typeof import('@/api/settings').testMpesa>(),
   rotateMpesaCallback: vi.fn<typeof import('@/api/settings').rotateMpesaCallback>(),
+  testClaude: vi.fn<typeof import('@/api/settings').testClaude>(),
+  testSpeech: vi.fn<typeof import('@/api/settings').testSpeech>(),
 }))
 const api = await import('@/api/settings')
 
@@ -144,5 +147,53 @@ describe('SettingsView', () => {
     expect(wrapper.text()).toContain('You can view these settings but not change them.')
     expect(wrapper.find('#setting-max_days_ahead').attributes('disabled')).toBeDefined()
     expect(wrapper.findAll('button').some((b) => b.text() === 'Save changes')).toBe(false)
+  })
+})
+
+describe('SettingsView AI tab', () => {
+  const ai: SettingsGroup = {
+    group: 'ai',
+    label: 'AI consultation notes',
+    can_update: true,
+    values: { notes_enabled: false, anthropic_api_key: { has_value: true, preview: '••••abcd' }, azure_speech_region: 'southafricanorth' },
+    schema: {
+      notes_enabled: { type: 'bool', label: 'Enable AI consultation notes' },
+      anthropic_api_key: { type: 'string', label: 'Anthropic (Claude) API key', secret: true },
+      azure_speech_region: { type: 'string', label: 'Azure Speech region' },
+    },
+  }
+
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    for (const fn of Object.values(api)) vi.mocked(fn).mockReset()
+    vi.mocked(api.listSettingsGroups).mockResolvedValue({
+      lab: { label: 'Laboratory', can_update: true },
+      ai: { label: 'AI consultation notes', can_update: true },
+    })
+    vi.mocked(api.getSettingsGroup).mockResolvedValue(ai)
+  })
+
+  it('names the new tabs, warns about outside processors and tests both connections', async () => {
+    vi.mocked(api.testClaude).mockResolvedValue({ connected: true, model: 'claude-opus-5-5' })
+    vi.mocked(api.testSpeech).mockRejectedValue(new ApiError('validation', 422))
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/admin/settings', component: SettingsView }] })
+    await router.push('/admin/settings?group=ai')
+    const wrapper = mount(SettingsView, { global: { plugins: [router] } })
+    await flushPromises()
+
+    expect(wrapper.findAll('[role="tab"]').map((t) => t.text())).toEqual(['Laboratory', 'AI notes'])
+    expect(wrapper.text()).toContain('outside the hospital network')
+    const button = (label: string) => wrapper.findAll('button').find((b) => b.text() === label)!
+
+    await button('Test Claude connection').trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Connected to Claude (claude-opus-5-5).')
+
+    await button('Test Azure Speech connection').trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('The Azure Speech key or region was rejected or is not set.')
+
+    await wrapper.find('#setting-azure_speech_region').setValue('westeurope')
+    expect(button('Test Claude connection').attributes('disabled')).toBeDefined()
   })
 })

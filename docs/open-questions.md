@@ -2,7 +2,7 @@
 
 Questions for the backend owner or the team. For the same items as an action list per team, see [team-requests.md](team-requests.md). Each one blocks or shapes front-end work. When a question is answered, write the answer and the date under it, then update the doc it affects.
 
-Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `600859a`, mobile `e7cd85e` and voice-agent `cba6544` (2026-11-29).
+Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `600859a`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`) and voice-agent `cba6544` (2026-11-29).
 
 | # | Question | Owner | Blocks |
 | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked a
 | Q17 | ~~Will search or registration flag same-name duplicates?~~ **Answered 2026-11-29:** `POST /registration/search` (backend `8f9efdf`) returns scored matches (same ID, same name and DOB, similar name ≤2 typos and same DOB, same phone…) with reasons. The front end shows them at registration, and staff may merge a provisional record after confirming (CLAUDE.md rule 3 updated). Still open: a name alert flag for the banner and ward lists (B15) | Backend | Name alert only |
 | Q18 | Patient search (`q`) compares the **whole** term with each name field separately, so "Wanjiku Kamau" (first + last) returns nothing. Can search split the words, or match full name? | Backend | Reception search speed |
 | Q19 | **Partly answered:** registration search is a POST (`/registration/search`). The general patient and visit lists still send names and phones in the **query string** (`GET /patients?q=…`). CLAUDE.md rule 6 says no patient data in URLs, because query strings end up in server, proxy and browser logs. Could the backend add `POST /patients/search`, or confirm that its access logs exclude query strings? The front end uses the GET for now (the only option) and never puts search terms in its own page URLs | Backend + team | Privacy sign-off |
+| Q21 | **What is the mobile app for?** CLAUDE.md says `patient` is self-service on mobile and the voice agent only. The mobile repo's `feat/auth` branch (`b2a7fa1`) is a **receptionist front-desk app**: staff sign in (`receptionist`, `super_admin`), scan the patient's QR tag, and later an **emergency "temporary session"** filled in while the patient is treated. That overlaps the web reception (scan, link card, registration). Agree who does what, so both use the same `/tags/scan` flow and identity confirmation, and ask the backend for an emergency or unidentified-patient API if needed. Then update CLAUDE.md and `docs/roles.md` | Team + mobile | Roles, reception flows |
 | Q20 | CLAUDE.md says prefilled SHA fields should stay **editable**. With `method: sha`, the backend takes name, sex, DOB, ID and county **from SHA and ignores form values**. The front end shows them read-only and offers "details are wrong: register manually". Is that acceptable, or should SHA registration accept staff corrections (with the SHA values kept for audit)? | Team + backend | SHA registration |
 
 ## Front-end follow-ups found during review
