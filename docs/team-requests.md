@@ -1,7 +1,7 @@
 # Requests to Other Teams
 
 **From:** front end · **Updated:** 2026-11-29
-**Checked against:** backend `a3d2182`, mobile `e7cd85e`, voice-agent `3df7ca1`
+**Checked against:** backend `89025b6`, mobile `e7cd85e`, voice-agent `9ff5673`
 
 **Update 2026-11-29:** the backend shipped patients, departments and schedules, appointments (with `allowed_actions` and queue numbers), payments (M-Pesa, cash, waive) and settings. Thank you. The front end is now building screens on them (see [api-contract.md](api-contract.md)). Remaining requests are below.
 
@@ -38,6 +38,7 @@ In priority order. Items 1–4 unblock the headline feature.
 | B16 | **Demo data on public servers:** since `455c7e7` every deploy seeds test data and **resets demo logins to the password `password`, production included**, until `SEED_DEMO_DATA=false`. On the public hosted API, that means anyone can sign in as `super.admin@gurunanak.test`. Set `SEED_DEMO_DATA=false` (or keep demo data only on a non-public staging server) before any real patient data, and confirm no real data is ever entered on a server with demo logins | Security: known admin credentials on an internet-facing server. CLAUDE.md rule 7 (no secrets) and patient privacy | backend `docs/README.md` → Seed data · [deployment.md](deployment.md) | Open, **confirmed live 2026-11-29**: demo login `receptionist@gurunanak.test` / `password` works on the production API. Urgent before any real data |
 | B17 | **Register 409 pointer:** when `POST /patients/{id}/register` fails because another record has the ID, include `errors.existing_patient_id` / `existing_patient_no` (as `POST /patients` already does) | Today the front end has to re-run the search by ID to find the record to merge into | `registration.md` | Open |
 | B18 | **Seed data still Indian:** demo patient `GNH-000001` (and `patient@gurunanak.test`) has phone `+919800000009`, which isn't a valid Kenyan number, so it shows unformatted and can't receive M-Pesa or SHA codes | Kenya localisation (Q10) and realistic test data | `DemoUserSeeder` | Open |
+| B19 | **Pass cards that expire:** (1) a terminal `expired` state set at visit checkout, never paired again; (2) an opaque QR token separate from the printed card number; (3) a `CardExpired` signal (polling or SSE) when a visit closes; (4) an endpoint to log the staff identity confirmation after a scan | The pass-card design: an old card must never be mistaken for a current one, and staff must confirm identity before acting. The front end runs on `/tags` today, but can't show "expired" or log the confirmation | [api-contract.md](api-contract.md) → Pass cards | Open |
 
 ## Voice-agent team
 

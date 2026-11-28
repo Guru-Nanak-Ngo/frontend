@@ -2,7 +2,7 @@
 
 Questions for the backend owner or the team. For the same items as an action list per team, see [team-requests.md](team-requests.md). Each one blocks or shapes front-end work. When a question is answered, write the answer and the date under it, then update the doc it affects.
 
-Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `a3d2182`, mobile `e7cd85e` and voice-agent `3df7ca1` (2026-11-29).
+Raised 2026-11-28, after reviewing the backend at commit `45c5dad`. Re-checked against backend `89025b6`, mobile `e7cd85e` and voice-agent `9ff5673` (2026-11-29).
 
 | # | Question | Owner | Blocks |
 | --- | --- | --- | --- |
