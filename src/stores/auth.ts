@@ -101,5 +101,15 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { token, user, roles, permissions, isAuthenticated, isWebUser, can, login, restore, logout, clear }
+  /**
+   * Signs out on every device, including this one. Unlike `logout`, a failure
+   * is reported: the user must know if other devices may still be signed in.
+   * The local session is cleared only once the server confirms.
+   */
+  async function logoutAll(): Promise<void> {
+    await authApi.logoutAll()
+    clear()
+  }
+
+  return { token, user, roles, permissions, isAuthenticated, isWebUser, can, login, restore, logout, logoutAll, clear }
 })

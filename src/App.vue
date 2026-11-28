@@ -50,6 +50,9 @@ async function signOut() {
         {{ t('auth.signedInAs', { name: auth.user.name }) }}
         <span v-if="roleLabels" class="roles">({{ roleLabels }})</span>
       </span>
+      <RouterLink v-if="auth.isAuthenticated && auth.isWebUser" class="account-link" :to="{ name: 'account' }">
+        {{ t('nav.account') }}
+      </RouterLink>
       <button v-if="auth.isAuthenticated" type="button" class="sign-out" @click="signOut">
         {{ t('auth.signOut') }}
       </button>
@@ -100,6 +103,10 @@ nav a {
 
 .roles {
   opacity: 0.9;
+}
+
+.account-link {
+  color: var(--color-brand-contrast);
 }
 
 .sign-out {

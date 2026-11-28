@@ -61,6 +61,23 @@ export async function logout(): Promise<void> {
   await request<null>('/auth/logout', { method: 'POST' })
 }
 
+/** Keeps this session; the backend signs out every other device. */
+export async function changePassword(
+  currentPassword: string,
+  password: string,
+  passwordConfirmation: string,
+): Promise<void> {
+  await request<null>('/auth/change-password', {
+    method: 'POST',
+    body: { current_password: currentPassword, password, password_confirmation: passwordConfirmation },
+  })
+}
+
+/** Revokes every token of the user, including this one. */
+export async function logoutAll(): Promise<void> {
+  await request<null>('/auth/logout-all', { method: 'POST' })
+}
+
 /**
  * Label for the token, shown in the staff member's session list.
  * Browser name only: nothing that identifies a person or a patient.

@@ -8,7 +8,8 @@
   "nav": {
     "home": "Mwanzo",
     "users": "Akaunti za wafanyakazi",
-    "auditLogs": "Kumbukumbu za ukaguzi"
+    "auditLogs": "Kumbukumbu za ukaguzi",
+    "account": "Akaunti yangu"
   },
   "home": {
     "heading": "Karibu",
@@ -233,6 +234,36 @@
       "force_deleted": "Imefutwa kabisa",
       "viewed": "Imetazamwa",
       "unknown": "Tukio jingine"
+    }
+  },
+  "account": {
+    "heading": "Akaunti yangu",
+    "profileHint": "Ili kubadilisha jina, barua pepe au majukumu yako, muulize msimamizi wa hospitali.",
+    "password": {
+      "heading": "Badilisha nenosiri",
+      "intro": "Kubadilisha nenosiri kunakuacha umeingia hapa na kukutoa kwenye vifaa vingine vyote.",
+      "current": "Nenosiri la sasa",
+      "new": "Nenosiri jipya",
+      "confirm": "Thibitisha nenosiri jipya",
+      "rules": "Angalau herufi 8, zenye herufi na nambari. Mfumo halisi unaweza pia kuhitaji herufi kubwa na ndogo na alama.",
+      "submit": "Badilisha nenosiri",
+      "changed": "Nenosiri limebadilishwa. Umetolewa kwenye vifaa vyako vingine."
+    },
+    "devices": {
+      "heading": "Toka kila mahali",
+      "intro": "Tumia hii ikiwa ulisahau kutoka kwenye kompyuta ya pamoja, au kifaa kimepotea.",
+      "signOutAll": "Toka kwenye vifaa vyote",
+      "warning": "Utatolewa kwenye kila kifaa, pamoja na hiki.",
+      "confirm": "Toka kila mahali sasa",
+      "signingOut": "Inatoka…"
+    },
+    "validation": {
+      "currentRequired": "Weka nenosiri lako la sasa.",
+      "newRequired": "Weka nenosiri jipya.",
+      "tooShort": "Tumia angalau herufi 8.",
+      "lettersAndNumbers": "Tumia herufi na nambari pamoja.",
+      "sameAsCurrent": "Nenosiri jipya lazima liwe tofauti na la sasa.",
+      "mismatch": "Manenosiri mapya hayalingani."
     }
   }
 }

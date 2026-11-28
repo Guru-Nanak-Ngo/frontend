@@ -8,6 +8,7 @@ vi.mock('@/api/auth', () => ({
   login: vi.fn<typeof import('@/api/auth').login>(),
   me: vi.fn<typeof import('@/api/auth').me>(),
   logout: vi.fn<typeof import('@/api/auth').logout>(),
+  logoutAll: vi.fn<typeof import('@/api/auth').logoutAll>(),
   deviceName: () => 'Test (web)',
 }))
 
@@ -39,6 +40,7 @@ describe('auth store', () => {
     vi.mocked(authApi.login).mockReset()
     vi.mocked(authApi.me).mockReset()
     vi.mocked(authApi.logout).mockReset()
+    vi.mocked(authApi.logoutAll).mockReset()
   })
 
   it('logs in, keeps the token in sessionStorage only, and exposes permissions', async () => {
@@ -123,5 +125,25 @@ describe('auth store', () => {
     expect(auth.isAuthenticated).toBe(false)
     expect(auth.permissions).toEqual([])
     expect(sessionStorage.getItem(TOKEN_STORAGE_KEY)).toBeNull()
+  })
+
+  it('signs out everywhere and clears the session once the server confirms', async () => {
+    vi.mocked(authApi.login).mockResolvedValue(loginResult)
+    vi.mocked(authApi.logoutAll).mockResolvedValue()
+    const auth = useAuthStore()
+    await auth.login('receptionist@gurunanak.test', 'password')
+    await auth.logoutAll()
+    expect(authApi.logoutAll).toHaveBeenCalledOnce()
+    expect(auth.isAuthenticated).toBe(false)
+    expect(sessionStorage.getItem(TOKEN_STORAGE_KEY)).toBeNull()
+  })
+
+  it('keeps the session and reports the error if signing out everywhere fails', async () => {
+    vi.mocked(authApi.login).mockResolvedValue(loginResult)
+    vi.mocked(authApi.logoutAll).mockRejectedValue(new ApiError('network', null))
+    const auth = useAuthStore()
+    await auth.login('receptionist@gurunanak.test', 'password')
+    await expect(auth.logoutAll()).rejects.toMatchObject({ kind: 'network' })
+    expect(auth.isAuthenticated).toBe(true)
   })
 })

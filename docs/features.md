@@ -14,6 +14,16 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 - Accounts whose only roles are `patient` or `voice_agent` get the access-denied screen.
 - Each route declares the permission it needs (`meta.permission` in `src/router/index.ts`). Without it, the user sees `/access-denied`. The server still enforces every permission.
 
+## My account (`src/features/account/`)
+
+| Route | Who | Endpoints |
+| --- | --- | --- |
+| `/account` | Every signed-in staff member (header link "My account") | `POST /auth/change-password`, `POST /auth/logout-all` |
+
+- Shows your own profile (read-only). Changes to name, email or roles go through an administrator.
+- **Change password:** checks before sending (8+ characters, letters and numbers, different from the current one, confirmation matches). Production is stricter, and the server's message appears next to the field. You stay signed in here, and every other device is signed out. The password fields are cleared after every attempt.
+- **Sign out everywhere:** needs a confirm step. It signs out every device, including this one, then goes to sign in. If the call fails, you stay signed in and see the error, so you never believe other devices are signed out when they aren't.
+
 ## Staff accounts (`src/features/admin-users/`)
 
 | Route | Permission | Endpoints |

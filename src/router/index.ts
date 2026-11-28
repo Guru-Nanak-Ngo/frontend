@@ -17,6 +17,11 @@ const router = createRouter({
       component: () => import('@/features/home/HomeView.vue'),
     },
     {
+      path: '/account',
+      name: 'account',
+      component: () => import('@/features/account/AccountView.vue'),
+    },
+    {
       path: '/admin/users',
       name: 'admin-users',
       component: () => import('@/features/admin-users/UserListView.vue'),

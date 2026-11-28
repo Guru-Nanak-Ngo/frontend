@@ -8,7 +8,8 @@
   "nav": {
     "home": "Home",
     "users": "Staff accounts",
-    "auditLogs": "Audit log"
+    "auditLogs": "Audit log",
+    "account": "My account"
   },
   "home": {
     "heading": "Welcome",
@@ -233,6 +234,36 @@
       "force_deleted": "Permanently deleted",
       "viewed": "Viewed",
       "unknown": "Other event"
+    }
+  },
+  "account": {
+    "heading": "My account",
+    "profileHint": "To change your name, email or roles, ask a hospital administrator.",
+    "password": {
+      "heading": "Change password",
+      "intro": "Changing your password keeps you signed in here and signs you out on every other device.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "rules": "At least 8 characters, with letters and numbers. The live system may also need upper and lower case and a symbol.",
+      "submit": "Change password",
+      "changed": "Password changed. You have been signed out on your other devices."
+    },
+    "devices": {
+      "heading": "Sign out everywhere",
+      "intro": "Use this if you forgot to sign out on a shared computer, or a device was lost.",
+      "signOutAll": "Sign out of all devices",
+      "warning": "You will be signed out on every device, including this one.",
+      "confirm": "Sign out everywhere now",
+      "signingOut": "Signing out…"
+    },
+    "validation": {
+      "currentRequired": "Enter your current password.",
+      "newRequired": "Enter a new password.",
+      "tooShort": "Use at least 8 characters.",
+      "lettersAndNumbers": "Use both letters and numbers.",
+      "sameAsCurrent": "The new password must be different from the current one.",
+      "mismatch": "The new passwords do not match."
     }
   }
 }
