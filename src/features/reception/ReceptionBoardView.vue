@@ -11,7 +11,8 @@ import { getBoard, runAppointmentAction, type Appointment, type Board } from '@/
 import { listDepartments, type Department } from '@/api/departments'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
-import { BOARD_TOTALS, needsRegistration, quickActions, supportedActions } from '@/domain/appointments'
+import { BOARD_TOTALS, needsRegistration, needsTriage, quickActions, supportedActions } from '@/domain/appointments'
+import { useOpenTriage } from '@/composables/useOpenTriage'
 import { t } from '@/i18n'
 import { formatDate, formatTime, hospitalToday } from '@/i18n/format'
 import { useAuthStore } from '@/stores/auth'
@@ -19,6 +20,7 @@ import { useAuthStore } from '@/stores/auth'
 const REFRESH_MS = 60_000
 
 const auth = useAuthStore()
+const { openTriage, opening, openError, noVisit } = useOpenTriage()
 
 const date = ref(hospitalToday())
 const department = ref('')
@@ -150,6 +152,8 @@ onBeforeUnmount(() => {
 
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
     <ApiErrorMessage v-if="actionError" :error="actionError" />
+    <ApiErrorMessage v-if="openError" :error="openError" />
+    <p v-if="noVisit" class="warning" role="alert">{{ t('triage.noOpenVisit') }}</p>
 
     <ApiErrorMessage v-if="error" :error="error">
       <button type="button" @click="load()">{{ t('common.retry') }}</button>
@@ -218,7 +222,8 @@ onBeforeUnmount(() => {
                 v-if="
                   quickActions(appointment.allowed_actions).length ||
                   hasMoreActions(appointment) ||
-                  needsRegistration(appointment.allowed_actions)
+                  needsRegistration(appointment.allowed_actions) ||
+                  needsTriage(appointment.allowed_actions)
                 "
                 class="appt-actions"
               >
@@ -229,6 +234,15 @@ onBeforeUnmount(() => {
                 >
                   {{ t('registration.registerPatient') }}
                 </RouterLink>
+                <button
+                  v-if="needsTriage(appointment.allowed_actions) && appointment.patient"
+                  type="button"
+                  class="small"
+                  :disabled="opening !== null"
+                  @click="openTriage(appointment.patient.id)"
+                >
+                  {{ t('triage.open') }}
+                </button>
                 <button
                   v-for="action in quickActions(appointment.allowed_actions)"
                   :key="action"

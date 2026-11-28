@@ -42,8 +42,7 @@ Redeploy: push `main` the way you deployed before (for example `git push dokku m
 
 | Area | Status |
 | --- | --- |
-| Triage and vital signs (nurse) | **Backend ready** (`89025b6`). Next front-end candidate: triage queue, record vitals, confirm or override the suggested priority |
-| Doctor queue and consultation | Backend has `appointments/doctor-queue`. Clinical notes, diagnoses and prescriptions APIs don't exist yet |
+| Doctor queue and consultation | **Next candidate:** backend has `appointments/doctor-queue` (ordered by triage priority). Clinical notes, diagnoses and prescriptions APIs don't exist yet |
 | Payments at reception (M-Pesa, cash, waive) | **Backend ready.** Front end not built. Appointments list `collect_payment` / `waive_fee` when relevant |
 | Departments, practitioners, schedules, fees (admin) | **Backend ready.** Front end not built |
 | Lab, imaging, pharmacy, theatre, ward | No backend APIs yet |

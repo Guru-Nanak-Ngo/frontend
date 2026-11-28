@@ -181,8 +181,17 @@ function onReplaced(): void {
               </ul>
               <div class="buttons">
                 <RouterLink
+                  v-if="result.visit && result.visit.allowed_actions.includes('record_vitals')"
+                  class="button"
+                  :to="{ name: 'visit-triage', params: { id: result.visit.id } }"
+                  @click="close"
+                >
+                  {{ t('triage.open') }}
+                </RouterLink>
+                <RouterLink
                   v-if="auth.can('patients.view')"
                   class="button"
+                  :class="{ secondary: result.visit?.allowed_actions.includes('record_vitals') }"
                   :to="{ name: 'patient', params: { id: result.patient.id } }"
                   @click="close"
                 >

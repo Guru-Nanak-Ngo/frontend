@@ -15,7 +15,8 @@ import PatientBanner from '@/components/PatientBanner.vue'
 import SlotPicker from '@/components/SlotPicker.vue'
 import PatientCardSection from '@/components/PatientCardSection.vue'
 import type { CardState } from '@/domain/cards'
-import { APPOINTMENT_ACTIONS, needsRegistration, supportedActions, unsupportedActions } from '@/domain/appointments'
+import { APPOINTMENT_ACTIONS, needsRegistration, needsTriage, supportedActions, unsupportedActions } from '@/domain/appointments'
+import { useOpenTriage } from '@/composables/useOpenTriage'
 import { formatKenyanPhone } from '@/domain/phone'
 import { t } from '@/i18n'
 import { formatDate, formatDateTime, formatTime } from '@/i18n/format'
@@ -24,6 +25,7 @@ import { useAuthStore } from '@/stores/auth'
 const props = defineProps<{ id: string }>()
 
 const auth = useAuthStore()
+const { openTriage, opening, openError, noVisit } = useOpenTriage()
 
 const appointment = ref<Appointment | null>(null)
 const loading = ref(true)
@@ -215,6 +217,13 @@ function statusLabel(value: string | null): string {
         </RouterLink>
       </div>
 
+      <div v-if="needsTriage(appointment.allowed_actions) && appointment.patient" class="info triage-next" role="status">
+        <p>{{ t('triage.beforeConsultation') }}</p>
+        <button type="button" :disabled="opening !== null" @click="openTriage(appointment.patient.id)">{{ t('triage.open') }}</button>
+      </div>
+      <ApiErrorMessage v-if="openError" :error="openError" />
+      <p v-if="noVisit" class="warning" role="alert">{{ t('triage.noOpenVisit') }}</p>
+
       <div v-if="actions.length" class="actions" role="group" :aria-label="t('appointments.actionsLabel')">
         <button
           v-for="action in actions"
@@ -342,6 +351,18 @@ function statusLabel(value: string | null): string {
 </template>
 
 <style scoped>
+.triage-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.triage-next p {
+  margin: 0;
+}
+
 .register-first {
   display: flex;
   flex-wrap: wrap;

@@ -19,7 +19,8 @@
     "patients": "Patients",
     "reception": "Reception board",
     "registration": "Registration",
-    "settings": "Settings"
+    "settings": "Settings",
+    "triage": "Triage"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -36,7 +37,8 @@
       "patients": "Search, register and update patient records.",
       "reception": "Today's appointments and queues by doctor: approve, check in, start and complete.",
       "registration": "Register arriving patients: check duplicates, verify with SHA, complete KYC.",
-      "settings": "Hospital details, booking rules, registration, triage, billing and M-Pesa."
+      "settings": "Hospital details, booking rules, registration, triage, billing and M-Pesa.",
+      "triage": "Patients waiting for triage: record vital signs and set the priority."
     }
   },
   "notFound": {
@@ -998,6 +1000,98 @@
       "rotateWarning": "Issue a new callback URL? The old URL stops working immediately. Do this only if you think it has leaked.",
       "rotateConfirm": "Yes, rotate now",
       "rotated": "New callback URL issued."
+    }
+  },
+  "triage": {
+    "queueHeading": "Triage",
+    "queueIntro": "Checked-in patients waiting for vital signs, longest wait first.",
+    "queueEmpty": "Nobody is waiting for triage.",
+    "waitingCount": "{count} waiting",
+    "waiting": "Waiting {min} min",
+    "arrived": "Arrived {time}",
+    "noVitals": "No vitals yet",
+    "vitalsTaken": "Vitals taken",
+    "news": "NEWS2 {score}",
+    "newsLevel": "NEWS2 {score}, {level}",
+    "newsChild": "Child: no NEWS2, red flags only",
+    "suggested": "Suggested: {priority}",
+    "suggestedShort": "Suggested",
+    "open": "Triage",
+    "backToQueue": "Back to triage",
+    "heading": "Triage and vital signs",
+    "awaiting": "Awaiting triage",
+    "triaged": "Triaged: {priority}",
+    "visitClosed": "This visit is closed. Vital signs can't be added.",
+    "recordVitals": "Record vital signs",
+    "moreMeasurements": "More measurements (weight, height, pain, glucose, MUAC)",
+    "notAssessed": "Not assessed",
+    "saveVitals": "Save vital signs",
+    "latestReading": "Latest reading, {time}",
+    "noFlags": "No abnormal values flagged.",
+    "setPriority": "Set the triage priority",
+    "vitalsFirst": "Record vital signs first.",
+    "scoreSupports": "The score and suggestion support your judgement. You decide the priority.",
+    "overrideReason": "Reason for choosing a different priority",
+    "overrideRequired": "Give a reason, because you chose a priority different from the suggestion.",
+    "confirm": "Confirm priority",
+    "done": "Triage done: {priority}. The patient is now in the doctor's queue.",
+    "next": "Next patient",
+    "history": "Readings for this visit",
+    "beforeConsultation": "Vital signs are needed before the doctor can start.",
+    "noOpenVisit": "This patient has no open visit. Check them in first.",
+    "priority": {
+      "emergency": "Emergency",
+      "urgent": "Urgent",
+      "standard": "Standard"
+    },
+    "level": {
+      "low": "low",
+      "low_medium": "low-medium",
+      "medium": "medium",
+      "high": "high"
+    },
+    "severity": {
+      "warning": "Warning:",
+      "critical": "Critical:"
+    },
+    "acvpu": {
+      "alert": "Alert",
+      "new_confusion": "New confusion",
+      "voice": "Responds to voice",
+      "pain": "Responds to pain",
+      "unresponsive": "Unresponsive"
+    },
+    "fields": {
+      "respiratory_rate": "Respiratory rate (/min)",
+      "spo2": "SpO₂ (%)",
+      "temperature_c": "Temperature (°C)",
+      "systolic_bp": "BP systolic (mmHg)",
+      "diastolic_bp": "BP diastolic (mmHg)",
+      "pulse_bpm": "Pulse (bpm)",
+      "on_supplemental_oxygen": "On supplemental oxygen",
+      "consciousness": "Consciousness (ACVPU)",
+      "weight_kg": "Weight (kg)",
+      "height_cm": "Height (cm)",
+      "pain_score": "Pain (0–10)",
+      "blood_glucose_mmol": "Blood glucose (mmol/L)",
+      "muac_cm": "MUAC (cm)",
+      "chief_complaint": "Chief complaint",
+      "notes": "Notes"
+    },
+    "columns": {
+      "time": "Time",
+      "rr": "RR",
+      "temp": "Temp",
+      "bp": "BP",
+      "pulse": "Pulse",
+      "by": "By"
+    },
+    "validation": {
+      "number": "Enter a number.",
+      "range": "Must be between {min} and {max}. Check for a typo.",
+      "bpPair": "Enter both systolic and diastolic.",
+      "bpOrder": "Diastolic must be lower than systolic.",
+      "atLeastOne": "Record at least one measurement."
     }
   }
 }

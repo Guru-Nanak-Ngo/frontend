@@ -56,6 +56,21 @@ What each screen does, who can open it, and which endpoints it calls. Update thi
 - **Change password:** checks before sending (8+ characters, letters and numbers, different from the current one, confirmation matches). Production is stricter, and the server's message appears next to the field. You stay signed in here, and every other device is signed out. The password fields are cleared after every attempt.
 - **Sign out everywhere:** needs a confirm step. It signs out every device, including this one, then goes to sign in. If the call fails, you stay signed in and see the error, so you never believe other devices are signed out when they aren't.
 
+## Triage and vital signs (`src/features/triage/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/triage` | `triage.view` (nurse, doctor, receptionist, admins) | `GET /triage/queue?department=` |
+| `/triage/:visitId` | `visits.view`. Recording needs `vitals.record` (from the visit's `allowed_actions`); confirming the priority needs `triage.perform` (nurse) | `GET /visits/{id}`, `GET/POST /visits/{id}/vitals`, `POST /visits/{id}/triage` |
+
+- **Queue (nurse station):** checked-in patients waiting for triage, longest wait first, with minutes waiting, arrival time, doctor or department, chief complaint, and the score and suggestion once vitals are in. Large touch targets, a department filter, refresh every minute. **Scan card** opens the shared scan dialog. After the identity check, it offers **Triage** for that visit.
+- **Record vital signs:** the score-relevant (NEWS2) measurements first: respiratory rate, SpO₂ (plus supplemental oxygen), temperature, blood pressure, pulse, consciousness (ACVPU). Then optional weight, height, pain, glucose and MUAC, plus chief complaint and notes. **Client checks mirror the backend's plausible ranges**, so typos like 394 °C are caught, as are a missing half of the blood pressure and diastolic not below systolic. Server 422s show next to the field. Readings are append-only.
+- **Result:** NEWS2 score and level (adults; children show "no NEWS2, red flags only"), each flag marked **warning** or **critical** (backend text), and the **suggested** priority.
+- **Set the priority:** large Emergency, Urgent and Standard choices, **preselected from the suggestion but always confirmed by the nurse** ("the score supports your judgement"). Choosing a different priority **requires a reason** (the backend enforces it too). Confirming puts the patient in the doctor's queue, then **Next patient**. Triage can be repeated if the patient deteriorates.
+- **Readings table:** every reading for the visit (time, RR, SpO₂, temperature, BP, pulse, ACVPU, NEWS2, by).
+- Appointments list `record_vitals` but have no visit ID, so the board and appointment page show **Triage**, which opens the patient's active visit (`composables/useOpenTriage.ts`). The appointment page explains that vital signs are needed before the doctor can start.
+- Flag messages and enum labels from the backend are English (Q6). Our own labels and units are translated.
+
 ## Pass cards (scan, link, replace)
 
 Pre-printed patient cards (QR, optionally RFID) identify the patient at every station from check-in to checkout. The backend owns card state. The front end only shows what it returns. Built on the backend's **patient tags** API (see [api-contract.md](api-contract.md) → Pass cards).
@@ -71,7 +86,7 @@ Pre-printed patient cards (QR, optionally RFID) identify the patient at every st
   - **camera** via `qr-scanner`, bundled and loaded only when the camera is opened, so it works offline.
 
   It emits one value per scan and ignores repeats within 1.5 s. Feedback (reading, read, invalid, no camera, camera refused) is announced to screen readers. Everything works from the keyboard. Values are opaque: never parsed, logged or put in URLs (scans are POSTs).
-- **`ScanResultDialog`** (with `CardStatusBadge` and `PatientBanner`):
+- **`ScanResultDialog`** (with `CardStatusBadge` and `PatientBanner`). Any page can open it with `useScanDialog()`, and after the identity check it offers **Triage** when the visit allows recording vitals:
   - **active** (backend `assigned` with a patient): banner with the card, then **staff must confirm name and date of birth with the patient**. Links into the record and today's appointments appear only after **Yes, name and date of birth match**. **No, they don't match** blocks and sends the patient to front office.
   - **unassigned** (`available`): "Card not linked. Send the patient to front office." Nothing opens.
   - **void** (`lost` or `retired`): a blocking red state with the backend's reason. Nothing opens.
@@ -245,6 +260,7 @@ Rules (in `userRules.ts`, with unit tests):
 | `src/api/client.ts` | Every backend call: envelope, token, typed errors |
 | `components/ApiErrorMessage.vue` | Translated error message plus request ID. Never shows response bodies |
 | `components/StatusBadge.vue` | Coloured status label. Pass translated text |
+| `domain/triage.ts`, `composables/useOpenTriage.ts` | Vital-sign ranges and checks, override-reason rule, tones; opening triage from an appointment |
 | `components/QrScanInput.vue` | Card input: scanner (Enter), typed card number, camera (`qr-scanner`, lazy). Emits `scan` once per value |
 | `components/ScanResultDialog.vue`, `CardStatusBadge.vue`, `LinkCardPanel.vue`, `ReplaceCardPanel.vue`, `PatientCardSection.vue` | Pass cards, see above. `domain/cards.ts` maps backend tag status to card state and decides when a record may open |
 | `components/PatientBanner.vue` | Patient identity strip: name, sex, age, DOB, GNH number, optional visit/token. See Patients |

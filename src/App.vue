@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watchEffect } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
 import { visibleNavItems } from '@/app/navigation'
 import BrandLogo from '@/components/BrandLogo.vue'
 import ScanResultDialog from '@/components/ScanResultDialog.vue'
+import { useScanDialog } from '@/composables/useScanDialog'
 import { locale, locales, setLocale, t, type Locale } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 
@@ -13,7 +14,7 @@ const router = useRouter()
 const signedIn = computed(() => auth.isAuthenticated && auth.isWebUser)
 /** Every station scans cards from the same button and dialog. */
 const canScan = computed(() => signedIn.value && auth.can('tags.scan'))
-const scanOpen = ref(false)
+const { open: scanOpen, openScanDialog, closeScanDialog } = useScanDialog()
 const menu = computed(() => (signedIn.value ? visibleNavItems(auth.can).filter((item) => item.inMenu) : []))
 
 const roleLabel = (role: string) => {
@@ -54,7 +55,7 @@ async function signOut() {
         </RouterLink>
 
         <div class="header-end">
-          <button v-if="canScan" type="button" class="scan-card" @click="scanOpen = true">
+          <button v-if="canScan" type="button" class="scan-card" @click="openScanDialog">
             <span aria-hidden="true">▣</span> {{ t('cards.scan.button') }}
           </button>
           <RouterLink v-if="signedIn && auth.user" class="user" :to="{ name: 'account' }" :title="t('nav.account')">
@@ -89,7 +90,7 @@ async function signOut() {
   <main id="main" tabindex="-1">
     <RouterView />
   </main>
-  <ScanResultDialog v-if="canScan" :open="scanOpen" @close="scanOpen = false" />
+  <ScanResultDialog v-if="canScan" :open="scanOpen" @close="closeScanDialog" />
 </template>
 
 <style scoped>

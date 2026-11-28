@@ -97,12 +97,17 @@ export function quickActions(allowed: readonly string[]): string[] {
 
 /**
  * Allowed actions that open another screen instead of calling an endpoint:
- * `register` (patient still provisional) → the registration workflow.
+ * `register` (patient still provisional) → the registration workflow;
+ * `record_vitals` (checked in, not yet triaged) → the visit's triage page.
  */
-export const NAVIGATION_ACTIONS = ['register'] as const
+export const NAVIGATION_ACTIONS = ['register', 'record_vitals'] as const
 
 export function needsRegistration(allowed: readonly string[]): boolean {
   return allowed.includes('register')
+}
+
+export function needsTriage(allowed: readonly string[]): boolean {
+  return allowed.includes('record_vitals')
 }
 
 /** Actions the API allows that this screen can't do yet (shown as a hint). */

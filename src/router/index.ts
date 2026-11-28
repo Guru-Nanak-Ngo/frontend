@@ -47,6 +47,19 @@ const router = createRouter({
       meta: { permission: 'appointments.view' },
     },
     {
+      path: '/triage',
+      name: 'triage-queue',
+      component: () => import('@/features/triage/TriageQueueView.vue'),
+      meta: { permission: 'triage.view' },
+    },
+    {
+      path: '/triage/:id',
+      name: 'visit-triage',
+      component: () => import('@/features/triage/VisitTriageView.vue'),
+      props: true,
+      meta: { permission: 'visits.view' },
+    },
+    {
       path: '/registration',
       name: 'registration-queue',
       component: () => import('@/features/registration/RegistrationQueueView.vue'),

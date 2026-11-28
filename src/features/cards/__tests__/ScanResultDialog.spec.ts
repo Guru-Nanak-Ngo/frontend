@@ -47,6 +47,7 @@ async function scan(value = 'GNH-TAG-000123') {
       { path: '/', component: { template: '<div />' } },
       { path: '/patients/:id', name: 'patient', component: { template: '<div />' } },
       { path: '/appointments/:id', name: 'appointment', component: { template: '<div />' } },
+      { path: '/triage/:id', name: 'visit-triage', component: { template: '<div />' } },
     ],
   })
   const wrapper = mount(ScanResultDialog, { props: { open: true }, global: { plugins: [router], stubs: { teleport: true } } })
@@ -82,6 +83,16 @@ describe('ScanResultDialog', () => {
     await wrapper.findAll('button').find((b) => b.text().startsWith('Yes, name'))!.trigger('click')
     expect(hasRecordLink(wrapper)).toBe(true)
     expect(wrapper.text()).toContain('V-000042')
+  })
+
+  it('offers Triage after confirmation when the visit allows recording vitals', async () => {
+    const r = result('assigned', true)
+    r.visit!.allowed_actions = ['record_vitals']
+    vi.mocked(tags.scanTag).mockResolvedValue(r)
+    const wrapper = await scan()
+    expect(wrapper.findAll('a').some((a) => a.attributes('href') === '/triage/01visit')).toBe(false)
+    await wrapper.findAll('button').find((b) => b.text().startsWith('Yes, name'))!.trigger('click')
+    expect(wrapper.findAll('a').some((a) => a.attributes('href') === '/triage/01visit')).toBe(true)
   })
 
   it('active but details do not match: blocks and opens nothing', async () => {

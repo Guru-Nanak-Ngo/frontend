@@ -19,7 +19,8 @@
     "patients": "Wagonjwa",
     "reception": "Ubao wa mapokezi",
     "registration": "Usajili",
-    "settings": "Mipangilio"
+    "settings": "Mipangilio",
+    "triage": "Uchunguzi wa awali"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -36,7 +37,8 @@
       "patients": "Tafuta, sajili na sasisha rekodi za wagonjwa.",
       "reception": "Miadi ya leo na foleni kwa kila daktari: idhinisha, pokea, anza na kamilisha.",
       "registration": "Sajili wagonjwa wanaofika: kagua nakala, thibitisha na SHA, kamilisha KYC.",
-      "settings": "Taarifa za hospitali, sheria za miadi, usajili, uchunguzi wa awali, malipo na M-Pesa."
+      "settings": "Taarifa za hospitali, sheria za miadi, usajili, uchunguzi wa awali, malipo na M-Pesa.",
+      "triage": "Wagonjwa wanaosubiri uchunguzi wa awali: rekodi vipimo muhimu na weka kipaumbele."
     }
   },
   "notFound": {
@@ -998,6 +1000,98 @@
       "rotateWarning": "Toa URL mpya ya callback? URL ya zamani itaacha kufanya kazi mara moja. Fanya hivi tu ukidhani imevuja.",
       "rotateConfirm": "Ndiyo, badilisha sasa",
       "rotated": "URL mpya ya callback imetolewa."
+    }
+  },
+  "triage": {
+    "queueHeading": "Uchunguzi wa awali",
+    "queueIntro": "Wagonjwa waliopokelewa wanaosubiri vipimo muhimu, aliyesubiri muda mrefu kwanza.",
+    "queueEmpty": "Hakuna anayesubiri uchunguzi wa awali.",
+    "waitingCount": "{count} wanasubiri",
+    "waiting": "Anasubiri dak {min}",
+    "arrived": "Alifika {time}",
+    "noVitals": "Bado hakuna vipimo",
+    "vitalsTaken": "Vipimo vimechukuliwa",
+    "news": "NEWS2 {score}",
+    "newsLevel": "NEWS2 {score}, {level}",
+    "newsChild": "Mtoto: hakuna NEWS2, ishara za hatari pekee",
+    "suggested": "Pendekezo: {priority}",
+    "suggestedShort": "Pendekezo",
+    "open": "Uchunguzi",
+    "backToQueue": "Rudi kwenye uchunguzi wa awali",
+    "heading": "Uchunguzi wa awali na vipimo muhimu",
+    "awaiting": "Anasubiri uchunguzi",
+    "triaged": "Amechunguzwa: {priority}",
+    "visitClosed": "Ziara hii imefungwa. Vipimo haviwezi kuongezwa.",
+    "recordVitals": "Rekodi vipimo muhimu",
+    "moreMeasurements": "Vipimo zaidi (uzito, urefu, maumivu, sukari, MUAC)",
+    "notAssessed": "Haijapimwa",
+    "saveVitals": "Hifadhi vipimo",
+    "latestReading": "Kipimo cha mwisho, {time}",
+    "noFlags": "Hakuna kipimo kisicho cha kawaida.",
+    "setPriority": "Weka kipaumbele cha uchunguzi",
+    "vitalsFirst": "Rekodi vipimo muhimu kwanza.",
+    "scoreSupports": "Alama na pendekezo vinasaidia uamuzi wako. Wewe ndiye unayeamua kipaumbele.",
+    "overrideReason": "Sababu ya kuchagua kipaumbele tofauti",
+    "overrideRequired": "Toa sababu, kwa sababu umechagua kipaumbele tofauti na pendekezo.",
+    "confirm": "Thibitisha kipaumbele",
+    "done": "Uchunguzi umekamilika: {priority}. Mgonjwa sasa yuko kwenye foleni ya daktari.",
+    "next": "Mgonjwa anayefuata",
+    "history": "Vipimo vya ziara hii",
+    "beforeConsultation": "Vipimo muhimu vinahitajika kabla daktari hajaanza.",
+    "noOpenVisit": "Mgonjwa huyu hana ziara iliyo wazi. Mpokee kwanza.",
+    "priority": {
+      "emergency": "Dharura",
+      "urgent": "Haraka",
+      "standard": "Kawaida"
+    },
+    "level": {
+      "low": "chini",
+      "low_medium": "chini-wastani",
+      "medium": "wastani",
+      "high": "juu"
+    },
+    "severity": {
+      "warning": "Tahadhari:",
+      "critical": "Hatari:"
+    },
+    "acvpu": {
+      "alert": "Yuko macho",
+      "new_confusion": "Mkanganyiko mpya",
+      "voice": "Anaitikia sauti",
+      "pain": "Anaitikia maumivu",
+      "unresponsive": "Haitikii"
+    },
+    "fields": {
+      "respiratory_rate": "Kasi ya kupumua (/dak)",
+      "spo2": "SpO₂ (%)",
+      "temperature_c": "Joto (°C)",
+      "systolic_bp": "Shinikizo la juu (mmHg)",
+      "diastolic_bp": "Shinikizo la chini (mmHg)",
+      "pulse_bpm": "Mapigo ya moyo (bpm)",
+      "on_supplemental_oxygen": "Anatumia oksijeni ya ziada",
+      "consciousness": "Fahamu (ACVPU)",
+      "weight_kg": "Uzito (kg)",
+      "height_cm": "Urefu (cm)",
+      "pain_score": "Maumivu (0–10)",
+      "blood_glucose_mmol": "Sukari kwenye damu (mmol/L)",
+      "muac_cm": "MUAC (cm)",
+      "chief_complaint": "Malalamiko makuu",
+      "notes": "Maelezo"
+    },
+    "columns": {
+      "time": "Muda",
+      "rr": "Kupumua",
+      "temp": "Joto",
+      "bp": "Shinikizo",
+      "pulse": "Mapigo",
+      "by": "Na"
+    },
+    "validation": {
+      "number": "Weka nambari.",
+      "range": "Lazima iwe kati ya {min} na {max}. Kagua kama kuna kosa la uchapaji.",
+      "bpPair": "Weka shinikizo la juu na la chini.",
+      "bpOrder": "Shinikizo la chini lazima liwe dogo kuliko la juu.",
+      "atLeastOne": "Rekodi angalau kipimo kimoja."
     }
   }
 }
