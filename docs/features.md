@@ -108,6 +108,10 @@ Rules (in `userRules.ts`, with unit tests):
 | `src/api/client.ts` | Every backend call: envelope, token, typed errors |
 | `components/ApiErrorMessage.vue` | Translated error message plus request ID. Never shows response bodies |
 | `components/StatusBadge.vue` | Coloured status label. Pass translated text |
+| `domain/workflows.ts` | Visit, lab and theatre status lists, copied exactly from CLAUDE.md, plus display helpers (`statusTone`, `statusLabelKey`, `stepperModel`). **Display only:** what a user may do next comes from the API's `allowed_actions`, never from list order |
+| `components/WorkflowStatusBadge.vue` | `<WorkflowStatusBadge workflow="lab" :status="order.status" />`: translated label and colour. Finished = green, `rejected` = red, unknown = amber with the raw value, so backend changes get noticed |
+| `components/ProgressStepper.vue` | `<ProgressStepper workflow="visit" :status="visit.status" />`: where an item is up to. Visit inpatient statuses (`admitted` … `discharged`) show the inpatient path. `rejected` and unknown statuses show a message instead of guessed progress. `compact` prop for list rows. The current step is announced with `aria-current="step"` |
+| `/dev/components` | Development-only gallery of the components above, using sample statuses. Not included in production builds |
 | `components/PaginationControls.vue` | Previous / next for any list that returns `meta.pagination` |
 | `composables/useUnsavedChangesGuard.ts` | Warns before leaving a form with unsaved changes |
 | `i18n/format.ts` → `formatDateTime` | Dates in the user's language (`en-KE` / `sw-KE`) |

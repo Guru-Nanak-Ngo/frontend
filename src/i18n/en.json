@@ -391,5 +391,73 @@
     "supervisor": "Theatre scheduling, inventory and shift cover.",
     "hospital_admin": "Staff accounts, roles, reports and audit.",
     "super_admin": "Full system administration."
+  },
+  "status": {
+    "unknown": "Unknown status ({status})",
+    "visit": {
+      "booked": "Booked",
+      "registered": "Registered",
+      "fee_cleared": "Fee cleared",
+      "triage_done": "Triage done",
+      "queued": "Queued",
+      "called": "Called",
+      "with_doctor": "With doctor",
+      "orders_pending": "Orders pending",
+      "results_ready": "Results ready",
+      "prescribed": "Prescribed",
+      "dispensed": "Dispensed",
+      "cleared": "Cleared",
+      "closed": "Closed",
+      "admitted": "Admitted",
+      "theatre": "In theatre",
+      "post_op": "Post-op",
+      "discharged": "Discharged"
+    },
+    "lab": {
+      "ordered": "Ordered",
+      "payment_cleared": "Payment cleared",
+      "sample_collected": "Sample collected",
+      "received": "Received in lab",
+      "in_analysis": "In analysis",
+      "result_entered": "Result entered",
+      "verified": "Verified",
+      "released": "Released",
+      "rejected": "Rejected"
+    },
+    "theatre": {
+      "requested": "Requested",
+      "pre_op_assessment": "Pre-op assessment",
+      "consent_signed": "Consent signed",
+      "scheduled": "Scheduled",
+      "in_pre_op": "In pre-op",
+      "in_theatre": "In theatre",
+      "surgery_in_progress": "Surgery in progress",
+      "surgery_complete": "Surgery complete",
+      "recovery": "Recovery",
+      "handed_to_ward": "Handed to ward"
+    }
+  },
+  "stepper": {
+    "label": {
+      "visit": "Visit progress",
+      "lab": "Lab order progress",
+      "theatre": "Theatre progress"
+    },
+    "branchLabel": "Inpatient progress",
+    "branchNote": "This visit is on the inpatient path.",
+    "exception": "Status: {status}. This item is off the normal path. Check its details.",
+    "unknown": "{status}. The screen doesn't recognise this status yet, so progress isn't shown.",
+    "state": {
+      "done": "completed",
+      "current": "current step",
+      "upcoming": "not started"
+    }
+  },
+  "dev": {
+    "gallery": "Component gallery (development only)",
+    "galleryIntro": "Shared clinical components with sample statuses. No patient data.",
+    "statusBadges": "Status badges",
+    "steppers": "Progress steppers",
+    "compact": "Compact"
   }
 }

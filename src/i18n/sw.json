@@ -391,5 +391,73 @@
     "supervisor": "Ratiba ya upasuaji, hifadhi ya vifaa na zamu mbadala.",
     "hospital_admin": "Akaunti za wafanyakazi, majukumu, ripoti na ukaguzi.",
     "super_admin": "Usimamizi kamili wa mfumo."
+  },
+  "status": {
+    "unknown": "Hali isiyojulikana ({status})",
+    "visit": {
+      "booked": "Imewekwa miadi",
+      "registered": "Amesajiliwa",
+      "fee_cleared": "Ada imelipwa",
+      "triage_done": "Uchunguzi wa awali umekamilika",
+      "queued": "Yuko kwenye foleni",
+      "called": "Ameitwa",
+      "with_doctor": "Yuko na daktari",
+      "orders_pending": "Maagizo yanasubiri",
+      "results_ready": "Matokeo yako tayari",
+      "prescribed": "Ameandikiwa dawa",
+      "dispensed": "Dawa zimetolewa",
+      "cleared": "Ameruhusiwa",
+      "closed": "Imefungwa",
+      "admitted": "Amelazwa",
+      "theatre": "Yuko chumba cha upasuaji",
+      "post_op": "Baada ya upasuaji",
+      "discharged": "Ameruhusiwa kutoka hospitali"
+    },
+    "lab": {
+      "ordered": "Imeagizwa",
+      "payment_cleared": "Malipo yamekamilika",
+      "sample_collected": "Sampuli imechukuliwa",
+      "received": "Imepokelewa maabara",
+      "in_analysis": "Inachunguzwa",
+      "result_entered": "Matokeo yameingizwa",
+      "verified": "Imethibitishwa",
+      "released": "Imetolewa",
+      "rejected": "Imekataliwa"
+    },
+    "theatre": {
+      "requested": "Imeombwa",
+      "pre_op_assessment": "Tathmini kabla ya upasuaji",
+      "consent_signed": "Idhini imesainiwa",
+      "scheduled": "Imepangwa",
+      "in_pre_op": "Maandalizi ya upasuaji",
+      "in_theatre": "Ndani ya chumba cha upasuaji",
+      "surgery_in_progress": "Upasuaji unaendelea",
+      "surgery_complete": "Upasuaji umekamilika",
+      "recovery": "Anapata nafuu",
+      "handed_to_ward": "Amekabidhiwa wodi"
+    }
+  },
+  "stepper": {
+    "label": {
+      "visit": "Maendeleo ya ziara",
+      "lab": "Maendeleo ya agizo la maabara",
+      "theatre": "Maendeleo ya upasuaji"
+    },
+    "branchLabel": "Maendeleo ya mgonjwa aliyelazwa",
+    "branchNote": "Ziara hii iko kwenye njia ya kulazwa.",
+    "exception": "Hali: {status}. Kipengee hiki kiko nje ya njia ya kawaida. Angalia maelezo yake.",
+    "unknown": "{status}. Skrini bado haitambui hali hii, kwa hivyo maendeleo hayaonyeshwi.",
+    "state": {
+      "done": "imekamilika",
+      "current": "hatua ya sasa",
+      "upcoming": "haijaanza"
+    }
+  },
+  "dev": {
+    "gallery": "Maonyesho ya vipengele (uundaji pekee)",
+    "galleryIntro": "Vipengele vya pamoja vya matibabu vyenye hali za mfano. Hakuna data ya mgonjwa.",
+    "statusBadges": "Beji za hali",
+    "steppers": "Hatua za maendeleo",
+    "compact": "Fupi"
   }
 }

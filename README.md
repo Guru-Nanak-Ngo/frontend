@@ -32,6 +32,7 @@ src/
   api/          typed API client (endpoints from docs/api-contract.md)
   components/   shared components
   composables/  shared Vue composables (e.g. unsaved-changes guard)
+  domain/       shared domain lists (visit, lab, theatre statuses from CLAUDE.md)
   features/     one folder per module
   stores/       Pinia stores
   i18n/         en.json, sw.json (all UI text)

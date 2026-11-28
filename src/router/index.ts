@@ -72,6 +72,16 @@ const router = createRouter({
       component: () => import('@/features/admin-audit-logs/AuditLogListView.vue'),
       meta: { permission: 'audit_logs.view' },
     },
+    // Development only: never registered in production builds.
+    ...(import.meta.env.DEV
+      ? [
+          {
+            path: '/dev/components',
+            name: 'dev-components',
+            component: () => import('@/features/dev/ComponentGallery.vue'),
+          },
+        ]
+      : []),
     {
       path: '/access-denied',
       name: 'access-denied',
