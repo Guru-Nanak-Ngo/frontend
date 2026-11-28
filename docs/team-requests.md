@@ -1,7 +1,7 @@
 # Requests to Other Teams
 
 **From:** front end · **Updated:** 2026-11-29
-**Checked against:** backend `2b2370d`, mobile `e7cd85e`, voice-agent `0703a0e`
+**Checked against:** backend `455c7e7`, mobile `e7cd85e`, voice-agent `fcba855`
 
 **Update 2026-11-29:** the backend shipped patients, departments and schedules, appointments (with `allowed_actions` and queue numbers), payments (M-Pesa, cash, waive) and settings. Thank you. The front end is now building screens on them (see [api-contract.md](api-contract.md)). Remaining requests are below.
 
@@ -35,6 +35,7 @@ In priority order. Items 1–4 unblock the headline feature.
 | B13 | **Docs:** `backend/docs/README.md` says the web app is React; it's **Vue 3** | Avoid confusion for new developers | Q5 | Open (still says React in `dd3c4fd`) |
 | B14 | **Patient search fixes:** match full names across first and last name (Q18). Offer a search that keeps names and phones out of URLs, e.g. `POST /patients/search` (Q19) | Staff type full names at reception. CLAUDE.md rule 6 (no patient data in URLs or logs) | Q18, Q19 | Open |
 | B15 | **Allergies and name alert on the patient** (or a summary endpoint) | CLAUDE.md: every clinical screen's `PatientBanner` shows allergies and the name alert. The patient object has neither | P3, B3 | Open |
+| B16 | **Demo data on public servers:** since `455c7e7` every deploy seeds test data and **resets demo logins to the password `password`, production included**, until `SEED_DEMO_DATA=false`. On the public hosted API, that means anyone can sign in as `super.admin@gurunanak.test`. Set `SEED_DEMO_DATA=false` (or keep demo data only on a non-public staging server) before any real patient data, and confirm no real data is ever entered on a server with demo logins | Security: known admin credentials on an internet-facing server. CLAUDE.md rule 7 (no secrets) and patient privacy | backend `docs/README.md` → Seed data · [deployment.md](deployment.md) | Open (**urgent before real data**) |
 
 ## Voice-agent team
 

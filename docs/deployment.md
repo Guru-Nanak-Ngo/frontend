@@ -36,6 +36,8 @@ The Node buildpack runs `npm install`, then `npm run build` (type-check and Vite
 
 ## Before going live
 
+- **Backend demo data:** since backend `455c7e7`, every deploy seeds test data and resets demo logins (password `password`), production included, unless the backend sets `SEED_DEMO_DATA=false`. Never point the live front end at a backend with demo logins enabled (team-requests B16).
+
 - The backend's hosted URL (`nanak-api.techlup.co.ke`) served a TLS certificate for a different name on 2026-11-28. Browsers will refuse API calls until that is fixed.
 - Serve over HTTPS only. The session token sits in `sessionStorage` and is sent in the `Authorization` header.
 - Check that the built bundle makes no outside calls: `grep -rhoE "https?://[^\"' ]+" dist | sort -u` should list only the backend URL (if set) and harmless namespace strings (w3.org, vuejs.org).

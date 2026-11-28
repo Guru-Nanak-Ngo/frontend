@@ -5,7 +5,7 @@ The only source for endpoints and fields the front end may use. **Do not invent 
 - **Live** endpoints exist in the backend today. The backend docs (`backend/docs/*.md`) are the detailed reference. This file summarises them.
 - **Proposed** endpoints don't exist yet. Don't build against them as if they were final. The backend owner must agree to each shape first.
 
-Last checked against backend commit `2b2370d` (2026-11-29). What we're asking the backend for, in priority order: [team-requests.md](team-requests.md).
+Last checked against backend commit `455c7e7` (2026-11-29). What we're asking the backend for, in priority order: [team-requests.md](team-requests.md).
 
 ---
 
