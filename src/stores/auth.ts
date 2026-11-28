@@ -12,6 +12,9 @@ import type { User } from '@/api/auth'
 
 export const TOKEN_STORAGE_KEY = 'hms.token'
 
+/** Roles that never sign in to the staff web app (docs/roles.md). */
+export const NON_WEB_ROLES: readonly string[] = ['patient', 'voice_agent']
+
 function readToken(): string | null {
   try {
     return sessionStorage.getItem(TOKEN_STORAGE_KEY)
@@ -39,8 +42,8 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isAuthenticated = computed(() => token.value !== null && user.value !== null)
 
-  /** Staff roles may use the web app. A patient-only account may not. */
-  const isWebUser = computed(() => roles.value.some((role) => role !== 'patient'))
+  /** Staff may use the web app. Patient and service accounts (voice agent) may not. */
+  const isWebUser = computed(() => roles.value.some((role) => !NON_WEB_ROLES.includes(role)))
 
   function can(permission: string): boolean {
     return permissions.value.includes(permission)

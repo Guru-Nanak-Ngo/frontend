@@ -6,7 +6,8 @@
     "mainNav": "Main menu"
   },
   "nav": {
-    "home": "Home"
+    "home": "Home",
+    "users": "Staff accounts"
   },
   "home": {
     "heading": "Welcome",
@@ -47,7 +48,8 @@
     "lab_technician": "Lab technician",
     "pharmacist": "Pharmacist",
     "accountant": "Accountant",
-    "patient": "Patient"
+    "patient": "Patient",
+    "voice_agent": "Voice agent (service)"
   },
   "errors": {
     "network": "Cannot reach the server. Check the connection and try again.",
@@ -58,5 +60,101 @@
     "validation": "Some fields need attention.",
     "rateLimited": "Too many attempts. Wait a minute and try again.",
     "requestId": "Reference: {id}"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "pagination": "Pages",
+    "none": "—",
+    "unsavedChanges": "You have unsaved changes. Leave this page and lose them?"
+  },
+  "users": {
+    "listHeading": "Staff accounts",
+    "newUser": "New account",
+    "searchLabel": "Search name, email, phone or employee number",
+    "roleFilter": "Role",
+    "anyRole": "All roles",
+    "statusFilter": "Status",
+    "anyStatus": "All statuses",
+    "sortLabel": "Sort by",
+    "directionLabel": "Order",
+    "sort": {
+      "name": "Name",
+      "email": "Email",
+      "created_at": "Date created",
+      "last_login_at": "Last sign-in"
+    },
+    "direction": {
+      "asc": "A to Z / oldest first",
+      "desc": "Z to A / newest first"
+    },
+    "empty": "No accounts match these filters.",
+    "total": "{total} accounts",
+    "never": "Never",
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "backToList": "Back to staff accounts",
+    "backToAccount": "Back to account",
+    "createHeading": "New account",
+    "editHeading": "Edit account",
+    "create": "Create account",
+    "saveChanges": "Save changes",
+    "passwordHintCreate": "At least 8 characters. The live system may require a stronger password.",
+    "passwordHintEdit": "Leave blank to keep the current password. A new password signs the user out on all devices.",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "employeeNo": "Employee number",
+      "password": "Password",
+      "passwordConfirmation": "Confirm password",
+      "roles": "Roles",
+      "status": "Status",
+      "lastLogin": "Last sign-in",
+      "created": "Created"
+    },
+    "validation": {
+      "nameRequired": "Enter the full name.",
+      "nameTooLong": "The name is too long (255 characters at most).",
+      "emailRequired": "Enter an email address.",
+      "emailInvalid": "Enter a valid email address.",
+      "phoneTooLong": "The phone number is too long (30 characters at most).",
+      "employeeNoTooLong": "The employee number is too long (50 characters at most).",
+      "passwordRequired": "Enter a password.",
+      "passwordTooShort": "Use at least 8 characters.",
+      "passwordMismatch": "The passwords do not match.",
+      "rolesRequired": "Choose at least one role."
+    },
+    "blocked": {
+      "self": "This is your own account. Another administrator must change its roles or status.",
+      "superAdmin": "Only a super administrator can change this account."
+    },
+    "actions": {
+      "edit": "Edit details",
+      "rolesHeading": "Roles",
+      "saveRoles": "Save roles",
+      "rolesHint": "Changes apply from the user's next action.",
+      "rolesSaved": "Roles updated.",
+      "statusHeading": "Account status",
+      "suspend": "Suspend account",
+      "reactivate": "Reactivate account",
+      "suspendWarning": "The user is signed out of all devices immediately.",
+      "reason": "Reason (optional, saved in the audit log)",
+      "confirmSuspend": "Suspend now",
+      "confirmReactivate": "Reactivate now",
+      "statusSaved": "Account status updated.",
+      "deleteHeading": "Delete account",
+      "delete": "Delete account",
+      "deleteWarning": "The user can no longer sign in. The record is kept for the audit trail.",
+      "confirmDelete": "Delete now",
+      "deleted": "Account deleted."
+    }
   }
 }

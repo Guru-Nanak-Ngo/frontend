@@ -6,7 +6,8 @@
     "mainNav": "Menyu kuu"
   },
   "nav": {
-    "home": "Mwanzo"
+    "home": "Mwanzo",
+    "users": "Akaunti za wafanyakazi"
   },
   "home": {
     "heading": "Karibu",
@@ -47,7 +48,8 @@
     "lab_technician": "Mtaalamu wa maabara",
     "pharmacist": "Mfamasia",
     "accountant": "Mhasibu",
-    "patient": "Mgonjwa"
+    "patient": "Mgonjwa",
+    "voice_agent": "Wakala wa sauti (huduma)"
   },
   "errors": {
     "network": "Imeshindwa kufikia seva. Angalia muunganisho na ujaribu tena.",
@@ -58,5 +60,101 @@
     "validation": "Baadhi ya sehemu zinahitaji kurekebishwa.",
     "rateLimited": "Majaribio mengi mno. Subiri dakika moja kisha ujaribu tena.",
     "requestId": "Kumbukumbu: {id}"
+  },
+  "common": {
+    "loading": "Inapakia…",
+    "retry": "Jaribu tena",
+    "cancel": "Ghairi",
+    "saving": "Inahifadhi…",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "pageOf": "Ukurasa {page} kati ya {total}",
+    "pagination": "Kurasa",
+    "none": "—",
+    "unsavedChanges": "Una mabadiliko ambayo hayajahifadhiwa. Ondoka kwenye ukurasa huu na uyapoteze?"
+  },
+  "users": {
+    "listHeading": "Akaunti za wafanyakazi",
+    "newUser": "Akaunti mpya",
+    "searchLabel": "Tafuta jina, barua pepe, simu au nambari ya mfanyakazi",
+    "roleFilter": "Jukumu",
+    "anyRole": "Majukumu yote",
+    "statusFilter": "Hali",
+    "anyStatus": "Hali zote",
+    "sortLabel": "Panga kwa",
+    "directionLabel": "Mpangilio",
+    "sort": {
+      "name": "Jina",
+      "email": "Barua pepe",
+      "created_at": "Tarehe ya kuundwa",
+      "last_login_at": "Mara ya mwisho kuingia"
+    },
+    "direction": {
+      "asc": "A hadi Z / za zamani kwanza",
+      "desc": "Z hadi A / mpya kwanza"
+    },
+    "empty": "Hakuna akaunti zinazolingana na vichujio hivi.",
+    "total": "Akaunti {total}",
+    "never": "Hajawahi",
+    "status": {
+      "active": "Hai",
+      "suspended": "Imesimamishwa"
+    },
+    "backToList": "Rudi kwenye akaunti za wafanyakazi",
+    "backToAccount": "Rudi kwenye akaunti",
+    "createHeading": "Akaunti mpya",
+    "editHeading": "Hariri akaunti",
+    "create": "Unda akaunti",
+    "saveChanges": "Hifadhi mabadiliko",
+    "passwordHintCreate": "Angalau herufi 8. Mfumo halisi unaweza kuhitaji nenosiri lenye nguvu zaidi.",
+    "passwordHintEdit": "Acha wazi ili kubaki na nenosiri la sasa. Nenosiri jipya humtoa mtumiaji kwenye vifaa vyote.",
+    "fields": {
+      "name": "Jina kamili",
+      "email": "Barua pepe",
+      "phone": "Simu",
+      "employeeNo": "Nambari ya mfanyakazi",
+      "password": "Nenosiri",
+      "passwordConfirmation": "Thibitisha nenosiri",
+      "roles": "Majukumu",
+      "status": "Hali",
+      "lastLogin": "Mara ya mwisho kuingia",
+      "created": "Iliundwa"
+    },
+    "validation": {
+      "nameRequired": "Weka jina kamili.",
+      "nameTooLong": "Jina ni refu mno (herufi 255 zaidi).",
+      "emailRequired": "Weka barua pepe.",
+      "emailInvalid": "Weka barua pepe sahihi.",
+      "phoneTooLong": "Nambari ya simu ni ndefu mno (herufi 30 zaidi).",
+      "employeeNoTooLong": "Nambari ya mfanyakazi ni ndefu mno (herufi 50 zaidi).",
+      "passwordRequired": "Weka nenosiri.",
+      "passwordTooShort": "Tumia angalau herufi 8.",
+      "passwordMismatch": "Manenosiri hayalingani.",
+      "rolesRequired": "Chagua angalau jukumu moja."
+    },
+    "blocked": {
+      "self": "Hii ni akaunti yako. Msimamizi mwingine lazima abadilishe majukumu au hali yake.",
+      "superAdmin": "Msimamizi mkuu wa mfumo pekee ndiye anayeweza kubadilisha akaunti hii."
+    },
+    "actions": {
+      "edit": "Hariri taarifa",
+      "rolesHeading": "Majukumu",
+      "saveRoles": "Hifadhi majukumu",
+      "rolesHint": "Mabadiliko yanaanza kutumika kwenye hatua inayofuata ya mtumiaji.",
+      "rolesSaved": "Majukumu yamesasishwa.",
+      "statusHeading": "Hali ya akaunti",
+      "suspend": "Simamisha akaunti",
+      "reactivate": "Rejesha akaunti",
+      "suspendWarning": "Mtumiaji anatolewa kwenye vifaa vyote mara moja.",
+      "reason": "Sababu (si lazima, huhifadhiwa kwenye kumbukumbu za ukaguzi)",
+      "confirmSuspend": "Simamisha sasa",
+      "confirmReactivate": "Rejesha sasa",
+      "statusSaved": "Hali ya akaunti imesasishwa.",
+      "deleteHeading": "Futa akaunti",
+      "delete": "Futa akaunti",
+      "deleteWarning": "Mtumiaji hataweza kuingia tena. Rekodi inahifadhiwa kwa ajili ya ukaguzi.",
+      "confirmDelete": "Futa sasa",
+      "deleted": "Akaunti imefutwa."
+    }
   }
 }

@@ -8,7 +8,10 @@ const auth = useAuthStore()
 const router = useRouter()
 
 /** Menu entries. Add one per module; `permission` hides it from users who lack it. */
-const navItems: { to: string; labelKey: string; permission?: string }[] = [{ to: '/', labelKey: 'nav.home' }]
+const navItems: { to: string; labelKey: string; permission?: string }[] = [
+  { to: '/', labelKey: 'nav.home' },
+  { to: '/admin/users', labelKey: 'nav.users', permission: 'users.view' },
+]
 
 const visibleNav = computed(() =>
   auth.isAuthenticated && auth.isWebUser

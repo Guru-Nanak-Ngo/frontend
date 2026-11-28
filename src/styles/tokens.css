@@ -18,6 +18,8 @@
   /* Alerts (name alert / possible duplicate must be visible at a glance) */
   --color-alert: #a4161a;
   --color-alert-surface: #fdecec;
+  --color-success: #1d6b35;
+  --color-success-surface: #e7f4ea;
   --color-warning: #8a5a00;
   --color-warning-surface: #fff4dc;
 

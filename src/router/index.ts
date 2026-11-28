@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import './meta'
 
-// Route params must be opaque IDs only: never names, ID numbers or health data.
+// Route params must be opaque IDs (ULIDs) only: never names, ID numbers or health data.
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -15,6 +15,32 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: () => import('@/features/home/HomeView.vue'),
+    },
+    {
+      path: '/admin/users',
+      name: 'admin-users',
+      component: () => import('@/features/admin-users/UserListView.vue'),
+      meta: { permission: 'users.view' },
+    },
+    {
+      path: '/admin/users/new',
+      name: 'admin-user-new',
+      component: () => import('@/features/admin-users/UserFormView.vue'),
+      meta: { permission: 'users.create' },
+    },
+    {
+      path: '/admin/users/:id',
+      name: 'admin-user',
+      component: () => import('@/features/admin-users/UserDetailView.vue'),
+      props: true,
+      meta: { permission: 'users.view' },
+    },
+    {
+      path: '/admin/users/:id/edit',
+      name: 'admin-user-edit',
+      component: () => import('@/features/admin-users/UserFormView.vue'),
+      props: true,
+      meta: { permission: 'users.update' },
     },
     {
       path: '/access-denied',

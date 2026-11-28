@@ -66,6 +66,13 @@ describe('auth store', () => {
     expect(auth.isWebUser).toBe(false)
   })
 
+  it('treats the voice agent service account as not a web user', async () => {
+    vi.mocked(authApi.login).mockResolvedValue({ ...loginResult, roles: ['voice_agent'] })
+    const auth = useAuthStore()
+    await auth.login('voice.agent@gurunanak.test', 'password')
+    expect(auth.isWebUser).toBe(false)
+  })
+
   it('a staff member who also has the patient role is a web user', async () => {
     vi.mocked(authApi.login).mockResolvedValue({ ...loginResult, roles: ['patient', 'nurse'] })
     const auth = useAuthStore()

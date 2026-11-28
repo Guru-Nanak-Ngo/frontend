@@ -1,0 +1,51 @@
+# Built Features
+
+What each screen does, who can open it, and which endpoints it calls. Update this file in the same PR that changes a screen.
+
+## Sign in and session
+
+| Route | Who | Endpoints |
+| --- | --- | --- |
+| `/login` | Anyone | `POST /auth/login` |
+| every screen | Signed-in staff | `GET /auth/me` on page load, `POST /auth/logout` on sign out |
+
+- The token is kept in memory and `sessionStorage`. It survives a reload and ends when the tab closes. It is never stored in `localStorage`.
+- On `401` (expired, revoked or suspended), the session is cleared and the user goes back to sign in.
+- Accounts whose only roles are `patient` or `voice_agent` get the access-denied screen.
+- Each route declares the permission it needs (`meta.permission` in `src/router/index.ts`). Without it, the user sees `/access-denied`. The server still enforces every permission.
+
+## Staff accounts (`src/features/admin-users/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/admin/users` | `users.view` | `GET /users` (search, role, status, sort, page). Also `GET /roles` for the role filter, if the user has `roles.view` |
+| `/admin/users/new` | `users.create` | `GET /roles`, `POST /users` |
+| `/admin/users/:id` | `users.view` | `GET /users/{id}`, plus the actions below |
+| `/admin/users/:id/edit` | `users.update` | `GET /users/{id}`, `PATCH /users/{id}` (changed fields only) |
+
+Actions on the account screen. Each one is shown only when the user has the permission, and each needs an explicit confirm:
+
+| Action | Permission | Endpoint | Notes |
+| --- | --- | --- | --- |
+| Change roles | `users.assign_roles` + `roles.view` | `PUT /users/{id}/roles` | `super_admin` is offered only to super admins |
+| Suspend / reactivate | `users.suspend` | `PATCH /users/{id}/status` | Optional reason, saved in the audit log. Suspending signs the user out everywhere |
+| Delete | `users.delete` | `DELETE /users/{id}` | Soft delete: the record stays for the audit trail |
+
+Rules (in `userRules.ts`, with unit tests):
+- Your own account: no role, status or delete actions. The screen explains why.
+- A `super_admin` account can only be changed by a super admin.
+- Edit sends only the changed fields. A blank password keeps the current one. A new password signs the user out on all devices.
+- Validation errors from the server (`422`) appear next to the right field. Server messages are English only for now (Q6).
+- The form warns before you leave with unsaved changes. Submit is disabled while saving.
+- Search and filters stay in page state, not in the URL.
+
+## Shared building blocks
+
+| Piece | Use it for |
+| --- | --- |
+| `src/api/client.ts` | Every backend call: envelope, token, typed errors |
+| `components/ApiErrorMessage.vue` | Translated error message plus request ID. Never shows response bodies |
+| `components/StatusBadge.vue` | Coloured status label. Pass translated text |
+| `components/PaginationControls.vue` | Previous / next for any list that returns `meta.pagination` |
+| `composables/useUnsavedChangesGuard.ts` | Warns before leaving a form with unsaved changes |
+| `i18n/format.ts` → `formatDateTime` | Dates in the user's language (`en-KE` / `sw-KE`) |
