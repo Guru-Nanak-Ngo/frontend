@@ -32,6 +32,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/pharmacy', labelKey: 'nav.pharmacy', descriptionKey: 'home.tiles.pharmacy', permission: 'prescriptions.dispense', inMenu: true },
   { to: '/billing', labelKey: 'nav.billing', descriptionKey: 'home.tiles.billing', permission: 'billing.view', inMenu: true },
   { to: '/admin/tags', labelKey: 'nav.tags', descriptionKey: 'home.tiles.tags', permission: 'tags.view', inMenu: true },
+  { to: '/admin/clinics', labelKey: 'nav.clinics', descriptionKey: 'home.tiles.clinics', permission: 'departments.manage', inMenu: true },
   { to: '/admin/settings', labelKey: 'nav.settings', descriptionKey: 'home.tiles.settings', permission: 'settings.view', inMenu: true },
   { to: '/account', labelKey: 'nav.account', descriptionKey: 'home.tiles.account', inMenu: false },
 ]

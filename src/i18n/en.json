@@ -26,7 +26,8 @@
     "doctor": "Doctor queue",
     "pharmacy": "Pharmacy",
     "billing": "Bills",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "clinics": "Clinics and doctors"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -50,7 +51,8 @@
       "doctor": "Your patients for today: triage priority, lab results ready, and consultations.",
       "pharmacy": "Prescriptions waiting at the counter: check the card, charge, dispense and print labels.",
       "billing": "Visit bills at the counter: M-Pesa, cash or waiver, and receipts.",
-      "checkout": "Scan the patient's card to see what's still open, take payment, check out and collect the card."
+      "checkout": "Scan the patient's card to see what's still open, take payment, check out and collect the card.",
+      "clinics": "Set up departments, doctors, working hours, leave, closures and appointment prices."
     }
   },
   "notFound": {
@@ -2058,6 +2060,153 @@
       "cardLinked": "Card {card} is linked to this visit.",
       "noCardPermission": "Ask reception to link a pass card.",
       "done": "Done"
+    }
+  },
+  "clinics": {
+    "heading": "Clinics and doctors",
+    "intro": "What patients can book: departments, doctors and their weekly hours, leave and extra clinics, hospital closures, and appointment prices.",
+    "back": "Back to clinics and doctors",
+    "tabs": {
+      "departments": "Departments",
+      "doctors": "Doctors",
+      "fees": "Appointment prices",
+      "closures": "Hospital closures"
+    },
+    "save": "Save",
+    "saved": "Saved.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "choose": "Choose…",
+    "status": "Status",
+    "actions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "minutes": "{n} min",
+    "days": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "departments": {
+      "add": "Add a department",
+      "added": "{name} added.",
+      "name": "Name",
+      "slug": "Short code (optional)",
+      "slugHint": "Lower-case letters, numbers, - and _. Made from the name if left empty. Can't be changed later.",
+      "slotMinutes": "Default slot length (minutes)",
+      "sortOrder": "Display order",
+      "description": "Description (shown to patients)",
+      "active": "Active",
+      "public": "Show on the public booking page",
+      "onlineBooking": "Online booking",
+      "doctors": "Doctors",
+      "empty": "No departments yet.",
+      "deleteConfirm": "Delete {name}?",
+      "deleted": "{name} deleted.",
+      "hasDoctors": "This department has doctors. Deactivate it instead."
+    },
+    "doctors": {
+      "add": "Add a doctor",
+      "addHint": "A doctor profile is linked to an existing staff account. Create the account first under Staff accounts if needed.",
+      "staffAccount": "Staff account",
+      "searchStaff": "Search by name or email",
+      "chosen": "{name} ({email})",
+      "clinic": "Clinic",
+      "allClinics": "All clinics",
+      "title": "Title",
+      "specialty": "Specialty",
+      "bio": "Short bio (shown to patients)",
+      "online": "Patients can book this doctor online",
+      "activeLabel": "Active (can be booked)",
+      "create": "Create profile",
+      "chooseUserAndClinic": "Choose a staff account and a clinic.",
+      "refused": "The profile couldn't be created.",
+      "empty": "No doctors here yet.",
+      "profile": "Profile"
+    },
+    "hours": {
+      "title": "Weekly hours",
+      "hint": "When this doctor can be booked each week. Removing hours doesn't cancel booked appointments.",
+      "off": "Not working",
+      "add": "Add hours",
+      "addTitle": "Add hours on {day}",
+      "editTitle": "Edit hours",
+      "day": "Day",
+      "start": "From",
+      "end": "To",
+      "slotMinutes": "Slot length (minutes)",
+      "defaultSlot": "clinic default",
+      "capacity": "Patients per slot",
+      "perSlot": "{n} per slot",
+      "from": "Starts on (optional)",
+      "until": "Ends on (optional)",
+      "effective": "{from} to {until}",
+      "paused": "Paused",
+      "activeLabel": "In use",
+      "deleteConfirm": "Remove these hours?",
+      "deleted": "Hours removed."
+    },
+    "exceptions": {
+      "title": "Leave and extra clinics",
+      "closuresTitle": "Hospital-wide closures",
+      "add": "Add leave or an extra clinic",
+      "addClosure": "Add a closure",
+      "noCancel": "Adding leave or a closure does not cancel booked appointments. Check that day's appointments and reschedule them.",
+      "type": "Type",
+      "types": {
+        "unavailable": "Not available",
+        "extra_hours": "Extra clinic"
+      },
+      "date": "Date",
+      "dateTo": "Until (optional, for a range)",
+      "allDay": "All day",
+      "reason": "Reason",
+      "reasonDoctor": "e.g. Annual leave",
+      "reasonHospital": "e.g. Jamhuri Day",
+      "added": "{n} day(s) added.",
+      "none": "Nothing coming up.",
+      "hospitalWide": "Whole hospital",
+      "deleteConfirm": "Remove the entry for {date}?"
+    },
+    "fees": {
+      "hint": "The most specific active price wins: doctor and visit type, then doctor, clinic and visit type, clinic, visit type, then the default fee in Settings. \"Any doctor\" bookings use clinic prices. Changing a price never changes appointments already booked.",
+      "add": "Add a price",
+      "added": "Price added.",
+      "updated": "Price updated. Existing appointments keep their original price.",
+      "deleted": "Price deleted.",
+      "label": "Name shown to patients",
+      "amount": "Price (KES)",
+      "doctor": "Doctor",
+      "visitType": "Visit type",
+      "visitTypes": {
+        "new": "New consultation",
+        "follow_up": "Follow-up",
+        "review": "Review / results"
+      },
+      "any": "Any",
+      "appliesTo": "Applies to",
+      "everyone": "All appointments",
+      "free": "Free",
+      "editNote": "The new price applies to new bookings only.",
+      "empty": "No prices set. The default fee in Settings applies.",
+      "deleteConfirm": "Delete the price \"{label}\"?"
+    },
+    "errors": {
+      "required": "Required.",
+      "tooLong": "Too long.",
+      "slug": "Use lower-case letters, numbers, - and _ only.",
+      "slotMinutes": "Between 5 and 240 minutes.",
+      "integer": "Enter a whole number.",
+      "time": "Enter a time like 08:00.",
+      "endAfterStart": "The end must be after the start.",
+      "capacity": "Between 1 and 50.",
+      "dateOrder": "This must be on or after the start date.",
+      "past": "Choose today or a later date.",
+      "amount": "Enter an amount from 0 to 1,000,000 (up to 2 decimals)."
     }
   }
 }

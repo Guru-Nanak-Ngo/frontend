@@ -26,7 +26,8 @@
     "doctor": "Foleni ya daktari",
     "pharmacy": "Duka la dawa",
     "billing": "Bili",
-    "checkout": "Kutoka"
+    "checkout": "Kutoka",
+    "clinics": "Kliniki na madaktari"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -50,7 +51,8 @@
       "doctor": "Wagonjwa wako wa leo: kipaumbele cha triage, majibu ya maabara, na mashauriano.",
       "pharmacy": "Maagizo ya dawa yanayosubiri: kagua kadi, toza, toa dawa na chapisha lebo.",
       "billing": "Bili za ziara kwenye kaunta: M-Pesa, pesa taslimu au msamaha, na risiti.",
-      "checkout": "Changanua kadi ya mgonjwa kuona kilichobaki wazi, pokea malipo, mtoe na ukusanye kadi."
+      "checkout": "Changanua kadi ya mgonjwa kuona kilichobaki wazi, pokea malipo, mtoe na ukusanye kadi.",
+      "clinics": "Weka idara, madaktari, saa za kazi, likizo, kufungwa na bei za miadi."
     }
   },
   "notFound": {
@@ -2058,6 +2060,153 @@
       "cardLinked": "Kadi {card} imeunganishwa na ziara hii.",
       "noCardPermission": "Waombe mapokezi waunganishe kadi.",
       "done": "Imekamilika"
+    }
+  },
+  "clinics": {
+    "heading": "Kliniki na madaktari",
+    "intro": "Kile ambacho wagonjwa wanaweza kuweka miadi: idara, madaktari na saa zao za kila wiki, likizo na kliniki za ziada, kufungwa kwa hospitali, na bei za miadi.",
+    "back": "Rudi kwenye kliniki na madaktari",
+    "tabs": {
+      "departments": "Idara",
+      "doctors": "Madaktari",
+      "fees": "Bei za miadi",
+      "closures": "Kufungwa kwa hospitali"
+    },
+    "save": "Hifadhi",
+    "saved": "Imehifadhiwa.",
+    "edit": "Hariri",
+    "delete": "Futa",
+    "choose": "Chagua…",
+    "status": "Hali",
+    "actions": "Vitendo",
+    "active": "Inatumika",
+    "inactive": "Haitumiki",
+    "minutes": "Dakika {n}",
+    "days": {
+      "0": "Jumapili",
+      "1": "Jumatatu",
+      "2": "Jumanne",
+      "3": "Jumatano",
+      "4": "Alhamisi",
+      "5": "Ijumaa",
+      "6": "Jumamosi"
+    },
+    "departments": {
+      "add": "Ongeza idara",
+      "added": "{name} imeongezwa.",
+      "name": "Jina",
+      "slug": "Msimbo mfupi (si lazima)",
+      "slugHint": "Herufi ndogo, nambari, - na _. Hutengenezwa kutoka kwa jina ukiacha tupu. Haiwezi kubadilishwa baadaye.",
+      "slotMinutes": "Urefu wa kawaida wa nafasi (dakika)",
+      "sortOrder": "Mpangilio",
+      "description": "Maelezo (yanaonyeshwa kwa wagonjwa)",
+      "active": "Inatumika",
+      "public": "Onyesha kwenye ukurasa wa umma wa kuweka miadi",
+      "onlineBooking": "Miadi mtandaoni",
+      "doctors": "Madaktari",
+      "empty": "Bado hakuna idara.",
+      "deleteConfirm": "Futa {name}?",
+      "deleted": "{name} imefutwa.",
+      "hasDoctors": "Idara hii ina madaktari. Iache isitumike badala yake."
+    },
+    "doctors": {
+      "add": "Ongeza daktari",
+      "addHint": "Wasifu wa daktari huunganishwa na akaunti ya mfanyakazi iliyopo. Unda akaunti kwanza chini ya Akaunti za wafanyakazi ikihitajika.",
+      "staffAccount": "Akaunti ya mfanyakazi",
+      "searchStaff": "Tafuta kwa jina au barua pepe",
+      "chosen": "{name} ({email})",
+      "clinic": "Kliniki",
+      "allClinics": "Kliniki zote",
+      "title": "Cheo",
+      "specialty": "Utaalamu",
+      "bio": "Wasifu mfupi (unaonyeshwa kwa wagonjwa)",
+      "online": "Wagonjwa wanaweza kumwekea daktari huyu miadi mtandaoni",
+      "activeLabel": "Inatumika (anaweza kuwekewa miadi)",
+      "create": "Unda wasifu",
+      "chooseUserAndClinic": "Chagua akaunti ya mfanyakazi na kliniki.",
+      "refused": "Wasifu haukuweza kuundwa.",
+      "empty": "Bado hakuna madaktari hapa.",
+      "profile": "Wasifu"
+    },
+    "hours": {
+      "title": "Saa za kila wiki",
+      "hint": "Daktari huyu anapoweza kuwekewa miadi kila wiki. Kuondoa saa hakughairi miadi iliyowekwa.",
+      "off": "Hafanyi kazi",
+      "add": "Ongeza saa",
+      "addTitle": "Ongeza saa siku ya {day}",
+      "editTitle": "Hariri saa",
+      "day": "Siku",
+      "start": "Kuanzia",
+      "end": "Hadi",
+      "slotMinutes": "Urefu wa nafasi (dakika)",
+      "defaultSlot": "kawaida ya kliniki",
+      "capacity": "Wagonjwa kwa kila nafasi",
+      "perSlot": "{n} kwa nafasi",
+      "from": "Inaanza (si lazima)",
+      "until": "Inaisha (si lazima)",
+      "effective": "{from} hadi {until}",
+      "paused": "Imesitishwa",
+      "activeLabel": "Inatumika",
+      "deleteConfirm": "Ondoa saa hizi?",
+      "deleted": "Saa zimeondolewa."
+    },
+    "exceptions": {
+      "title": "Likizo na kliniki za ziada",
+      "closuresTitle": "Kufungwa kwa hospitali nzima",
+      "add": "Ongeza likizo au kliniki ya ziada",
+      "addClosure": "Ongeza kufungwa",
+      "noCancel": "Kuongeza likizo au kufungwa hakughairi miadi iliyowekwa. Kagua miadi ya siku hiyo na uipange upya.",
+      "type": "Aina",
+      "types": {
+        "unavailable": "Hapatikani",
+        "extra_hours": "Kliniki ya ziada"
+      },
+      "date": "Tarehe",
+      "dateTo": "Hadi (si lazima, kwa kipindi)",
+      "allDay": "Siku nzima",
+      "reason": "Sababu",
+      "reasonDoctor": "kwa mfano Likizo ya mwaka",
+      "reasonHospital": "kwa mfano Siku ya Jamhuri",
+      "added": "Siku {n} zimeongezwa.",
+      "none": "Hakuna kinachokuja.",
+      "hospitalWide": "Hospitali nzima",
+      "deleteConfirm": "Ondoa kipengele cha {date}?"
+    },
+    "fees": {
+      "hint": "Bei mahususi zaidi inayotumika ndiyo inayoshinda: daktari na aina ya ziara, kisha daktari, kliniki na aina ya ziara, kliniki, aina ya ziara, kisha ada ya kawaida kwenye Mipangilio. Miadi ya \"daktari yeyote\" hutumia bei za kliniki. Kubadilisha bei hakubadilishi miadi iliyowekwa tayari.",
+      "add": "Ongeza bei",
+      "added": "Bei imeongezwa.",
+      "updated": "Bei imesasishwa. Miadi iliyopo inabaki na bei yake ya awali.",
+      "deleted": "Bei imefutwa.",
+      "label": "Jina linaloonyeshwa kwa wagonjwa",
+      "amount": "Bei (KES)",
+      "doctor": "Daktari",
+      "visitType": "Aina ya ziara",
+      "visitTypes": {
+        "new": "Mashauriano mapya",
+        "follow_up": "Ufuatiliaji",
+        "review": "Mapitio / majibu"
+      },
+      "any": "Yoyote",
+      "appliesTo": "Inahusu",
+      "everyone": "Miadi yote",
+      "free": "Bure",
+      "editNote": "Bei mpya inatumika kwa miadi mipya pekee.",
+      "empty": "Hakuna bei zilizowekwa. Ada ya kawaida kwenye Mipangilio inatumika.",
+      "deleteConfirm": "Futa bei \"{label}\"?"
+    },
+    "errors": {
+      "required": "Inahitajika.",
+      "tooLong": "Ndefu mno.",
+      "slug": "Tumia herufi ndogo, nambari, - na _ pekee.",
+      "slotMinutes": "Kati ya dakika 5 na 240.",
+      "integer": "Weka nambari kamili.",
+      "time": "Weka saa kama 08:00.",
+      "endAfterStart": "Mwisho lazima uwe baada ya mwanzo.",
+      "capacity": "Kati ya 1 na 50.",
+      "dateOrder": "Hii lazima iwe siku ya mwanzo au baadaye.",
+      "past": "Chagua leo au siku ya baadaye.",
+      "amount": "Weka kiasi kati ya 0 na 1,000,000 (hadi desimali 2)."
     }
   }
 }

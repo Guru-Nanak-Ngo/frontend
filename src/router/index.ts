@@ -231,6 +231,18 @@ const router = createRouter({
       meta: { permission: 'tags.view' },
     },
     {
+      path: '/admin/clinics',
+      name: 'admin-clinics',
+      component: () => import('@/features/admin-clinics/ClinicSetupView.vue'),
+      meta: { permission: 'departments.view' },
+    },
+    {
+      path: '/admin/clinics/doctors/:id',
+      name: 'admin-practitioner',
+      component: () => import('@/features/admin-clinics/PractitionerDetailView.vue'),
+      meta: { permission: 'departments.view' },
+    },
+    {
       path: '/admin/settings',
       name: 'admin-settings',
       component: () => import('@/features/admin-settings/SettingsView.vue'),
