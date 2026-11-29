@@ -1,6 +1,6 @@
 # Project Status (Front End)
 
-**As of:** 2026-11-29 · **Checked against:** backend `6f6e0e1`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `cba6544`
+**As of:** 2026-11-29 · **Checked against:** backend `6f6e0e1`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `053df15`
 
 A one-page summary for the team. Details live in [features.md](features.md) (screens), [api-contract.md](api-contract.md) (endpoints), [team-requests.md](team-requests.md) (what we need from others) and [deployment.md](deployment.md).
 

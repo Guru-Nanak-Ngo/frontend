@@ -1,7 +1,7 @@
 # Requests to Other Teams
 
 **From:** front end · **Updated:** 2026-11-29
-**Checked against:** backend `6f6e0e1`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `cba6544`
+**Checked against:** backend `6f6e0e1`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `053df15`
 
 **Summary for everyone:** [status.md](status.md). **Update 2026-11-29:** the backend shipped patients, departments and schedules, appointments (with `allowed_actions` and queue numbers), payments (M-Pesa, cash, waive) and settings. Thank you. The front end is now building screens on them (see [api-contract.md](api-contract.md)). Remaining requests are below.
 
@@ -46,16 +46,18 @@ In priority order. Items 1–4 unblock the headline feature.
 
 | # | Request | Why | Details | Status |
 | --- | --- | --- | --- | --- |
-| V1 | **Agree one patients and appointments contract with the backend** (with B1). Align appointment statuses with the visit statuses in CLAUDE.md, or document how they map | Web, mobile and voice must read and write the same patient record | Q11 | Open |
+| V1 | **Agree one patients and appointments contract with the backend** (with B1). Align appointment statuses with the visit statuses in CLAUDE.md, or document how they map | Web, mobile and voice must read and write the same patient record | Q11 | **Done** (voice-agent `a49399f`): Vinita uses the real `/patients`, `/availability` and `/appointments` endpoints |
 | V2 | **Keep a keyword-based emergency check as a backup** to the Gemini triage | Since `9fff411` the keyword list is gone. If the Gemini check times out or fails, the call carries on with **no** emergency check | voice-agent `src/voice_agent/safety/triage.py` | Open |
-| V3 | **`voice_agent` service role:** confirm it with the backend (B6) | The web app already treats it like `patient`: it can never sign in | Q12 | Open |
+| V3 | **`voice_agent` service role:** confirm it with the backend (B6) | The web app already treats it like `patient`: it can never sign in | Q12 | **Done:** the backend built `ai_agent` instead (`6f6e0e1`); the web app blocks both from signing in |
 | V4 | **Live console privacy:** the new console (`889c910`, `54c3cf5`) shows patient speech and transcripts in a browser, protected only by the agent API key. Keep `CONSOLE_ENABLED=false` on production, or restrict it to the hospital network or VPN, and record who can open it | Patient speech is health data (Kenya Data Protection Act, T1) | voice-agent README → Console | Open |
+| V5 | **Where the token lives:** your `backend-requirements.md` says "Settings → AI agent". In the web app it is **Settings → Appointments → AI phone booking agent: access token** (generate with expiry, rotate, revoke; shown once). Put it in the agent's `.env` as `BACKEND_TOKEN` | So ops can find it | [features.md](features.md) → Settings | Open (docs only) |
+| V6 | **Discharge follow-ups send patient data to Pingram** (email and SMS, `ddda3ea`), another outside processor. Include it in the T1 sign-off. SMS to Kenya fails on Pingram (`21612`), so a Kenyan SMS provider is needed; prefer one that keeps data in Kenya | CLAUDE.md rule 4 (closed network) and the Data Protection Act | T1 · voice-agent `docs/followups.md` | Open |
 
 ## Whole team / project leads
 
 | # | Decision | Why | Details | Status |
 | --- | --- | --- | --- | --- |
-| T1 | **Outside processors and the closed network.** Call audio goes to ElevenLabs and transcripts go to Google Gemini; since backend `5f3d413` consultation audio also goes to **Azure Speech** and transcripts to **Claude** for drafted notes. All are outside Kenya. Does the closed-network rule cover the whole system? Who signs off under the Data Protection Act 2019 (consent, cross-border transfer, ODPC)? | CLAUDE.md rule 4 and patient privacy | Q13 | Open |
+| T1 | **Outside processors and the closed network.** Call audio goes to ElevenLabs, transcripts go to Google Gemini, and discharge follow-up emails and SMS go through **Pingram** (V6); since backend `5f3d413` consultation audio also goes to **Azure Speech** and transcripts to **Claude** for drafted notes. All are outside Kenya. Does the closed-network rule cover the whole system? Who signs off under the Data Protection Act 2019 (consent, cross-border transfer, ODPC)? | CLAUDE.md rule 4 and patient privacy | Q13 | Open |
 | T2 | **Production setup:** the public hosted API, or the hospital's closed network with a reverse proxy? | Decides `VITE_API_BASE_URL`, CORS and how the system is hosted | Q4 · [deployment.md](deployment.md) | Open |
 | T3 | **Approve the brand:** the hospital logo and colours taken from gurunanakhospital.co.ke | CLAUDE.md treats brand as a placeholder until confirmed | [features.md](features.md) → Branding | Open |
 | T4 | **Kiswahili review** of UI text, especially role names and clinical status labels (`src/i18n/sw.json`) | Written by the front end, not by a native clinical speaker | `src/i18n/sw.json` | Open |

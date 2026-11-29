@@ -309,6 +309,7 @@ Rules (in `userRules.ts`, with unit tests):
 - **AI notes:** master switch, Anthropic key, Claude model, Azure Speech key and region, default language (all from the backend schema; keys are secrets). A warning says that switching it on sends consultation audio to Azure and transcripts to Anthropic, outside the hospital network, and needs privacy sign-off first (T1). **Test Claude connection** and **Test Azure Speech connection** check the saved keys through our backend (save first). Results are shown in our own words by status: 422 = key rejected or not set, 503 = server can't reach the service, other = try again. The front end never calls Anthropic or Azure itself.
 - **Read-only** when `can_update` is false: inputs disabled, no save bar, a lock on the tab.
 - Every save is audited by the backend (`settings_changed`, secrets redacted).
+- Bookings and new patients from the AI phone agent show as **"AI phone agent"** in *Booked via* and *Registered via* (`channel`/`source` `ai_agent`), and the patient list can filter by it.
 - Accountants can view the billing group through the API but have no `settings.view`, so the screen is admin-only for now.
 
 ## Audit log (`src/features/admin-audit-logs/`)

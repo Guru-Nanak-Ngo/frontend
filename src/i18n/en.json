@@ -574,7 +574,8 @@
       "staff": "Staff (front office)",
       "walk_in": "Walk-in",
       "public": "Online booking",
-      "patient_app": "Patient app"
+      "patient_app": "Patient app",
+      "ai_agent": "AI phone agent"
     },
     "sections": {
       "identity": "Identity",
@@ -721,7 +722,8 @@
       "staff": "Front office",
       "walk_in": "Walk-in",
       "public_web": "Online booking",
-      "patient_app": "Patient app"
+      "patient_app": "Patient app",
+      "ai_agent": "AI phone agent"
     },
     "payment": {
       "not_required": "Not required",
