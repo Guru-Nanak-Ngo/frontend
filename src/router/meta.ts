@@ -10,6 +10,8 @@ declare module 'vue-router' {
     public?: boolean
     /** Backend permission needed to open the screen (docs/roles.md). */
     permission?: string
+    /** 'patient' renders the public patient site shell instead of the staff header. */
+    layout?: 'staff' | 'patient'
   }
 }
 

@@ -405,7 +405,7 @@
       "administration": "Management and administration"
     },
     "signIn": "Sign in",
-    "patients": "Patients: please use the Guru Nanak Hospital mobile app.",
+    "patients": "Patients: book online, or use the Guru Nanak Hospital mobile app.",
     "staffOnly": "For authorised hospital staff only. Sign-ins and changes are recorded in the audit log.",
     "signInWithoutRole": "Sign in without choosing a role",
     "chooseHint": "Pick the role you are working in today. You'll sign in with your own staff account.",
@@ -427,7 +427,8 @@
           "text": "Switch language at any time from the top bar."
         }
       }
-    }
+    },
+    "bookOnline": "Book an appointment online"
   },
   "roleInfo": {
     "receptionist": "Registration, SHA lookup, appointments and the queue.",
@@ -1352,6 +1353,172 @@
       "tooMany": "Choose at most {max} tests.",
       "refused": "The lab order was not accepted.",
       "notesPlaceholder": "e.g. Fever 3 days, rule out malaria"
+    }
+  },
+  "publicBooking": {
+    "shell": {
+      "subtitle": "Patient appointments",
+      "nav": "Patient menu",
+      "book": "Book an appointment",
+      "manage": "Manage my booking",
+      "call": "Need help? Call {phone}",
+      "email": "Email: {email}",
+      "staff": "Staff sign-in",
+      "emergency": "In an emergency, do not book online: go to the nearest emergency department or call emergency services."
+    },
+    "closed": {
+      "heading": "Online booking is unavailable",
+      "call": "Please call {phone} to book an appointment.",
+      "callHospital": "Please call the hospital to book an appointment."
+    },
+    "steps": {
+      "label": "Booking steps",
+      "stepOf": "Step {n} of {total}",
+      "clinic": "Clinic",
+      "time": "Date and time",
+      "details": "Your details",
+      "review": "Confirm"
+    },
+    "book": {
+      "heading": "Book an appointment",
+      "intro": "Choose a clinic and a time, then tell us who the appointment is for. You don't need an account.",
+      "next": "Continue",
+      "back": "Back",
+      "submit": "Book appointment",
+      "submitting": "Booking…",
+      "loading": "Loading clinics…"
+    },
+    "clinic": {
+      "department": "Clinic",
+      "choose": "Choose a clinic",
+      "none": "No clinics are taking online bookings right now. Please call the hospital.",
+      "doctor": "Doctor",
+      "anyDoctor": "Any available doctor",
+      "loadingDoctors": "Loading doctors…",
+      "visitType": "Type of visit"
+    },
+    "time": {
+      "heading": "Choose a date and time",
+      "taken": "That time is no longer available. Please choose another time.",
+      "fee": "Consultation fee: {amount}",
+      "free": "There is no fee to book this appointment online.",
+      "selected": "Selected: {when}"
+    },
+    "details": {
+      "heading": "Who is the appointment for?",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "otherNames": "Other names (optional)",
+      "gender": "Sex (optional)",
+      "genderChoose": "Prefer not to say",
+      "genders": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      },
+      "dob": "Date of birth",
+      "dobHint": "Helps us find your existing hospital record.",
+      "phone": "Mobile number",
+      "phoneHint": "For example 0712345678. If there is a fee, the M-Pesa prompt goes to this number.",
+      "email": "Email (optional)",
+      "emailHint": "We'll email you updates about this booking.",
+      "reason": "Reason for visit (optional)",
+      "reasonHint": "A short note for the clinic, for example \"tooth pain for two days\".",
+      "consent": "I agree that Guru Nanak Hospital may use these details to manage my appointment and contact me about it.",
+      "honeypot": "Leave this field empty"
+    },
+    "review": {
+      "heading": "Check your booking",
+      "patient": "Patient",
+      "when": "Date and time",
+      "clinic": "Clinic",
+      "doctor": "Doctor",
+      "visitType": "Type of visit",
+      "fee": "Fee",
+      "phone": "Mobile number",
+      "approvalNote": "The hospital will confirm your request. We'll show the status when you look up your booking.",
+      "paymentNote": "After you book, you'll receive an M-Pesa prompt on your phone to pay and secure your slot."
+    },
+    "confirmation": {
+      "heading": "Booking received",
+      "referenceLabel": "Your booking reference",
+      "keep": "Write down this reference. You need it and your mobile number to view, change or cancel this booking.",
+      "manage": "View or change this booking",
+      "another": "Book another appointment"
+    },
+    "summary": {
+      "reference": "Reference",
+      "status": "Status",
+      "rejectionReason": "Reason: {reason}",
+      "cancellationReason": "Cancellation reason: {reason}"
+    },
+    "status": {
+      "pending_payment": "Complete the M-Pesa payment to secure your slot.",
+      "pending": "Request received. We'll confirm shortly.",
+      "approved": "Confirmed. Please arrive 15 minutes early.",
+      "checked_in": "You're checked in.",
+      "in_progress": "Your appointment is in progress.",
+      "completed": "This appointment is complete.",
+      "cancelled": "This appointment was cancelled.",
+      "rejected": "We couldn't confirm this request.",
+      "no_show": "This appointment was missed.",
+      "expired": "This reservation expired because payment was not received."
+    },
+    "manage": {
+      "heading": "Manage my booking",
+      "intro": "Enter your booking reference and the mobile number you booked with.",
+      "reference": "Booking reference",
+      "referenceHint": "For example APT-7K3QX9",
+      "phone": "Mobile number",
+      "find": "Find my booking",
+      "finding": "Searching…",
+      "notFound": "We could not find a booking with those details. Check the reference and mobile number.",
+      "expired": "For your security, this page timed out. Please look up your booking again.",
+      "another": "Look up another booking",
+      "refresh": "Refresh",
+      "cancel": "Cancel appointment",
+      "cancelConfirm": "Cancel this appointment? The time slot will be given to someone else.",
+      "cancelReason": "Reason (optional)",
+      "cancelYes": "Yes, cancel it",
+      "cancelNo": "Keep my appointment",
+      "cancelling": "Cancelling…",
+      "cancelled": "Your appointment has been cancelled.",
+      "reschedule": "Change date or time",
+      "rescheduleHeading": "Choose a new time",
+      "rescheduleSave": "Confirm new time",
+      "rescheduleSaving": "Saving…",
+      "rescheduleCancel": "Keep the current time",
+      "rescheduled": "Your appointment has been moved to the new time.",
+      "rescheduleUnavailable": "Online rescheduling isn't available for this clinic. Please call the hospital to change your appointment."
+    },
+    "payment": {
+      "heading": "Pay with M-Pesa",
+      "prompt": "Check your phone and enter your M-Pesa PIN to pay {amount}.",
+      "countdown": "Time left to pay: {time}",
+      "checking": "Waiting for the payment…",
+      "paid": "Payment received. M-Pesa receipt {receipt}.",
+      "paidNoReceipt": "Payment received.",
+      "failed": "The payment was not completed.",
+      "retry": "Send the M-Pesa prompt again",
+      "otherPhone": "Pay from another Safaricom number (optional)",
+      "sending": "Sending…",
+      "sent": "A new M-Pesa prompt has been sent.",
+      "expired": "The time to pay has run out and the slot was released.",
+      "bookAgain": "Book again"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "This is too long.",
+      "date": "Enter a valid date.",
+      "dobFuture": "Date of birth can't be in the future.",
+      "phone": "Enter a Kenyan mobile number, for example 0712345678.",
+      "email": "Enter a valid email address.",
+      "consent": "Please tick the box to agree before booking.",
+      "department": "Please choose a clinic.",
+      "slot": "Please choose a time.",
+      "fix": "Please correct the highlighted fields.",
+      "rateLimited": "Too many attempts from this network. Please wait a minute and try again.",
+      "closed": "Online booking is currently unavailable. Please call the hospital."
     }
   }
 }

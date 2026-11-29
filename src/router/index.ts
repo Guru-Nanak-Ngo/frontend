@@ -17,6 +17,19 @@ const router = createRouter({
       component: () => import('@/features/auth/LoginView.vue'),
       meta: { public: true },
     },
+    // Public patient site (no sign-in). No reference, phone or token ever goes in these URLs.
+    {
+      path: '/book',
+      name: 'public-book',
+      component: () => import('@/features/public-booking/BookView.vue'),
+      meta: { public: true, layout: 'patient' },
+    },
+    {
+      path: '/my-booking',
+      name: 'public-manage',
+      component: () => import('@/features/public-booking/ManageBookingView.vue'),
+      meta: { public: true, layout: 'patient' },
+    },
     {
       path: '/',
       name: 'home',
