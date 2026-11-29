@@ -90,6 +90,32 @@ describe('PatientFormView (register)', () => {
     expect(wrapper.find('.api-error').exists()).toBe(false)
   })
 
+  it('opens the new record straight away for staff who cannot link cards', async () => {
+    vi.mocked(api.createPatient).mockResolvedValue(demo)
+    const r = router()
+    await r.push('/patients/new')
+    const wrapper = mount(PatientFormView, { global: { plugins: [r] } })
+    await flushPromises()
+    await fillAndSubmit(wrapper)
+    expect(r.currentRoute.value.fullPath).toBe('/patients/01patient')
+  })
+
+  it('front office is offered a pass card before opening the new record', async () => {
+    useAuthStore().permissions = ['patients.view', 'patients.create', 'tags.assign', 'tags.scan', 'visits.open']
+    vi.mocked(api.createPatient).mockResolvedValue(demo)
+    const r = router()
+    await r.push('/patients/new')
+    const wrapper = mount(PatientFormView, { global: { plugins: [r] } })
+    await flushPromises()
+    await fillAndSubmit(wrapper)
+    expect(r.currentRoute.value.fullPath).toBe('/patients/new')
+    expect(wrapper.text()).toContain('Registered. Patient number GNH-000123.')
+    expect(wrapper.find('#link-value').exists()).toBe(true)
+    await wrapper.findAll('button').find((b) => b.text() === 'Skip for now')!.trigger('click')
+    await flushPromises()
+    expect(r.currentRoute.value.fullPath).toBe('/patients/01patient')
+  })
+
   it('validates before sending and warns when the date of birth is missing', async () => {
     const wrapper = mount(PatientFormView, { global: { plugins: [router()] } })
     await flushPromises()

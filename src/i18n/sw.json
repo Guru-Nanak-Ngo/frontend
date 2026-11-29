@@ -575,7 +575,8 @@
       "staff": "Wafanyakazi (mapokezi)",
       "walk_in": "Aliyefika bila miadi",
       "public": "Uhifadhi mtandaoni",
-      "patient_app": "Programu ya mgonjwa"
+      "patient_app": "Programu ya mgonjwa",
+      "ai_agent": "Wakala wa simu wa AI"
     },
     "sections": {
       "identity": "Utambulisho",
@@ -722,7 +723,8 @@
       "staff": "Mapokezi",
       "walk_in": "Aliyefika bila miadi",
       "public_web": "Uhifadhi mtandaoni",
-      "patient_app": "Programu ya mgonjwa"
+      "patient_app": "Programu ya mgonjwa",
+      "ai_agent": "Wakala wa simu wa AI"
     },
     "payment": {
       "not_required": "Haihitajiki",
@@ -973,6 +975,16 @@
     "discharge": {
       "collect": "Ziara ilifungwa {time}. Kadi haijaunganishwa tena: ichukue kutoka kwa mgonjwa.",
       "noVisit": "Hakuna ziara iliyo wazi. Kadi inaweza kuunganishwa baada ya kumpokea mgonjwa."
+    },
+    "atRegistration": {
+      "registered": "Amesajiliwa. Nambari ya mgonjwa {number}.",
+      "title": "Mpe mgonjwa kadi",
+      "hint": "Changanua kadi ambayo haijatumika ili kuiunganisha na mgonjwa huyu. Ziara hufunguliwa ikiwa mgonjwa hana; kuingia kwa miadi hutumia ziara hiyo hiyo.",
+      "hintNoOpen": "Changanua kadi ambayo haijatumika ili kuiunganisha na ziara iliyo wazi ya mgonjwa.",
+      "skip": "Ruka kwa sasa",
+      "toAppointment": "Endelea kwenye miadi",
+      "toRecord": "Fungua rekodi ya mgonjwa",
+      "linked": "Kadi {code} imeunganishwa na ziara ya mgonjwa huyu."
     }
   },
   "settings": {
@@ -1032,6 +1044,41 @@
       "unreachable": "Seva haikuweza kufikia huduma. Angalia muunganisho wa intaneti wa seva.",
       "failed": "Jaribio limeshindikana. Jaribu tena baada ya dakika moja.",
       "privacy": "Maelezo ya AI yakiwashwa, sauti ya mashauriano hutumwa kwa Azure Speech na maandishi kwa Anthropic (Claude), nje ya mtandao wa hospitali. Washa hili tu baada ya idhini ya faragha ya hospitali (ombi la timu T1)."
+    },
+    "agent": {
+      "title": "Wakala wa simu wa AI wa kuweka miadi: tokeni ya kuingia",
+      "intro": "Wakala wa simu wa AI huweka, hubadilisha na kughairi miadi kupitia API ya hospitali kwa tokeni hii. Hawezi kufanya kitu kingine.",
+      "state": "Tokeni",
+      "none": "Hakuna tokeni",
+      "active": "Inatumika",
+      "expired": "Imeisha muda",
+      "created": "Iliundwa",
+      "lastUsed": "Ilitumika mwisho",
+      "neverUsed": "Haijawahi kutumika",
+      "expires": "Inaisha",
+      "noExpiry": "Haiishi muda",
+      "account": "Akaunti ya huduma",
+      "suspended": "Imesimamishwa",
+      "generate": "Unda tokeni",
+      "rotate": "Badilisha tokeni",
+      "revoke": "Futa tokeni",
+      "generateTitle": "Unda tokeni ya wakala wa simu wa AI",
+      "rotateWarning": "Badilisha tokeni? Tokeni ya zamani itaacha kufanya kazi mara moja, hivyo wakala wa simu atakatika hadi mipangilio yake isasishwe kwa tokeni mpya.",
+      "rotateConfirm": "Ndiyo, badilisha sasa",
+      "revokeWarning": "Futa tokeni? Wakala wa simu hataweza kuweka miadi hadi tokeni mpya iundwe.",
+      "revokeConfirm": "Ndiyo, futa",
+      "revoked": "Tokeni imefutwa. Wakala wa simu hawezi tena kuweka miadi.",
+      "expiry": "Muda wa kuisha",
+      "expiresAfter": "Inaisha baada ya",
+      "days": "Siku (1–730)",
+      "never": "Haiishi muda (ibadilishe mara kwa mara)",
+      "daysRange": "Chagua kati ya siku 1 na {max}.",
+      "copyNow": "Nakili tokeni hii sasa. Haitaonyeshwa tena.",
+      "token": "Tokeni ya kuingia",
+      "copy": "Nakili",
+      "copied": "Imenakiliwa",
+      "usage": "Iweke kwenye faili ya .env ya wakala (kamwe si kwenye msimbo au gumzo):",
+      "done": "Nimeinakili"
     }
   },
   "triage": {

@@ -157,12 +157,14 @@ Front office creates blank cards, prints them, and links one to the patient's vi
 - Print at **100% scale ("Actual size") with headers and footers off**. The app header and buttons are hidden when printing.
 - The cards ticked in the inventory are passed to the print page in memory (Pinia), never in the URL.
 
-**Attaching a card when the patient arrives**
+**Attaching a card when the patient arrives or registers**
+- **At registration:** after **Complete registration** (provisional patient) or **New patient**, front office (`tags.assign`) gets a **Give the patient a pass card** step before moving on. Scanning an unused card links it. With `visits.open` an outpatient visit is opened if the patient has none (`open_visit: true`), and a later appointment check-in **reuses that visit** (the backend keeps one active visit per patient). **Skip for now** goes on without a card. Staff without `tags.assign` go straight to the record or appointment, as before.
 - **Reception board:** after **Check in**, a **Link card** dialog opens for that patient (staff with `tags.assign`). Scan or type the card; it is paired with the visit check-in just opened. **Skip for now** closes it; the card can be linked later from the patient record.
-- **Walk-ins with no appointment:** on the patient record, **Open visit and link card** (`tags.assign` + `visits.open`) opens an outpatient visit and links the card in one step (`POST /tags/pair` with `open_visit: true`).
+- **Walk-ins with no appointment** (or a skipped card): on the patient record, **Open visit and link card** (`tags.assign` + `visits.open`) opens an outpatient visit and links the card in one step (`POST /tags/pair` with `open_visit: true`).
 - The checks from **Link card** above still apply: only an unused card can be linked.
+- **Admission (inpatient):** the backend has no admission API yet (B21), so cards are linked at registration, arrival or check-in. An admitted patient keeps the card from their visit.
 
-**Checked live** (local backend, as the receptionist, 2026-11-29): generated 6 cards, printed them on one A4 page, decoded a printed QR with the camera library (`GNH-TAG-000201`, same as its caption), opened a walk-in visit with a card (Active, `V-000025`), marked a card lost and scanned it (lost, red alert). The check-in dialog is covered by tests only: the backend offers check-in only on the appointment's day and there were no slots left that night.
+**Checked live** (local backend, as the receptionist, 2026-11-29): registered a new patient (`GNH-000205`) and linked card `GNH-TAG-000203` in the same flow (visit `V-000026` opened); generated 6 cards, printed them on one A4 page, decoded a printed QR with the camera library (`GNH-TAG-000201`, same as its caption), opened a walk-in visit with a card (Active, `V-000025`), marked a card lost and scanned it (lost, red alert). The check-in dialog is covered by tests only: the backend offers check-in only on the appointment's day and there were no slots left that night.
 
 ## Registration (`src/features/registration/`)
 
@@ -313,11 +315,19 @@ Rules (in `userRules.ts`, with unit tests):
 - **Forms are drawn from the backend's schema** (`bool`, `int`, `decimal`, `enum`, `string`, `email`, `url`, `text`, with min/max and options), so new backend settings appear without front-end changes. Field labels and option text come from the backend in English (Q6).
 - **Saves only the changed fields** (`PUT` is partial). It shows how many changes are unsaved, warns before leaving or switching tab, checks number ranges before sending, shows server 422 errors per field, and says "No changes to save" when nothing changed.
 - **Secrets** (M-Pesa key, secret, passkey) are never shown or pre-filled. A saved one shows as "Saved (••••7890). Leave blank to keep". Typing replaces it, and **Clear the saved value** sends `null`.
+- **Appointments → AI phone booking agent: access token** (`settings.update`; backend `6f6e0e1`):
+  - shows the status: no token, active or expired, created, last used, expiry, and the service account (`ai-agent@gurunanak.system`, flagged if suspended);
+  - **Generate token**, with an expiry of 1–730 days (default 365) or never;
+  - **Rotate** needs a confirm, because the old token stops working at once and the agent disconnects until its `.env` is updated;
+  - **Revoke** also needs a confirm.
+
+  The new token is shown **once**, with **Copy** (or select-all where the browser has no clipboard, as on plain http) and the `.env` lines for the agent. It's kept only in the panel's memory and cleared on "I have copied it" or when leaving: never stored, logged or put in a URL. The panel sits below the save bar, outside the settings form. The token gives the agent only booking permissions (role `ai_agent`, see [roles.md](roles.md)).
 - **M-Pesa:** shows the callback URL. **Test connection** checks the saved credentials with Safaricom (save first). **Rotate callback URL** needs a confirm step, because the old URL stops working immediately.
 - **Laboratory:** "Require scanning the patient wristband before collecting samples" (backend `600859a`). Off by default. The lab screens that use it are not built yet.
 - **AI notes:** master switch, Anthropic key, Claude model, Azure Speech key and region, default language (all from the backend schema; keys are secrets). A warning says that switching it on sends consultation audio to Azure and transcripts to Anthropic, outside the hospital network, and needs privacy sign-off first (T1). **Test Claude connection** and **Test Azure Speech connection** check the saved keys through our backend (save first). Results are shown in our own words by status: 422 = key rejected or not set, 503 = server can't reach the service, other = try again. The front end never calls Anthropic or Azure itself.
 - **Read-only** when `can_update` is false: inputs disabled, no save bar, a lock on the tab.
 - Every save is audited by the backend (`settings_changed`, secrets redacted).
+- Bookings and new patients from the AI phone agent show as **"AI phone agent"** in *Booked via* and *Registered via* (`channel`/`source` `ai_agent`), and the patient list can filter by it.
 - Accountants can view the billing group through the API but have no `settings.view`, so the screen is admin-only for now.
 
 ## Audit log (`src/features/admin-audit-logs/`)

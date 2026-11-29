@@ -11,6 +11,10 @@ vi.mock('@/api/patients', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/api/patients')>()),
   getPatient: vi.fn<typeof import('@/api/patients').getPatient>(),
 }))
+vi.mock('@/api/tags', () => ({
+  scanTag: vi.fn<typeof import('@/api/tags').scanTag>(),
+  pairTag: vi.fn<typeof import('@/api/tags').pairTag>(),
+}))
 vi.mock('@/api/registration', () => ({
   searchMatches: vi.fn<typeof import('@/api/registration').searchMatches>(),
   shaConsent: vi.fn<typeof import('@/api/registration').shaConsent>(),
@@ -21,6 +25,7 @@ vi.mock('@/api/registration', () => ({
 
 const patientsApi = await import('@/api/patients')
 const api = await import('@/api/registration')
+const tagsApi = await import('@/api/tags')
 
 // Fictional records only.
 function patient(overrides: Partial<Patient> = {}): Patient {
@@ -174,6 +179,63 @@ describe('RegisterPatientView', () => {
     await wrapper.find('form').trigger('submit')
     await flushPromises()
     expect(vi.mocked(api.registerPatient).mock.calls[0]?.[1]).toMatchObject({ method: 'sha', sha_request_id: '01req' })
+    expect(router.currentRoute.value.fullPath).toBe('/patients/01prov')
+  })
+
+  it('front office can link a pass card straight after registering (opening a visit)', async () => {
+    useAuthStore().permissions = ['patients.view', 'patients.register', 'tags.assign', 'tags.scan', 'visits.open']
+    vi.mocked(tagsApi.scanTag).mockResolvedValue({ tag: { id: '01card', code: 'GNH-TAG-000300', status: 'available', has_rfid: false }, patient: null, visit: null, appointments_today: [], alerts: [] })
+    vi.mocked(tagsApi.pairTag).mockResolvedValue({ id: '01card', code: 'GNH-TAG-000300', status: 'assigned', has_rfid: false })
+    vi.mocked(api.shaConsent).mockResolvedValue({ request_id: '01req', masked_phone: '2547•••••791', expires_at: '2026-11-30T08:05:00+03:00' })
+    vi.mocked(api.shaVerify).mockResolvedValue({
+      request_id: '01req',
+      valid_until: '2026-11-30T08:32:00+03:00',
+      member: {
+        cr_number: 'CR0000000001',
+        first_name: 'Demo',
+        middle_name: null,
+        last_name: 'Patient',
+        gender: 'female',
+        date_of_birth: '1990-04-12',
+        phone: '254712000001',
+        identification: { type: 'national_id', number: '12345678' },
+        county: 'Nairobi',
+        sub_county: null,
+        membership: { status: 'active', scheme: 'SHIF', member_type: 'principal', registered_on: null },
+      },
+    })
+    vi.mocked(api.registerPatient).mockResolvedValue(patient({ registration_status: 'registered' }))
+    const { wrapper, router } = await render()
+    await button(wrapper, 'Continue').trigger('click')
+    await wrapper.find('#sha-number').setValue('12345678')
+    await wrapper.find('form.grid').trigger('submit')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Code sent to 2547•••••791')
+    await wrapper.find('#sha-otp').setValue('123456')
+    await wrapper.find('form.grid').trigger('submit')
+    await flushPromises()
+    expect(wrapper.find('.sha-card').text()).toContain('CR0000000001')
+
+    await button(wrapper, 'Details confirmed').trigger('click')
+    expect(wrapper.text()).toContain('Verified with SHA')
+    await wrapper.find('#kyc-kin-name').setValue('Demo Relative')
+    await wrapper.find('#kyc-kin-phone').setValue('0722 000 002')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    // Stays on the page and offers the card first.
+    expect(router.currentRoute.value.name).toBe('patient-register')
+    expect(wrapper.text()).toContain('Give the patient a pass card')
+    const input = wrapper.find('#link-value')
+    await input.setValue('GNH-TAG-000300')
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    const confirm = wrapper.findAll('button').find((b) => b.text().startsWith('Link'))
+    if (confirm) await confirm.trigger('click')
+    await flushPromises()
+    expect(tagsApi.pairTag).toHaveBeenCalledWith({ value: 'GNH-TAG-000300', patient_id: '01prov', open_visit: true })
+    expect(wrapper.text()).toContain("Card GNH-TAG-000300 is linked to this patient's visit.")
+    await button(wrapper, 'Open the patient record').trigger('click')
+    await flushPromises()
     expect(router.currentRoute.value.fullPath).toBe('/patients/01prov')
   })
 

@@ -11,7 +11,7 @@ import { request, requestData, type ApiResult } from './client'
 export const GENDERS = ['male', 'female', 'other'] as const
 export type Gender = (typeof GENDERS)[number]
 
-export const PATIENT_SOURCES = ['staff', 'walk_in', 'public', 'patient_app'] as const
+export const PATIENT_SOURCES = ['staff', 'walk_in', 'public', 'patient_app', 'ai_agent'] as const
 export type PatientSource = (typeof PATIENT_SOURCES)[number]
 
 /** Sources staff may choose when registering. */
