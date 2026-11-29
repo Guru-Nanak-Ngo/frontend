@@ -7,6 +7,7 @@ import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
 import PatientCardSection from '@/components/PatientCardSection.vue'
 import PatientLabSection from '@/features/lab/PatientLabSection.vue'
+import AdmitPatientPanel from '@/features/visits/AdmitPatientPanel.vue'
 import type { CardState } from '@/domain/cards'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { formatKenyanPhone } from '@/domain/phone'
@@ -17,6 +18,8 @@ import { useAuthStore } from '@/stores/auth'
 const props = defineProps<{ id: string }>()
 
 const auth = useAuthStore()
+const admitting = ref(false)
+const cardSection = ref<InstanceType<typeof PatientCardSection> | null>(null)
 const router = useRouter()
 
 const patient = ref<Patient | null>(null)
@@ -204,9 +207,21 @@ async function confirmArchive(): Promise<void> {
 
       <PatientCardSection
         v-if="auth.can('visits.view')"
+        ref="cardSection"
         :patient-id="patient.id"
         :patient-name="patient.full_name"
         @card="card = $event"
+      />
+
+      <div v-if="auth.can('visits.open') && !admitting" class="admit-open">
+        <button type="button" class="secondary" @click="admitting = true">{{ t('visits.admit.button') }}</button>
+      </div>
+      <AdmitPatientPanel
+        v-if="admitting"
+        :patient-id="patient.id"
+        :patient-name="patient.full_name"
+        @admitted="cardSection?.reload()"
+        @close="admitting = false; cardSection?.reload()"
       />
 
       <PatientLabSection v-if="auth.can('lab_orders.view')" :patient-id="patient.id" />

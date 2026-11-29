@@ -2034,5 +2034,28 @@
       "unpaid": "Ziara hii ina bili ambayo haijalipwa ya {amount}. Pokea malipo, kisha mtoe.",
       "refused": "Kutoka kumekataliwa. Huenda ziara imeshafungwa."
     }
+  },
+  "visits": {
+    "admit": {
+      "button": "Laza au fungua ziara ya dharura",
+      "title": "Laza mgonjwa",
+      "type": "Aina ya ziara",
+      "department": "Idara",
+      "doctor": "Daktari",
+      "none": "Haijawekwa",
+      "location": "Mahali (si lazima)",
+      "locationRequired": "Wodi na kitanda",
+      "locationPlaceholder": "kwa mfano Wodi 3, Kitanda 12",
+      "locationError": "Weka wodi na kitanda kwa mgonjwa anayelazwa.",
+      "notes": "Maelezo (si lazima)",
+      "open": "Fungua ziara",
+      "existing": "Mgonjwa huyu tayari ana ziara iliyo wazi ({visit}, {type}). Ibadilishe badala ya kufungua ya pili?",
+      "convert": "Ibadilishe iwe aina hii ya ziara",
+      "opened": "Ziara {visit} imefunguliwa ({type}).",
+      "linkCard": "Unganisha kadi (mkanda wa mkono) na ziara hii:",
+      "cardLinked": "Kadi {card} imeunganishwa na ziara hii.",
+      "noCardPermission": "Waombe mapokezi waunganishe kadi.",
+      "done": "Imekamilika"
+    }
   }
 }

@@ -2034,5 +2034,28 @@
       "unpaid": "This visit has an unpaid bill of {amount}. Take payment, then check out.",
       "refused": "Checkout was refused. The visit may already be closed."
     }
+  },
+  "visits": {
+    "admit": {
+      "button": "Admit or open an emergency visit",
+      "title": "Admit the patient",
+      "type": "Visit type",
+      "department": "Department",
+      "doctor": "Doctor",
+      "none": "Not set",
+      "location": "Location (optional)",
+      "locationRequired": "Ward and bed",
+      "locationPlaceholder": "e.g. Ward 3, Bed 12",
+      "locationError": "Enter the ward and bed for an admission.",
+      "notes": "Notes (optional)",
+      "open": "Open the visit",
+      "existing": "This patient already has an active visit ({visit}, {type}). Change it instead of opening a second one?",
+      "convert": "Change it to this visit type",
+      "opened": "Visit {visit} is open ({type}).",
+      "linkCard": "Link a pass card (wristband) to this visit:",
+      "cardLinked": "Card {card} is linked to this visit.",
+      "noCardPermission": "Ask reception to link a pass card.",
+      "done": "Done"
+    }
   }
 }
