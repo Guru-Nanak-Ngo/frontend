@@ -14,6 +14,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/reception', labelKey: 'nav.reception', descriptionKey: 'home.tiles.reception', permission: 'appointments.view', inMenu: true },
+  { to: '/checkout', labelKey: 'nav.checkout', descriptionKey: 'home.tiles.checkout', permission: 'visits.checkout', inMenu: true },
   { to: '/triage', labelKey: 'nav.triage', descriptionKey: 'home.tiles.triage', permission: 'triage.view', inMenu: true },
   { to: '/doctor', labelKey: 'nav.doctor', descriptionKey: 'home.tiles.doctor', permission: 'consultations.conduct', inMenu: true },
   { to: '/registration', labelKey: 'nav.registration', descriptionKey: 'home.tiles.registration', permission: 'patients.register', inMenu: true },

@@ -25,7 +25,8 @@
     "lab": "Lab",
     "doctor": "Doctor queue",
     "pharmacy": "Pharmacy",
-    "billing": "Bills"
+    "billing": "Bills",
+    "checkout": "Checkout"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -48,7 +49,8 @@
       "lab": "Lab worklist: collect samples, print specimen labels and enter results.",
       "doctor": "Your patients for today: triage priority, lab results ready, and consultations.",
       "pharmacy": "Prescriptions waiting at the counter: check the card, charge, dispense and print labels.",
-      "billing": "Visit bills at the counter: M-Pesa, cash or waiver, and receipts."
+      "billing": "Visit bills at the counter: M-Pesa, cash or waiver, and receipts.",
+      "checkout": "Scan the patient's card to see what's still open, take payment, check out and collect the card."
     }
   },
   "notFound": {
@@ -1995,6 +1997,42 @@
       "visit": "Visit",
       "printed": "Printed",
       "thanks": "Thank you. Keep this receipt."
+    }
+  },
+  "checkout": {
+    "heading": "Checkout",
+    "intro": "Scan the card when the patient is leaving. You'll see anything still open before you check them out.",
+    "scanLabel": "Scan the patient's card",
+    "noCardSearch": "No card? Find the visit instead",
+    "useCard": "Scan a card instead",
+    "visitType": {
+      "outpatient": "Outpatient",
+      "inpatient": "Admitted",
+      "emergency": "Emergency"
+    },
+    "since": "since {time}",
+    "blocked": "Can't check out:",
+    "takePayment": "Take payment",
+    "allClear": "Nothing is outstanding.",
+    "cannotYet": "This patient can't be checked out yet.",
+    "reason": "Reason (optional)",
+    "reasonPlaceholder": "Checked out at reception",
+    "confirm": "Check out",
+    "cancel": "Cancel",
+    "done": "{name} is checked out ({visit}).",
+    "collectCard": "Collect card {cards} and return it to the card box.",
+    "noCard": "No card was linked to this visit.",
+    "manualHeading": "Check out without a card",
+    "search": "Patient name, phone, patient number or visit number",
+    "find": "Find",
+    "noneFound": "No active visit found.",
+    "errors": {
+      "unknownCard": "This card isn't registered. Try again, or find the visit instead.",
+      "cardNotUsable": "This card can't be used for checkout: it's blank, lost or retired, or the patient is already checked out. Find the visit instead.",
+      "forbidden": "Your account can't check patients out.",
+      "changed": "Something changed since the scan. Here is the latest.",
+      "unpaid": "This visit has an unpaid bill of {amount}. Take payment, then check out.",
+      "refused": "Checkout was refused. The visit may already be closed."
     }
   }
 }

@@ -25,7 +25,8 @@
     "lab": "Maabara",
     "doctor": "Foleni ya daktari",
     "pharmacy": "Duka la dawa",
-    "billing": "Bili"
+    "billing": "Bili",
+    "checkout": "Kutoka"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -48,7 +49,8 @@
       "lab": "Orodha ya maabara: chukua sampuli, chapisha lebo za sampuli na weka matokeo.",
       "doctor": "Wagonjwa wako wa leo: kipaumbele cha triage, majibu ya maabara, na mashauriano.",
       "pharmacy": "Maagizo ya dawa yanayosubiri: kagua kadi, toza, toa dawa na chapisha lebo.",
-      "billing": "Bili za ziara kwenye kaunta: M-Pesa, pesa taslimu au msamaha, na risiti."
+      "billing": "Bili za ziara kwenye kaunta: M-Pesa, pesa taslimu au msamaha, na risiti.",
+      "checkout": "Changanua kadi ya mgonjwa kuona kilichobaki wazi, pokea malipo, mtoe na ukusanye kadi."
     }
   },
   "notFound": {
@@ -1995,6 +1997,42 @@
       "visit": "Ziara",
       "printed": "Imechapishwa",
       "thanks": "Asante. Hifadhi risiti hii."
+    }
+  },
+  "checkout": {
+    "heading": "Kutoka hospitali",
+    "intro": "Changanua kadi mgonjwa anapoondoka. Utaona chochote kilichobaki wazi kabla ya kumtoa.",
+    "scanLabel": "Changanua kadi ya mgonjwa",
+    "noCardSearch": "Hana kadi? Tafuta ziara badala yake",
+    "useCard": "Changanua kadi badala yake",
+    "visitType": {
+      "outpatient": "Mgonjwa wa nje",
+      "inpatient": "Amelazwa",
+      "emergency": "Dharura"
+    },
+    "since": "tangu {time}",
+    "blocked": "Hawezi kutoka:",
+    "takePayment": "Pokea malipo",
+    "allClear": "Hakuna kinachodaiwa.",
+    "cannotYet": "Mgonjwa huyu bado hawezi kutoka.",
+    "reason": "Sababu (si lazima)",
+    "reasonPlaceholder": "Ametoka kupitia mapokezi",
+    "confirm": "Mtoe",
+    "cancel": "Ghairi",
+    "done": "{name} ametoka ({visit}).",
+    "collectCard": "Kusanya kadi {cards} uirudishe kwenye sanduku la kadi.",
+    "noCard": "Hakuna kadi iliyounganishwa na ziara hii.",
+    "manualHeading": "Kutoka bila kadi",
+    "search": "Jina la mgonjwa, simu, nambari ya mgonjwa au ya ziara",
+    "find": "Tafuta",
+    "noneFound": "Hakuna ziara iliyo wazi iliyopatikana.",
+    "errors": {
+      "unknownCard": "Kadi hii haijasajiliwa. Jaribu tena, au tafuta ziara badala yake.",
+      "cardNotUsable": "Kadi hii haiwezi kutumika kutoka: ni tupu, imepotea au imestaafishwa, au mgonjwa ameshatoka. Tafuta ziara badala yake.",
+      "forbidden": "Akaunti yako haiwezi kuwatoa wagonjwa.",
+      "changed": "Kitu kimebadilika tangu kuchanganua. Hii ndiyo hali ya sasa.",
+      "unpaid": "Ziara hii ina bili ambayo haijalipwa ya {amount}. Pokea malipo, kisha mtoe.",
+      "refused": "Kutoka kumekataliwa. Huenda ziara imeshafungwa."
     }
   }
 }

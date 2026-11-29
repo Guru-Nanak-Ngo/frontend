@@ -102,6 +102,12 @@ const router = createRouter({
       meta: { permission: 'billing.view' },
     },
     {
+      path: '/checkout',
+      name: 'checkout',
+      component: () => import('@/features/checkout/CheckoutView.vue'),
+      meta: { permission: 'visits.checkout' },
+    },
+    {
       path: '/triage',
       name: 'triage-queue',
       component: () => import('@/features/triage/TriageQueueView.vue'),
