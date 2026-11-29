@@ -21,7 +21,8 @@
     "registration": "Usajili",
     "settings": "Mipangilio",
     "triage": "Uchunguzi wa awali",
-    "tags": "Kadi za wagonjwa"
+    "tags": "Kadi za wagonjwa",
+    "lab": "Maabara"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -40,7 +41,8 @@
       "registration": "Sajili wagonjwa wanaofika: kagua nakala, thibitisha na SHA, kamilisha KYC.",
       "settings": "Taarifa za hospitali, sheria za miadi, usajili, uchunguzi wa awali, malipo na M-Pesa.",
       "triage": "Wagonjwa wanaosubiri uchunguzi wa awali: rekodi vipimo muhimu na weka kipaumbele.",
-      "tags": "Unda, chapisha na simamia kadi za wagonjwa (QR na RFID)."
+      "tags": "Unda, chapisha na simamia kadi za wagonjwa (QR na RFID).",
+      "lab": "Orodha ya maabara: chukua sampuli, chapisha lebo za sampuli na weka matokeo."
     }
   },
   "notFound": {
@@ -82,7 +84,8 @@
     "pharmacist": "Mfamasia",
     "accountant": "Mhasibu",
     "patient": "Mgonjwa",
-    "voice_agent": "Wakala wa sauti (huduma)"
+    "voice_agent": "Wakala wa sauti (huduma)",
+    "ai_agent": "Wakala wa AI wa kuweka miadi (huduma)"
   },
   "errors": {
     "network": "Imeshindwa kufikia seva. Angalia muunganisho na ujaribu tena.",
@@ -480,13 +483,21 @@
       "surgery_complete": "Upasuaji umekamilika",
       "recovery": "Anapata nafuu",
       "handed_to_ward": "Amekabidhiwa wodi"
+    },
+    "labOrder": {
+      "ordered": "Imeagizwa",
+      "sample_collected": "Sampuli imechukuliwa",
+      "in_progress": "Matokeo yanaendelea",
+      "completed": "Matokeo tayari",
+      "cancelled": "Imeghairiwa"
     }
   },
   "stepper": {
     "label": {
       "visit": "Maendeleo ya ziara",
       "lab": "Maendeleo ya agizo la maabara",
-      "theatre": "Maendeleo ya upasuaji"
+      "theatre": "Maendeleo ya upasuaji",
+      "labOrder": "Maendeleo ya agizo la maabara"
     },
     "branchLabel": "Maendeleo ya mgonjwa aliyelazwa",
     "branchNote": "Ziara hii iko kwenye njia ya kulazwa.",
@@ -1217,6 +1228,130 @@
       "released": "Iliachiliwa",
       "reason": "Sababu",
       "current": "Bado imeunganishwa"
+    }
+  },
+  "lab": {
+    "order": "Agizo",
+    "patient": "Mgonjwa",
+    "tests": "Vipimo",
+    "orderedAt": "Iliagizwa",
+    "orderedBy": "Aliyeagiza",
+    "collectedBy": "Sampuli zilichukuliwa na",
+    "clinicalNotes": "Maelezo ya kliniki",
+    "critical": "Hatari",
+    "abnormal": "Si ya kawaida",
+    "theDoctor": "daktari aliyeagiza",
+    "backToWorklist": "Rudi kwenye orodha ya maabara",
+    "criticalBanner": "Matokeo ya HATARI. Mjulishe {doctor} mara moja.",
+    "priority": {
+      "stat": "STAT",
+      "urgent": "Haraka",
+      "routine": "Kawaida"
+    },
+    "specimen": {
+      "blood": "damu",
+      "urine": "mkojo",
+      "stool": "choo",
+      "sputum": "makohozi",
+      "swab": "usufi"
+    },
+    "itemStatus": {
+      "pending": "Inasubiri sampuli",
+      "collected": "Sampuli imechukuliwa",
+      "resulted": "Matokeo yamewekwa",
+      "cancelled": "Imeghairiwa"
+    },
+    "flag": {
+      "normal": "Kawaida",
+      "low": "Chini",
+      "high": "Juu",
+      "critical_low": "Chini sana (hatari)",
+      "critical_high": "Juu sana (hatari)",
+      "abnormal": "Si ya kawaida"
+    },
+    "check": {
+      "scanLabel": "Changanua kadi au bangili ya mgonjwa",
+      "notFound": "Kadi hii haijasajiliwa. Usichukue sampuli. Mpeleke mgonjwa mapokezi.",
+      "forbidden": "Huna ruhusa ya kuthibitisha wagonjwa maabarani.",
+      "rateLimited": "Umechanganua mara nyingi mno. Subiri dakika moja kisha ujaribu tena.",
+      "stop": "SIMAMA. Usichukue sampuli wala kuripoti.",
+      "notConfirmed": "Mgonjwa hakuweza kuthibitishwa kwa kadi hii.",
+      "mismatch": "Usichukue sampuli. Huenda kadi ni ya mtu mwingine. Mpeleke mgonjwa mapokezi kukagua kadi.",
+      "again": "Changanua tena"
+    },
+    "worklist": {
+      "heading": "Orodha ya maabara",
+      "intro": "Maagizo yaliyo wazi, STAT kwanza. Changanua kadi ya mgonjwa kabla ya kuchukua sampuli.",
+      "scan": "Changanua mgonjwa",
+      "scanTitle": "Tafuta maagizo ya mgonjwa",
+      "noOpenOrders": "Mgonjwa huyu hana maagizo ya maabara yaliyo wazi.",
+      "search": "Agizo, lebo ya sampuli au mgonjwa",
+      "status": "Hali",
+      "open": "Maagizo yaliyo wazi",
+      "priority": "Kipaumbele",
+      "anyPriority": "Kipaumbele chochote",
+      "date": "Iliagizwa tarehe",
+      "empty": "Hakuna maagizo ya maabara yanayolingana."
+    },
+    "collect": {
+      "title": "Chukua sampuli",
+      "hint": "Changanua kadi ya mgonjwa na uthibitishe jina na tarehe ya kuzaliwa kabla ya kuchukua sampuli yoyote.",
+      "which": "Sampuli za kuchukua",
+      "go": "Chukua sampuli {count}",
+      "done": "Sampuli zimechukuliwa. Weka lebo kwenye kila sampuli.",
+      "refused": "Sampuli HAZIKUCHUKULIWA: ukaguzi wa kadi umeshindikana au hakuna cha kuchukua. Changanua tena."
+    },
+    "labels": {
+      "title": "Lebo za sampuli",
+      "show": "Chapisha lebo za sampuli",
+      "printTitle": "Chapisha lebo za sampuli",
+      "printHint": "Lebo moja kwa kila sampuli. Ibandike kwenye bomba au chombo mara moja.",
+      "close": "Funga lebo",
+      "sheetTitle": "Sampuli"
+    },
+    "results": {
+      "title": "Matokeo",
+      "parameter": "Kipimo",
+      "value": "Matokeo",
+      "range": "Kiwango cha kawaida",
+      "flag": "Alama",
+      "choose": "Chagua…",
+      "reference": "Kawaida: {range}",
+      "notes": "Maelezo (si lazima)",
+      "save": "Hifadhi matokeo",
+      "saved": "Matokeo yamehifadhiwa.",
+      "savedAbnormal": "Matokeo yamehifadhiwa. Baadhi ya thamani ziko nje ya kiwango cha kawaida.",
+      "savedCritical": "Matokeo yamehifadhiwa. Thamani za HATARI: mjulishe daktari mara moja.",
+      "waitingSample": "Chukua sampuli kabla ya kuweka matokeo.",
+      "problem": {
+        "required": "Weka matokeo.",
+        "number": "Weka nambari, mfano 10.9",
+        "choice": "Chagua moja ya machaguo."
+      }
+    },
+    "cancel": {
+      "button": "Ghairi agizo",
+      "confirm": "Ghairi {order}? Inawezekana tu kabla ya matokeo yoyote kuwekwa.",
+      "reason": "Sababu (lazima)",
+      "go": "Ghairi agizo",
+      "done": "Agizo la maabara limeghairiwa.",
+      "cancelledAt": "Imeghairiwa"
+    },
+    "section": {
+      "title": "Maabara",
+      "empty": "Bado hakuna maagizo ya maabara."
+    },
+    "orderForm": {
+      "open": "Agiza vipimo vya maabara",
+      "title": "Agiza vipimo vya maabara",
+      "search": "Tafuta kipimo",
+      "send": "Tuma maabara ({count})",
+      "sent": "Agizo la maabara {order} limetumwa maabara.",
+      "noVisit": "Vipimo vya maabara vinaweza kuagizwa tu mgonjwa akiwa na ziara iliyo wazi.",
+      "pickOne": "Chagua angalau kipimo kimoja.",
+      "tooMany": "Chagua vipimo visivyozidi {max}.",
+      "refused": "Agizo la maabara halikukubaliwa.",
+      "notesPlaceholder": "mfano Homa siku 3, chunguza malaria"
     }
   }
 }

@@ -94,7 +94,7 @@ defineExpose({ reload: load })
         <p v-else class="muted">{{ t('cards.link.none') }}</p>
       </template>
 
-      <template v-else>
+      <template v-else-if="!activeVisit">
         <div v-if="recentlyClosed" class="warning" role="status">
           {{ t('cards.discharge.collect', { time: formatDateTime(recentlyClosed.closed_at) ?? '' }) }}
         </div>

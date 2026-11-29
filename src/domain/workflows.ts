@@ -51,11 +51,20 @@ export const THEATRE_STATUSES = [
   'handed_to_ward',
 ] as const
 
+/**
+ * Lab order statuses as the backend has them today (backend docs/lab.md).
+ * The CLAUDE.md lab list above (payment, received, verified, released) is the
+ * target; until the backend has those steps (team request B20) screens show
+ * the backend's real states rather than pretending steps happened.
+ */
+export const LAB_ORDER_STATUSES = ['ordered', 'sample_collected', 'in_progress', 'completed'] as const
+export const LAB_ORDER_EXCEPTION_STATUSES = ['cancelled'] as const
+
 export type VisitStatus = (typeof VISIT_STATUSES)[number] | (typeof VISIT_BRANCH_STATUSES)[number]
 export type LabStatus = (typeof LAB_STATUSES)[number] | (typeof LAB_EXCEPTION_STATUSES)[number]
 export type TheatreStatus = (typeof THEATRE_STATUSES)[number]
 
-export type Workflow = 'visit' | 'lab' | 'theatre'
+export type Workflow = 'visit' | 'lab' | 'labOrder' | 'theatre'
 
 interface WorkflowDefinition {
   /** Main path, in display order. */
@@ -71,6 +80,7 @@ interface WorkflowDefinition {
 export const WORKFLOWS: Record<Workflow, WorkflowDefinition> = {
   visit: { steps: VISIT_STATUSES, branch: VISIT_BRANCH_STATUSES, exceptions: [], complete: ['closed', 'discharged'] },
   lab: { steps: LAB_STATUSES, branch: [], exceptions: LAB_EXCEPTION_STATUSES, complete: ['released'] },
+  labOrder: { steps: LAB_ORDER_STATUSES, branch: [], exceptions: LAB_ORDER_EXCEPTION_STATUSES, complete: ['completed'] },
   theatre: { steps: THEATRE_STATUSES, branch: [], exceptions: [], complete: ['handed_to_ward'] },
 }
 

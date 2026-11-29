@@ -13,7 +13,7 @@ import type { User } from '@/api/auth'
 export const TOKEN_STORAGE_KEY = 'hms.token'
 
 /** Roles that never sign in to the staff web app (docs/roles.md). */
-export const NON_WEB_ROLES: readonly string[] = ['patient', 'voice_agent']
+export const NON_WEB_ROLES: readonly string[] = ['patient', 'voice_agent', 'ai_agent']
 
 function readToken(): string | null {
   try {

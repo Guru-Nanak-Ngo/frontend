@@ -6,6 +6,7 @@ import { archivePatient, getPatient, type Patient } from '@/api/patients'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
 import PatientCardSection from '@/components/PatientCardSection.vue'
+import PatientLabSection from '@/features/lab/PatientLabSection.vue'
 import type { CardState } from '@/domain/cards'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { formatKenyanPhone } from '@/domain/phone'
@@ -207,6 +208,8 @@ async function confirmArchive(): Promise<void> {
         :patient-name="patient.full_name"
         @card="card = $event"
       />
+
+      <PatientLabSection v-if="auth.can('lab_orders.view')" :patient-id="patient.id" />
 
       <section v-if="auth.can('patients.delete')" class="danger-zone" aria-labelledby="archive-heading">
         <h2 id="archive-heading">{{ t('patients.archive.heading') }}</h2>

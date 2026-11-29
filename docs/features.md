@@ -95,6 +95,7 @@ Pre-printed patient cards (QR, optionally RFID) identify the patient at every st
   - The scan `purpose` sent for the audit log follows the user's station (front office, triage, consultation, lab sample, medication, ward).
 - **Link card:** scans the card first. Cards that are **active, expired or void are refused** before any pairing. An unassigned card is paired with the patient's **open visit**. There are clear messages if the patient already has a card (use Replace) or isn't checked in yet.
 - **Replace card** (front office only): the reason (lost or damaged, plus text) is required. The order is safe: check the new card is unused → link it with `replace: true` → then void the old card (`/lost`, or `/retire` if damaged). A failure never leaves the patient without a working card.
+- **Staff who can see but not replace a card** (for example doctors) see the current card only. They no longer also get the "no open visit" note (fixed 2026-11-29).
 - **Discharge:** after a checkout in the last 24 hours, the patient record says "Visit closed … collect the card from the patient".
 
 **Assumptions and limits (until backend B19):**
@@ -104,6 +105,36 @@ Pre-printed patient cards (QR, optionally RFID) identify the patient at every st
 4. **The identity confirmation is enforced in the UI but not logged separately.** The scan itself is audited (`viewed`, with `purpose`). A confirmation endpoint is proposed (B19).
 5. **The QR value equals the printed card number** (`GNH-TAG-…`) in the backend today. The front end treats both as opaque. A separate opaque token is proposed (B19).
 6. **Nurses can link cards** (the backend gives them `tags.assign`) but **can't replace** them; replacing needs `tags.manage`.
+
+## Laboratory (`src/features/lab/`)
+
+The doctor orders tests, the lab checks the patient's card, collects and labels samples and enters results, and the doctor sees the results (critical values in red). Built on the backend's lab API ([api-contract.md](api-contract.md) → Laboratory).
+
+| Screen | Who | Endpoints |
+| --- | --- | --- |
+| **Lab worklist** `/lab`: open orders, STAT then urgent then routine, oldest first; filters (status, priority, date) and search (order number, specimen label, patient); critical and abnormal markers; refreshes every minute. **Scan patient**: card check and identity confirmation, then the patient's open orders (one order opens directly) | `lab_orders.view` (lab technician, nurse, doctor, admins). Scan: `lab_orders.collect` or `lab_orders.record_results` | `GET /lab-orders`, `POST /lab/scan` |
+| **Lab order** `/lab/orders/:id`: priority and status, red **CRITICAL** banner naming the ordering doctor, `PatientBanner` with visit number, progress stepper, ordered by, clinical notes, collected by | `lab_orders.view` | `GET /lab-orders/{id}` |
+| **Collect samples:** scan the card **on this order** (wrong patient, unlinked, lost, retired or unknown card = red STOP, nothing collected). On a match staff must still press **Yes, name and date of birth match**. Then choose samples and collect; the scan is sent again so the backend re-checks it | `collect` in `allowed_actions` | `POST /lab/scan` `{ value, lab_order_id }`, `POST /lab-orders/{id}/collect` `{ items?, scan_value }` |
+| **Specimen labels:** one QR label per specimen (`LAB-000123-1 · FBC`), printed on the thermal-label layout of `QrLabelSheet`. Only the labels print | after collection | none (labels drawn locally) |
+| **Results:** a form per test drawn from the catalogue (numbers with unit and reference range, choice lists, free text) and optional notes. Checks every field is filled and numbers are numbers (decimal comma accepted); the backend's 422 messages show per field. After saving: value, unit, range and flag per parameter; critical rows in red; a critical or abnormal save shows as an alert | `record_results` in `allowed_actions` | `GET /lab-tests`, `POST /lab-order-items/{id}/results` |
+| **Cancel order:** reason required, confirm step; only before any result | `cancel` in `allowed_actions` | `POST /lab-orders/{id}/cancel` |
+| **Patient record → Lab:** the patient's orders with results and flags, links to each order. **Order lab tests** (search the catalogue, tick tests, priority, clinical notes) on the patient's **open visit** | View `lab_orders.view`. Order `lab_orders.create` (doctors) + `visits.view` | `GET /patients/{id}/lab-orders`, `GET /patients/{id}/visits`, `POST /visits/{id}/lab-orders` |
+
+**Statuses.** The screens show the backend's lab order states (ordered, sample collected, results in progress, results ready, or cancelled) as their own `labOrder` workflow in the shared `ProgressStepper` and `WorkflowStatusBadge`. The CLAUDE.md lab list (payment cleared, received, in analysis, verified, released, rejected) is **not** used yet: the backend has no such steps, and showing "verified" when nobody verified would mislead. Proposed to the backend as **B20**.
+
+**Assumptions** (Q23):
+1. **Results are visible to the doctor as soon as they're entered.** There's no verification or release step in the backend (B20).
+2. **The card check is enforced before collecting samples,** whatever the `lab.require_wristband_scan_for_collection` setting says. **Entering results doesn't need a card scan,** because it happens at the bench, often after the patient has left. The specimen label ties the sample to the order.
+3. **Specimen labels carry no patient name or date of birth**, only the specimen number and test code (CLAUDE.md rule 5). Many labs print the name and DOB in text on the tube; that needs a decision.
+4. **No "my results" inbox for doctors yet.** Results show on the patient record and the worklist. A filter for the ordering doctor and a critical-result notification are proposed (B20).
+5. **Imaging** has no backend API, so it isn't built.
+
+**Checked live** (local backend `6f6e0e1`, 2026-11-29):
+- As the lab technician:
+  - scanning another patient's card on `LAB-000001` showed the backend's "WRONG PATIENT" stop;
+  - the right card, once confirmed, collected 2 samples and printed 2 QR specimen labels;
+  - a glucose of 1.9 mmol/L on `LAB-000006` showed "Critical low" and the red banner.
+- As the doctor: the patient record listed the orders, and **Order lab tests** sent `LAB-000009`.
 
 ## Pass-card inventory and printing (`src/features/tags/`)
 

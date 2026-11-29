@@ -23,9 +23,10 @@ We use the backend's role keys, plus one new role: `supervisor`. This list cover
 
 | Role key | Proposed by | Purpose | Signs in to the web app |
 | --- | --- | --- | --- |
-| `voice_agent` | voice-agent team (`voice-agent/docs/backend-requirements.md`) | Service account the voice agent uses to book appointments and record survey feedback | **no** |
+| `ai_agent` | **backend `6f6e0e1` (built)** | "AI Booking Agent" service account for the AI phone agent: finds patients, books, reschedules and cancels appointments. Signs in only with a long-lived token that admins generate, rotate or revoke in Settings (`/settings/ai-agent/token`). Its bookings have `channel: ai_agent` | **no** (no password login) |
+| `voice_agent` | voice-agent team (`voice-agent/docs/backend-requirements.md`) | The voice team's earlier proposal for the same job. **Superseded by `ai_agent`** unless the voice team needs survey feedback too (Q12) | **no** |
 
-It isn't one of the ten staff and patient roles, and it isn't in the backend yet (Q12). The UI shows its label but never lets it sign in.
+These aren't among the ten staff and patient roles. The UI shows their labels and refuses a web session for them (`NON_WEB_ROLES` in `src/stores/auth.ts`).
 
 ## Design rules
 

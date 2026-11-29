@@ -1,7 +1,7 @@
 # Requests to Other Teams
 
 **From:** front end · **Updated:** 2026-11-29
-**Checked against:** backend `600859a`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `cba6544`
+**Checked against:** backend `6f6e0e1`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `cba6544`
 
 **Summary for everyone:** [status.md](status.md). **Update 2026-11-29:** the backend shipped patients, departments and schedules, appointments (with `allowed_actions` and queue numbers), payments (M-Pesa, cash, waive) and settings. Thank you. The front end is now building screens on them (see [api-contract.md](api-contract.md)). Remaining requests are below.
 
@@ -39,6 +39,8 @@ In priority order. Items 1–4 unblock the headline feature.
 | B17 | **Register 409 pointer:** when `POST /patients/{id}/register` fails because another record has the ID, include `errors.existing_patient_id` / `existing_patient_no` (as `POST /patients` already does) | Today the front end has to re-run the search by ID to find the record to merge into | `registration.md` | Open |
 | B18 | **Seed data still Indian:** demo patient `GNH-000001` (and `patient@gurunanak.test`) has phone `+919800000009`, which isn't a valid Kenyan number, so it shows unformatted and can't receive M-Pesa or SHA codes | Kenya localisation (Q10) and realistic test data | `DemoUserSeeder` | Open |
 | B19 | **Pass cards that expire:** (1) a terminal `expired` state set at visit checkout, never paired again; (2) an opaque QR token separate from the printed card number; (3) a `CardExpired` signal (polling or SSE) when a visit closes; (4) an endpoint to log the staff identity confirmation after a scan | The pass-card design: an old card must never be mistaken for a current one, and staff must confirm identity before acting. The front end runs on `/tags` today, but can't show "expired" or log the confirmation | [api-contract.md](api-contract.md) → Pass cards | Open |
+| B20 | **Lab steps and results inbox:** (1) the CLAUDE.md lab steps the backend lacks: payment cleared before collection, **received** in the lab, **verified** by a second person, **released** to the doctor, and a **rejected** sample with a reason; (2) `GET /lab-orders?ordered_by=me` (or a results inbox) and an "unseen results" marker for doctors; (3) a **critical-result notification** to the ordering doctor, with who was told and when (audited) | CLAUDE.md lab workflow and patient safety: today results reach the doctor unverified, and a critical value relies on the lab phoning the doctor | [features.md](features.md) → Laboratory · Q23 | Open |
+| B21 | **APIs the agreed patient flow needs** (flow brief of 2026-11-29): consult fee marked **SHA-covered** and a **receipt** (print or PDF); doctor queue **Call next**; closing a consultation with a **saved draft plus a reason** (today it must be signed); vitals visible **only to the assigned or covering doctor** (today anyone with `vitals.view`); **diagnosis and medicine pickers** (coded), **DHA records**; **imaging** orders; **prescriptions and pharmacy dispensing** (partial allowed); a **release checklist** (unpaid items, pending dispensing, open orders, supervisor waiver with reason) that **expires the card** (B19); **admission requests** (requested, accepted with bed, declined with reason), **ward** notes and rounds, **theatre** steps, **discharge summary** | The front end can't build these screens without inventing fields | Q22 | Open |
 
 ## Voice-agent team
 

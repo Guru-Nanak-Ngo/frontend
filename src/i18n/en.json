@@ -21,7 +21,8 @@
     "registration": "Registration",
     "settings": "Settings",
     "triage": "Triage",
-    "tags": "Pass cards"
+    "tags": "Pass cards",
+    "lab": "Lab"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -40,7 +41,8 @@
       "registration": "Register arriving patients: check duplicates, verify with SHA, complete KYC.",
       "settings": "Hospital details, booking rules, registration, triage, billing and M-Pesa.",
       "triage": "Patients waiting for triage: record vital signs and set the priority.",
-      "tags": "Create, print and manage patient pass cards (QR and RFID)."
+      "tags": "Create, print and manage patient pass cards (QR and RFID).",
+      "lab": "Lab worklist: collect samples, print specimen labels and enter results."
     }
   },
   "notFound": {
@@ -82,7 +84,8 @@
     "pharmacist": "Pharmacist",
     "accountant": "Accountant",
     "patient": "Patient",
-    "voice_agent": "Voice agent (service)"
+    "voice_agent": "Voice agent (service)",
+    "ai_agent": "AI booking agent (service)"
   },
   "errors": {
     "network": "Cannot reach the server. Check the connection and try again.",
@@ -480,13 +483,21 @@
       "surgery_complete": "Surgery complete",
       "recovery": "Recovery",
       "handed_to_ward": "Handed to ward"
+    },
+    "labOrder": {
+      "ordered": "Ordered",
+      "sample_collected": "Sample collected",
+      "in_progress": "Results in progress",
+      "completed": "Results ready",
+      "cancelled": "Cancelled"
     }
   },
   "stepper": {
     "label": {
       "visit": "Visit progress",
       "lab": "Lab order progress",
-      "theatre": "Theatre progress"
+      "theatre": "Theatre progress",
+      "labOrder": "Lab order progress"
     },
     "branchLabel": "Inpatient progress",
     "branchNote": "This visit is on the inpatient path.",
@@ -1217,6 +1228,130 @@
       "released": "Released",
       "reason": "Why",
       "current": "Still linked"
+    }
+  },
+  "lab": {
+    "order": "Order",
+    "patient": "Patient",
+    "tests": "Tests",
+    "orderedAt": "Ordered",
+    "orderedBy": "Ordered by",
+    "collectedBy": "Samples collected by",
+    "clinicalNotes": "Clinical notes",
+    "critical": "Critical",
+    "abnormal": "Abnormal",
+    "theDoctor": "the ordering doctor",
+    "backToWorklist": "Back to lab worklist",
+    "criticalBanner": "CRITICAL result. Inform {doctor} immediately.",
+    "priority": {
+      "stat": "STAT",
+      "urgent": "Urgent",
+      "routine": "Routine"
+    },
+    "specimen": {
+      "blood": "blood",
+      "urine": "urine",
+      "stool": "stool",
+      "sputum": "sputum",
+      "swab": "swab"
+    },
+    "itemStatus": {
+      "pending": "Waiting for sample",
+      "collected": "Sample collected",
+      "resulted": "Resulted",
+      "cancelled": "Cancelled"
+    },
+    "flag": {
+      "normal": "Normal",
+      "low": "Low",
+      "high": "High",
+      "critical_low": "Critical low",
+      "critical_high": "Critical high",
+      "abnormal": "Abnormal"
+    },
+    "check": {
+      "scanLabel": "Scan the patient's card or wristband",
+      "notFound": "This card is not registered. Do not collect. Send the patient to front office.",
+      "forbidden": "You don't have permission to check patients at the lab.",
+      "rateLimited": "Too many scans. Wait a minute and try again.",
+      "stop": "STOP. Do not collect or report.",
+      "notConfirmed": "The patient could not be confirmed from this card.",
+      "mismatch": "Do not collect. The card may belong to someone else. Send the patient to front office to check the card.",
+      "again": "Scan again"
+    },
+    "worklist": {
+      "heading": "Lab worklist",
+      "intro": "Open orders, STAT first. Scan the patient's card before collecting samples.",
+      "scan": "Scan patient",
+      "scanTitle": "Find the patient's orders",
+      "noOpenOrders": "This patient has no open lab orders.",
+      "search": "Order, specimen label or patient",
+      "status": "Status",
+      "open": "Open orders",
+      "priority": "Priority",
+      "anyPriority": "Any priority",
+      "date": "Ordered on",
+      "empty": "No lab orders match."
+    },
+    "collect": {
+      "title": "Collect samples",
+      "hint": "Scan the patient's card and confirm their name and date of birth before drawing any sample.",
+      "which": "Samples to collect",
+      "go": "Collect {count} sample(s)",
+      "done": "Samples collected. Label each specimen.",
+      "refused": "Samples were NOT collected: the card check failed or nothing is left to collect. Scan again."
+    },
+    "labels": {
+      "title": "Specimen labels",
+      "show": "Print specimen labels",
+      "printTitle": "Print specimen labels",
+      "printHint": "One label per specimen. Stick it on the tube or container straight away.",
+      "close": "Close labels",
+      "sheetTitle": "Specimen"
+    },
+    "results": {
+      "title": "Results",
+      "parameter": "Test",
+      "value": "Result",
+      "range": "Reference range",
+      "flag": "Flag",
+      "choose": "Choose…",
+      "reference": "Reference: {range}",
+      "notes": "Notes (optional)",
+      "save": "Save results",
+      "saved": "Results saved.",
+      "savedAbnormal": "Results saved. Some values are outside the reference range.",
+      "savedCritical": "Results saved. CRITICAL values: inform the doctor immediately.",
+      "waitingSample": "Collect the sample before entering results.",
+      "problem": {
+        "required": "Enter a result.",
+        "number": "Enter a number, e.g. 10.9",
+        "choice": "Choose one of the options."
+      }
+    },
+    "cancel": {
+      "button": "Cancel order",
+      "confirm": "Cancel {order}? Only possible before any result is recorded.",
+      "reason": "Reason (required)",
+      "go": "Cancel order",
+      "done": "Lab order cancelled.",
+      "cancelledAt": "Cancelled"
+    },
+    "section": {
+      "title": "Lab",
+      "empty": "No lab orders yet."
+    },
+    "orderForm": {
+      "open": "Order lab tests",
+      "title": "Order lab tests",
+      "search": "Find a test",
+      "send": "Send to lab ({count})",
+      "sent": "Lab order {order} sent to the lab.",
+      "noVisit": "Lab tests can be ordered only while the patient has an open visit.",
+      "pickOne": "Choose at least one test.",
+      "tooMany": "Choose at most {max} tests.",
+      "refused": "The lab order was not accepted.",
+      "notesPlaceholder": "e.g. Fever 3 days, rule out malaria"
     }
   }
 }

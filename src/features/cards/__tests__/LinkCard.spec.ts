@@ -109,6 +109,15 @@ describe('PatientCardSection', () => {
     expect(wrapper.text()).not.toContain('Replace card')
   })
 
+  it('shows the card without a "no open visit" note to staff who cannot replace it (e.g. doctors)', async () => {
+    useAuthStore().permissions = ['visits.view']
+    vi.mocked(tags.listPatientVisits).mockResolvedValue([visit({ active_tags: [{ id: '01card', code: 'GNH-TAG-000123', has_rfid: false }] })])
+    const wrapper = mount(PatientCardSection, { props: { patientId: '01pat', patientName: 'Demo Patient' } })
+    await flushPromises()
+    expect(wrapper.text()).toContain('GNH-TAG-000123')
+    expect(wrapper.text()).not.toContain('No open visit')
+  })
+
   it('offers Link card when the open visit has no card', async () => {
     vi.mocked(tags.listPatientVisits).mockResolvedValue([visit()])
     const wrapper = mount(PatientCardSection, { props: { patientId: '01pat', patientName: 'Demo Patient' } })

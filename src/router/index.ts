@@ -138,6 +138,19 @@ const router = createRouter({
       meta: { permission: 'roles.view' },
     },
     {
+      path: '/lab',
+      name: 'lab-worklist',
+      component: () => import('@/features/lab/LabWorklistView.vue'),
+      meta: { permission: 'lab_orders.view' },
+    },
+    {
+      path: '/lab/orders/:id',
+      name: 'lab-order',
+      component: () => import('@/features/lab/LabOrderView.vue'),
+      props: true,
+      meta: { permission: 'lab_orders.view' },
+    },
+    {
       path: '/admin/tags',
       name: 'tag-inventory',
       component: () => import('@/features/tags/TagInventoryView.vue'),
