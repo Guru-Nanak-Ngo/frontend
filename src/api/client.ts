@@ -49,12 +49,19 @@ export class ApiError extends Error {
    * shape for pointers such as `existing_patient_id`.
    */
   readonly fieldErrors: FieldErrors
+  /**
+   * The server's `message`, kept only for `anonymous` (public booking) calls,
+   * where it is patient-facing text such as "This time slot is no longer
+   * available". Never filled for staff calls.
+   */
+  readonly serverMessage: string | null
 
   constructor(
     kind: ApiErrorKind,
     status: number | null,
     requestId: string | null = null,
     fieldErrors: FieldErrors = {},
+    serverMessage: string | null = null,
   ) {
     super(`API error: ${kind}${status === null ? '' : ` (${status})`}`)
     this.name = 'ApiError'
@@ -62,6 +69,7 @@ export class ApiError extends Error {
     this.status = status
     this.requestId = requestId
     this.fieldErrors = fieldErrors
+    this.serverMessage = serverMessage
   }
 }
 
@@ -120,6 +128,14 @@ export interface RequestOptions {
   /** JSON body. Send patient data here, never in the path or query string. */
   body?: unknown
   signal?: AbortSignal
+  /** Extra headers, e.g. `X-Booking-Token` for public booking. */
+  headers?: Record<string, string>
+  /**
+   * Public (no sign-in) call: never send the staff Bearer token and never run
+   * the unauthorized handler, so a public 401 cannot sign out staff using the
+   * same browser. Errors keep the server's patient-facing `message`.
+   */
+  anonymous?: boolean
 }
 
 function isEnvelope(value: unknown): value is ApiEnvelope<unknown> {
@@ -137,8 +153,8 @@ async function readEnvelope(response: Response): Promise<ApiEnvelope<unknown> | 
 
 /** Sends a request and returns the unwrapped `data` and `meta`. */
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<ApiResult<T>> {
-  const { method = 'GET', body, signal } = options
-  const token = tokenProvider()
+  const { method = 'GET', body, signal, headers = {}, anonymous = false } = options
+  const token = anonymous ? null : tokenProvider()
   let response: Response
   try {
     response = await fetch(`${baseUrl}${path}`, {
@@ -148,6 +164,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
         Accept: 'application/json',
         ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...headers,
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
@@ -167,10 +184,12 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
 
   if (!response.ok) {
     const kind = kindForStatus(response.status)
-    if (kind === 'unauthorized') unauthorizedHandler?.()
+    if (kind === 'unauthorized' && !anonymous) unauthorizedHandler?.()
     const withDetails = kind === 'validation' || kind === 'conflict'
-    const fieldErrors = withDetails ? ((await readEnvelope(response))?.errors ?? {}) : {}
-    throw new ApiError(kind, response.status, requestId, fieldErrors)
+    const errorEnvelope = withDetails || anonymous ? await readEnvelope(response) : null
+    const fieldErrors = withDetails ? (errorEnvelope?.errors ?? {}) : {}
+    const serverMessage = anonymous && typeof errorEnvelope?.message === 'string' ? errorEnvelope.message : null
+    throw new ApiError(kind, response.status, requestId, fieldErrors, serverMessage)
   }
 
   if (response.status === 204) return { data: undefined as T, meta: {} }

@@ -149,4 +149,42 @@ describe('api client', () => {
     expect(init.body).toBe('{"a":1}')
     expect(sentHeaders(fn)['Content-Type']).toBe('application/json')
   })
+
+  describe('anonymous (public) requests', () => {
+    it('never sends the staff token', async () => {
+      setTokenProvider(() => 'staff-token')
+      const fn = mockFetch(async () => new Response(envelope({}), { status: 200 }))
+      await request('/public/x', { anonymous: true })
+      expect(sentHeaders(fn).Authorization).toBeUndefined()
+    })
+
+    it('does not run the unauthorized handler on 401', async () => {
+      const handler = vi.fn<() => void>()
+      setUnauthorizedHandler(handler)
+      mockFetch(async () => new Response(JSON.stringify({ success: false, message: 'Session expired', data: null }), { status: 401 }))
+      await expect(request('/public/x', { anonymous: true })).rejects.toMatchObject({ kind: 'unauthorized' })
+      expect(handler).not.toHaveBeenCalled()
+    })
+
+    it('keeps the server message for patients', async () => {
+      const body = JSON.stringify({ success: false, message: 'This time slot is no longer available.', data: null, errors: null })
+      mockFetch(async () => new Response(body, { status: 409 }))
+      await expect(request('/public/x', { anonymous: true })).rejects.toMatchObject({
+        kind: 'conflict',
+        serverMessage: 'This time slot is no longer available.',
+      })
+    })
+
+    it('does not keep the server message for staff requests', async () => {
+      const body = JSON.stringify({ success: false, message: 'Something internal', data: null, errors: null })
+      mockFetch(async () => new Response(body, { status: 409 }))
+      await expect(request('/x')).rejects.toMatchObject({ kind: 'conflict', serverMessage: null })
+    })
+
+    it('sends extra headers', async () => {
+      const fn = mockFetch(async () => new Response(envelope({}), { status: 200 }))
+      await request('/public/x', { anonymous: true, headers: { 'X-Booking-Token': 'tok' } })
+      expect(sentHeaders(fn)['X-Booking-Token']).toBe('tok')
+    })
+  })
 })
