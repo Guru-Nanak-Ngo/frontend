@@ -215,6 +215,24 @@ Patients booked online or in the app arrive with a **provisional** record. Recep
 - **3. Details:** visit type (new, follow-up, review), walk-in, reason (shown to the patient), internal staff notes.
 - A summary line confirms who, when and which doctor before booking. If the slot was taken meanwhile (409), the slots reload and staff are asked to choose another. Unsaved-changes warning.
 
+## Public booking site (`src/features/public-booking/`)
+
+Patients book without an account. These pages use their own **patient shell** (logo, Book / Manage links, language switch, hospital phone, email and address from `booking-config`, and an emergency notice), never the staff header.
+
+| Route | Sign-in | Endpoints |
+| --- | --- | --- |
+| `/book` | none | `GET /public/booking-config`, `/public/departments`, `/public/departments/{slug}/practitioners`, `/public/availability`, `/public/fees/quote`, `POST /public/appointments` |
+| `/my-booking` | none | `POST /public/appointments/lookup`, then 🔑 `GET /public/appointments/{reference}`, `POST …/cancel`, `…/reschedule`, `…/pay`, `GET …/payment-status` |
+
+- **Closed:** if `booking.enabled` is false (or any call returns 503) the page says online booking is unavailable and shows the hospital phone. No clinics returns its own message.
+- **Wizard:** 1. clinic, doctor (**Any available doctor** by default, which leaves `practitioner` out) and visit type; 2. time with `SlotPicker` on public availability, plus the fee from the quote when fees are on; 3. patient details (first and last name, other names, sex, date of birth, Kenyan mobile, email, reason, consent) with a hidden honeypot; 4. review. Each step validates before moving on. Unsaved-changes warning.
+- **Errors:** 409 (slot taken, or the patient already has an appointment then) returns to the time step and reloads slots. 422 field errors are shown on the fields; rule refusals (e.g. 3 upcoming bookings) are shown as the server words them. 429 has its own message.
+- **Confirmation:** the reference in large type with "write it down", the status message for patients (table in `public-booking.md`), and links to manage or book again.
+- **Manage my booking:** lookup by reference + phone, with one message for a wrong reference or phone. Then the booking, **Cancel** (confirm, optional reason) and **Change date or time** (same clinic) only when `can_cancel` / `can_reschedule`, plus Refresh. Cutoff and reschedule-limit refusals show the server's message. A 401 (token expired after 30 minutes) clears the session and asks the patient to look up again.
+- **M-Pesa:** for `pending_payment`, a panel shows the amount, a countdown to `payment_due_at`, and polls `payment-status` every 4 s until paid (receipt shown), failed (message and **Try again**, optionally from another number) or expired (**Book again**). Polling stops when the page closes.
+- **Privacy:** no reference, phone or token in page URLs; the booking and token live in memory only (a reload means looking up again); the lookup phone is cleared after use. The reference does appear in the backend's API paths (B22).
+- The landing page links patients here.
+
 ## Appointment (`src/features/appointments/`)
 
 | Route | Permission | Endpoints |
