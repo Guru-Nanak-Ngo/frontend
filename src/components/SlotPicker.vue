@@ -5,7 +5,7 @@
  * re-checks (409 if someone took it meanwhile). Times are Nairobi time.
  */
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { getAvailability, type AvailabilityDay, type Slot } from '@/api/scheduling'
+import { getAvailability, type Availability, type AvailabilityDay, type AvailabilityParams, type Slot } from '@/api/scheduling'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import { addDays } from '@/domain/appointments'
 import { t } from '@/i18n'
@@ -16,6 +16,8 @@ const props = defineProps<{
   practitioner?: string
   /** Bump to force a reload, e.g. after a 409 "slot taken". */
   reloadKey?: number
+  /** Where slots come from. Defaults to staff GET /availability; the public site passes its own. */
+  loader?: (params: AvailabilityParams, signal?: AbortSignal) => Promise<Availability>
 }>()
 
 const model = defineModel<string | null>({ default: null })
@@ -45,7 +47,7 @@ async function load(): Promise<void> {
   loading.value = true
   error.value = null
   try {
-    const result = await getAvailability(
+    const result = await (props.loader ?? getAvailability)(
       { practitioner: props.practitioner || undefined, department: props.department, date_from: from.value, date_to: to.value },
       current.signal,
     )

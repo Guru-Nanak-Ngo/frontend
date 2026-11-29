@@ -53,4 +53,19 @@ describe('SlotPicker', () => {
     const emitted = wrapper.emitted('update:modelValue') ?? []
     expect(emitted[emitted.length - 1]).toEqual(['2026-11-30T08:30:00+03:00'])
   })
+
+  it('uses a custom loader instead of the staff endpoint when given', async () => {
+    const loader = vi.fn<typeof import('@/api/scheduling').getAvailability>().mockResolvedValue({
+      timezone: 'Africa/Nairobi',
+      days: [{ date: '2026-11-30', slots: [{ start: '2026-11-30T10:00:00+03:00', end: '2026-11-30T10:30:00+03:00', remaining: 1 }] }],
+    })
+    const wrapper = mount(SlotPicker, { props: { department: 'dental', loader } })
+    await flushPromises()
+    expect(api.getAvailability).not.toHaveBeenCalled()
+    expect(loader).toHaveBeenCalledWith(
+      { practitioner: undefined, department: 'dental', date_from: '2026-11-30', date_to: '2026-12-06' },
+      expect.any(AbortSignal),
+    )
+    expect(wrapper.findAll('.slot')).toHaveLength(1)
+  })
 })
