@@ -16,8 +16,10 @@ import {
   type Patient,
 } from '@/api/patients'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
+import RegisteredCardStep from '@/components/RegisteredCardStep.vue'
 import { useUnsavedChangesGuard } from '@/composables/useUnsavedChangesGuard'
 import { t } from '@/i18n'
+import { useAuthStore } from '@/stores/auth'
 import {
   buildCreateBody,
   buildUpdateBody,
@@ -53,6 +55,9 @@ const loading = ref(false)
 const loadError = ref<unknown>(null)
 const saving = ref(false)
 const saved = ref(false)
+const auth = useAuthStore()
+/** Set after a new patient is created, while front office links a pass card. */
+const created = ref<Patient | null>(null)
 const firstInput = ref<HTMLInputElement | null>(null)
 
 const dirty = computed(() => !saved.value && isPatientFormDirty(initial.value, { ...form }))
@@ -114,7 +119,9 @@ async function submit(): Promise<void> {
       result = await createPatient(buildCreateBody(form))
     }
     saved.value = true
-    await router.replace({ name: 'patient', params: { id: result.id } })
+    // New patient at the front desk: offer a pass card before opening the record.
+    if (!original.value && auth.can('tags.assign')) created.value = result
+    else await router.replace({ name: 'patient', params: { id: result.id } })
   } catch (err) {
     duplicate.value = duplicateFromError(err)
     if (err instanceof ApiError && err.kind === 'validation') serverErrors.value = patientServerErrors(err.fieldErrors)
@@ -146,6 +153,15 @@ async function submit(): Promise<void> {
     <ApiErrorMessage v-else-if="loadError" :error="loadError">
       <button type="button" @click="load">{{ t('common.retry') }}</button>
     </ApiErrorMessage>
+
+    <RegisteredCardStep
+      v-else-if="created"
+      :patient-id="created.id"
+      :patient-name="created.full_name"
+      :patient-no="created.patient_no"
+      :continue-label="t('cards.atRegistration.toRecord')"
+      @continue="router.replace({ name: 'patient', params: { id: created.id } })"
+    />
 
     <form v-else novalidate @submit.prevent="submit">
       <div v-if="duplicate" class="warning duplicate" role="alert">

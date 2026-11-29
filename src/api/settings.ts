@@ -65,3 +65,35 @@ export function testClaude(): Promise<{ connected: boolean; model: string }> {
 export function testSpeech(): Promise<{ connected: boolean; region: string }> {
   return requestData<{ connected: boolean; region: string }>('/settings/ai/test-speech', { method: 'POST' })
 }
+
+/** AI phone booking agent (backend docs/ai-agent.md). The token itself is returned only once, on generate. */
+export interface AiAgentTokenStatus {
+  configured: boolean
+  created_at: string | null
+  last_used_at: string | null
+  expires_at: string | null
+  expired: boolean
+  account: { name: string; email: string; status: string } | null
+}
+
+export interface AiAgentTokenCreated extends AiAgentTokenStatus {
+  token: string
+  usage?: { base_url: string; header: string }
+}
+
+export function getAiAgentToken(): Promise<AiAgentTokenStatus> {
+  return requestData<AiAgentTokenStatus>('/settings/ai-agent/token')
+}
+
+/** Generates, or rotates (the old token stops working at once). No `expiresInDays` = never expires. */
+export function generateAiAgentToken(expiresInDays?: number): Promise<AiAgentTokenCreated> {
+  return requestData<AiAgentTokenCreated>('/settings/ai-agent/token', {
+    method: 'POST',
+    body: expiresInDays ? { expires_in_days: expiresInDays } : {},
+  })
+}
+
+/** 404 when there is no token to revoke. */
+export function revokeAiAgentToken(): Promise<AiAgentTokenStatus> {
+  return requestData<AiAgentTokenStatus>('/settings/ai-agent/token', { method: 'DELETE' })
+}

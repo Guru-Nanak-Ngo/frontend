@@ -972,6 +972,16 @@
     "discharge": {
       "collect": "Visit closed {time}. The card is no longer linked: collect it from the patient.",
       "noVisit": "No open visit. A card can be linked after check-in."
+    },
+    "atRegistration": {
+      "registered": "Registered. Patient number {number}.",
+      "title": "Give the patient a pass card",
+      "hint": "Scan an unused card to link it to this patient. A visit is opened if the patient doesn't have one; check-in for an appointment uses the same visit.",
+      "hintNoOpen": "Scan an unused card to link it to the patient's open visit.",
+      "skip": "Skip for now",
+      "toAppointment": "Continue to the appointment",
+      "toRecord": "Open the patient record",
+      "linked": "Card {code} is linked to this patient's visit."
     }
   },
   "settings": {
@@ -1031,6 +1041,41 @@
       "unreachable": "The server could not reach the service. Check the server's internet connection.",
       "failed": "The test failed. Try again in a minute.",
       "privacy": "When AI notes are on, consultation audio is sent to Azure Speech and transcripts to Anthropic (Claude), outside the hospital network. Only switch this on after the hospital's privacy sign-off (team request T1)."
+    },
+    "agent": {
+      "title": "AI phone booking agent: access token",
+      "intro": "The AI phone agent books, reschedules and cancels appointments through the hospital API using this token. It can't do anything else.",
+      "state": "Token",
+      "none": "No token",
+      "active": "Active",
+      "expired": "Expired",
+      "created": "Created",
+      "lastUsed": "Last used",
+      "neverUsed": "Never used",
+      "expires": "Expires",
+      "noExpiry": "Never expires",
+      "account": "Service account",
+      "suspended": "Suspended",
+      "generate": "Generate token",
+      "rotate": "Rotate token",
+      "revoke": "Revoke token",
+      "generateTitle": "Generate a token for the AI phone agent",
+      "rotateWarning": "Rotate the token? The old token stops working immediately, so the phone agent disconnects until its configuration is updated with the new one.",
+      "rotateConfirm": "Yes, rotate now",
+      "revokeWarning": "Revoke the token? The phone agent can no longer book appointments until a new token is generated.",
+      "revokeConfirm": "Yes, revoke",
+      "revoked": "Token revoked. The phone agent can no longer book appointments.",
+      "expiry": "Expiry",
+      "expiresAfter": "Expires after",
+      "days": "Days (1–730)",
+      "never": "Never expires (rotate it regularly)",
+      "daysRange": "Choose between 1 and {max} days.",
+      "copyNow": "Copy this token now. It will not be shown again.",
+      "token": "Access token",
+      "copy": "Copy",
+      "copied": "Copied",
+      "usage": "Put it in the agent's .env file (never in code or chat):",
+      "done": "I have copied it"
     }
   },
   "triage": {

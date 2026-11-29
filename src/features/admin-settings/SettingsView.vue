@@ -8,6 +8,8 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError } from '@/api/client'
+import { useAuthStore } from '@/stores/auth'
+import AiAgentTokenPanel from './AiAgentTokenPanel.vue'
 import {
   getSettingsGroup,
   listSettingsGroups,
@@ -23,6 +25,7 @@ import { useUnsavedChangesGuard } from '@/composables/useUnsavedChangesGuard'
 import { t } from '@/i18n'
 import { buildChanges, formFromGroup, inputKind, isSecretValue, validateSettings, type SettingsForm } from './settingsRules'
 
+const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
 
@@ -399,6 +402,8 @@ onMounted(loadGroups)
             <span v-if="dirty" class="dirty" role="status">{{ t('settings.unsaved', { count: Object.keys(changes).length }) }}</span>
           </div>
         </form>
+        <!-- Appointments: AI phone booking agent access (its own actions, outside the settings form) -->
+        <AiAgentTokenPanel v-if="group?.group === 'appointments' && auth.can('settings.update')" />
       </div>
     </template>
   </section>

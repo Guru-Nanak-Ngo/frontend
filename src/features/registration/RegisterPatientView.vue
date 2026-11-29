@@ -23,6 +23,7 @@ import {
   type ShaVerifyResult,
 } from '@/api/registration'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
+import RegisteredCardStep from '@/components/RegisteredCardStep.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { useUnsavedChangesGuard } from '@/composables/useUnsavedChangesGuard'
@@ -215,6 +216,14 @@ function fieldError(field: KycField): string | null {
   return key ? t(key) : null
 }
 
+const registered = ref<{ id: string; patient_no: string; full_name: string } | null>(null)
+
+async function leaveAfterRegistration(patientId: string): Promise<void> {
+  await router.replace(
+    appointmentId.value ? { name: 'appointment', params: { id: appointmentId.value } } : { name: 'patient', params: { id: patientId } },
+  )
+}
+
 async function submit(): Promise<void> {
   if (!patient.value || saving.value) return
   saveError.value = null
@@ -224,12 +233,11 @@ async function submit(): Promise<void> {
   try {
     const result = await registerPatient(patient.value.id, buildRegisterBody(form, method.value, verified.value?.request_id))
     done.value = true
-    notice.value = t('registration.done', { number: result.patient_no })
-    await router.replace(
-      appointmentId.value
-        ? { name: 'appointment', params: { id: appointmentId.value } }
-        : { name: 'patient', params: { id: result.id } },
-    )
+    notice.value = null
+    // Front office can give the patient a pass card before moving on.
+    patient.value = result
+    if (auth.can('tags.assign')) registered.value = { id: result.id, patient_no: result.patient_no, full_name: result.full_name }
+    else await leaveAfterRegistration(result.id)
   } catch (err) {
     if (err instanceof ApiError && err.kind === 'conflict') {
       // Another record is registered with this ID: find it so staff can merge.
@@ -273,7 +281,16 @@ async function submit(): Promise<void> {
         />
       </div>
 
-      <div v-if="patient.registration_status === 'registered'" class="info" role="status">
+      <RegisteredCardStep
+        v-if="registered"
+        :patient-id="registered.id"
+        :patient-name="registered.full_name"
+        :patient-no="registered.patient_no"
+        :continue-label="appointmentId ? t('cards.atRegistration.toAppointment') : t('cards.atRegistration.toRecord')"
+        @continue="leaveAfterRegistration(registered.id)"
+      />
+
+      <div v-else-if="patient.registration_status === 'registered'" class="info" role="status">
         <p>{{ t('registration.already') }}</p>
         <RouterLink :to="{ name: 'patient', params: { id: patient.id } }">{{ t('registration.openRecord') }}</RouterLink>
       </div>

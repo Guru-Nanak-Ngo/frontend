@@ -15,19 +15,19 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 | **Pass cards** | **Scan card** button on every screen, scan dialog with identity confirmation, link card, replace card, collect-the-card prompt after discharge | Scan: receptionist, nurse, doctor, lab, pharmacy, admins. Link: receptionist, nurse. Replace: receptionist, admins |
 | **Triage and vital signs** | Triage queue, vital signs with NEWS2 score, nurse confirms the priority | Nurse (vitals), doctors and admins view |
 | **Laboratory** | Lab worklist (STAT first), card check before collecting, specimen QR labels, results forms from the catalogue with flags and critical alerts, cancel with reason; **Lab** section on the patient record with **Order lab tests** | Lab technician; nurses and doctors view; doctors order |
-| **Pass-card inventory and printing** | Generate QR cards in batches, register RFID cards, inventory with counts and history, print A4 card sheets, stickers or thermal labels (QR drawn offline). **Link card** dialog right after check-in, and **Open visit and link card** for walk-ins | Create and print: receptionist, admins. View: nurse too |
+| **Pass-card inventory and printing** | Generate QR cards in batches, register RFID cards, inventory with counts and history, print A4 card sheets, stickers or thermal labels (QR drawn offline). **Link card** right after registration and after check-in, and **Open visit and link card** for walk-ins | Create and print: receptionist, admins. View: nurse too |
 | **Registration** | Today's provisional patients, duplicate check with scores and staff-confirmed merge, SHA verification by OTP, manual KYC | Receptionist, nurse, admins (merge: receptionist, admins) |
 | Reception board | Day board per doctor (now serving, queue), one-click approve, check in, start, complete | All staff with appointments |
 | Appointments | Booking with slot picker ("any doctor" or a chosen doctor), appointment page with timeline, reschedule, decline, cancel, no-show | Booking: receptionist, doctor, admins |
 | Patients | Register list and search, new patient, record page (banner, masked ID, insurance cover, card, history), edit, archive | View: most staff. Archive: admins |
 | Staff accounts | List, create, edit, roles, suspend, delete | Admins |
 | Roles and permissions | Role list, permission matrix, role editor | Admins |
-| **Settings** | Tabs per group (hospital, appointments, registration, triage, visits, laboratory, AI notes, billing, M-Pesa), forms drawn from the backend, masked secrets, M-Pesa test and rotate, Claude and Azure Speech connection tests with a privacy warning | **Super admin, hospital admin** |
+| **Settings** | Tabs per group (hospital, appointments, registration, triage, visits, laboratory, AI notes, billing, M-Pesa), forms drawn from the backend, masked secrets, M-Pesa test and rotate, Claude and Azure Speech connection tests with a privacy warning, **AI phone booking agent token** (generate, rotate, revoke; shown once) | **Super admin, hospital admin** |
 | Audit log | Filters, change details, links to records | Admins |
 
 Shared pieces: `PatientBanner`, `StatusBadge`, `ProgressStepper`, `QrScanInput`, `SlotPicker`, the reason-required confirm panels, and English and Kiswahili for all our own text.
 
-Quality: **269 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
+Quality: **275 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
 
 ## 2. Production
 
@@ -35,7 +35,7 @@ Quality: **269 tests**, type-check and lint pass. The production build makes no 
 | --- | --- |
 | Front end | `https://nanak-web.techlup.co.ke`, served by `server.mjs`, which forwards `/api` (no CORS needed) |
 | API | `https://nanak-api.techlup.co.ke/api/v1`. Sign-in works through the front end (checked 2026-11-29) |
-| Deployed build | **Older than `main`.** Redeploy `main` to get Settings, nurse triage, pass-card printing and the lab |
+| Deployed build | **Older than `main`.** Redeploy `main` to get Settings (including the phone agent token), nurse triage, pass-card printing, cards at registration and the lab |
 
 Redeploy: push `main` the way you deployed before (for example `git push dokku main`). Keep `VITE_API_BASE_URL` **unset**. See [deployment.md](deployment.md).
 
