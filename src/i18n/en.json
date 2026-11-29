@@ -1605,7 +1605,8 @@
       "open": "Open (to give or awaiting payment)",
       "search": "Search: patient or RX number",
       "empty": "No prescriptions here.",
-      "by": "{name}, {time}"
+      "by": "{name}, {time}",
+      "catalogue": "Drug catalogue and stock"
     },
     "counter": {
       "back": "Back to the pharmacy queue",
@@ -1641,6 +1642,91 @@
       "errors": {
         "quantity": "Enter a whole number, 0 or more.",
         "note": "Add a note explaining the change."
+      }
+    },
+    "catalogue": {
+      "heading": "Drug catalogue and stock",
+      "intro": "Prices and stock on hand. Dispensing deducts stock automatically; every restock and adjustment is audited.",
+      "add": "Add a drug",
+      "addTitle": "Add a drug",
+      "editTitle": "Edit {name}",
+      "save": "Save",
+      "added": "{name} added to the catalogue.",
+      "updated": "Drug updated.",
+      "search": "Search: name, generic name or code",
+      "lowOnly": "Low stock only (reorder list)",
+      "inactive": "Include inactive drugs",
+      "empty": "No drugs found.",
+      "noneLow": "Nothing is below its reorder level.",
+      "stock": "In stock",
+      "inStock": "{n} in stock",
+      "inactiveBadge": "Inactive",
+      "actions": "Actions",
+      "stockButton": "Stock",
+      "edit": "Edit",
+      "codeHint": "Letters, numbers, - and _. Saved in capitals, e.g. AMOX500. Can't be changed later.",
+      "unitHint": "What one unit is: tablet, capsule, bottle, tube…",
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "generic_name": "Generic name",
+        "form": "Form",
+        "strength": "Strength",
+        "unit": "Unit",
+        "unit_price": "Price per unit (KES)",
+        "reorder_level": "Reorder at",
+        "stock_quantity": "Opening stock",
+        "is_active": "Active (can be prescribed and dispensed)"
+      },
+      "forms": {
+        "tablet": "Tablet",
+        "capsule": "Capsule",
+        "syrup": "Syrup",
+        "suspension": "Suspension",
+        "injection": "Injection",
+        "cream": "Cream",
+        "ointment": "Ointment",
+        "drops": "Drops",
+        "inhaler": "Inhaler",
+        "sachet": "Sachet",
+        "other": "Other"
+      },
+      "errors": {
+        "required": "Required.",
+        "code": "Use letters, numbers, - and _ only (up to 30).",
+        "number": "Enter a number, 0 or more.",
+        "tooLong": "Too long."
+      }
+    },
+    "stock": {
+      "title": "Stock: {name}",
+      "onHand": "{n} {unit} on hand",
+      "reorderAt": "reorder at {n}",
+      "reason": "Reason",
+      "reasons": {
+        "restock": "Restock (delivery)",
+        "return": "Return",
+        "adjustment": "Adjustment",
+        "dispense": "Dispensed"
+      },
+      "change": "Change",
+      "addHint": "How many to add.",
+      "adjustHint": "Use a minus sign to remove, e.g. -5.",
+      "reference": "Reference (e.g. delivery note)",
+      "note": "Note (optional)",
+      "noteRequired": "Why? (required for an adjustment)",
+      "save": "Record",
+      "saved": "Stock updated: {n} {unit} on hand.",
+      "refused": "The change was refused. Stock can't go below zero, and only an adjustment can remove stock.",
+      "ledger": "Stock ledger",
+      "noMovements": "No stock movements yet.",
+      "when": "When",
+      "balance": "Balance",
+      "details": "Details",
+      "errors": {
+        "number": "Enter a whole number other than 0.",
+        "positive": "Restocks and returns add stock. Use an adjustment to remove stock.",
+        "noteRequired": "Explain the adjustment, e.g. \"expired\" or \"count correction\"."
       }
     }
   },

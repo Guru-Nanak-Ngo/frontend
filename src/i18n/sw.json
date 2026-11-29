@@ -1605,7 +1605,8 @@
       "open": "Yaliyo wazi (ya kutoa au yanasubiri malipo)",
       "search": "Tafuta: mgonjwa au nambari ya RX",
       "empty": "Hakuna maagizo hapa.",
-      "by": "{name}, {time}"
+      "by": "{name}, {time}",
+      "catalogue": "Orodha ya dawa na akiba"
     },
     "counter": {
       "back": "Rudi kwenye foleni ya duka la dawa",
@@ -1641,6 +1642,91 @@
       "errors": {
         "quantity": "Weka nambari kamili, 0 au zaidi.",
         "note": "Ongeza ujumbe unaoeleza mabadiliko."
+      }
+    },
+    "catalogue": {
+      "heading": "Orodha ya dawa na akiba",
+      "intro": "Bei na akiba iliyopo. Kutoa dawa hupunguza akiba yenyewe; kila uongezaji na marekebisho hukaguliwa.",
+      "add": "Ongeza dawa",
+      "addTitle": "Ongeza dawa",
+      "editTitle": "Hariri {name}",
+      "save": "Hifadhi",
+      "added": "{name} imeongezwa kwenye orodha.",
+      "updated": "Dawa imesasishwa.",
+      "search": "Tafuta: jina, jina la jumla au msimbo",
+      "lowOnly": "Akiba ndogo tu (orodha ya kuagiza)",
+      "inactive": "Jumuisha dawa zisizotumika",
+      "empty": "Hakuna dawa zilizopatikana.",
+      "noneLow": "Hakuna kilicho chini ya kiwango cha kuagiza.",
+      "stock": "Akiba",
+      "inStock": "{n} zipo",
+      "inactiveBadge": "Haitumiki",
+      "actions": "Vitendo",
+      "stockButton": "Akiba",
+      "edit": "Hariri",
+      "codeHint": "Herufi, nambari, - na _. Huhifadhiwa kwa herufi kubwa, kwa mfano AMOX500. Haiwezi kubadilishwa baadaye.",
+      "unitHint": "Kipande kimoja ni nini: kidonge, kapsuli, chupa, tyubu…",
+      "fields": {
+        "code": "Msimbo",
+        "name": "Jina",
+        "generic_name": "Jina la jumla",
+        "form": "Aina",
+        "strength": "Nguvu",
+        "unit": "Kipande",
+        "unit_price": "Bei kwa kipande (KES)",
+        "reorder_level": "Agiza ikifika",
+        "stock_quantity": "Akiba ya mwanzo",
+        "is_active": "Inatumika (inaweza kuagizwa na kutolewa)"
+      },
+      "forms": {
+        "tablet": "Kidonge",
+        "capsule": "Kapsuli",
+        "syrup": "Sharubati",
+        "suspension": "Mchanganyiko",
+        "injection": "Sindano",
+        "cream": "Krimu",
+        "ointment": "Marhamu",
+        "drops": "Matone",
+        "inhaler": "Kivuta pumzi",
+        "sachet": "Kifuko",
+        "other": "Nyingine"
+      },
+      "errors": {
+        "required": "Inahitajika.",
+        "code": "Tumia herufi, nambari, - na _ pekee (hadi 30).",
+        "number": "Weka nambari, 0 au zaidi.",
+        "tooLong": "Ndefu mno."
+      }
+    },
+    "stock": {
+      "title": "Akiba: {name}",
+      "onHand": "{n} {unit} zilizopo",
+      "reorderAt": "agiza ikifika {n}",
+      "reason": "Sababu",
+      "reasons": {
+        "restock": "Kuongeza (mzigo mpya)",
+        "return": "Kurudishwa",
+        "adjustment": "Marekebisho",
+        "dispense": "Zimetolewa"
+      },
+      "change": "Mabadiliko",
+      "addHint": "Idadi ya kuongeza.",
+      "adjustHint": "Tumia alama ya kutoa ili kuondoa, kwa mfano -5.",
+      "reference": "Kumbukumbu (kwa mfano hati ya mzigo)",
+      "note": "Ujumbe (si lazima)",
+      "noteRequired": "Kwa nini? (inahitajika kwa marekebisho)",
+      "save": "Rekodi",
+      "saved": "Akiba imesasishwa: {n} {unit} zilizopo.",
+      "refused": "Mabadiliko yamekataliwa. Akiba haiwezi kushuka chini ya sifuri, na marekebisho pekee yanaweza kuondoa akiba.",
+      "ledger": "Daftari la akiba",
+      "noMovements": "Bado hakuna mabadiliko ya akiba.",
+      "when": "Lini",
+      "balance": "Salio",
+      "details": "Maelezo",
+      "errors": {
+        "number": "Weka nambari kamili isiyo 0.",
+        "positive": "Kuongeza na kurudishwa huongeza akiba. Tumia marekebisho kuondoa akiba.",
+        "noteRequired": "Eleza marekebisho, kwa mfano \"imeisha muda\" au \"kusahihisha hesabu\"."
       }
     }
   },

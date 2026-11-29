@@ -78,6 +78,12 @@ const router = createRouter({
       meta: { permission: 'prescriptions.view' },
     },
     {
+      path: '/pharmacy/drugs',
+      name: 'drug-catalogue',
+      component: () => import('@/features/pharmacy/DrugCatalogueView.vue'),
+      meta: { permission: 'pharmacy.view' },
+    },
+    {
       path: '/pharmacy/prescriptions/:id',
       name: 'prescription',
       component: () => import('@/features/pharmacy/PrescriptionView.vue'),

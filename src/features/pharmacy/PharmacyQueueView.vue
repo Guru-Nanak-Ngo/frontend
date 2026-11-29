@@ -98,6 +98,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="buttons">
         <button v-if="canScan" type="button" @click="scanOpen = !scanOpen; scanned = null">{{ t('pharmacy.queue.scan') }}</button>
+        <RouterLink v-if="auth.can('pharmacy.view')" class="button secondary" :to="{ name: 'drug-catalogue' }">{{ t('pharmacy.queue.catalogue') }}</RouterLink>
       </div>
     </div>
 
