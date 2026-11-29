@@ -405,7 +405,7 @@
       "administration": "Usimamizi na utawala"
     },
     "signIn": "Ingia",
-    "patients": "Wagonjwa: tafadhali tumieni programu ya simu ya Hospitali ya Guru Nanak.",
+    "patients": "Wagonjwa: wekeni miadi mtandaoni, au tumieni programu ya simu ya Hospitali ya Guru Nanak.",
     "staffOnly": "Kwa wafanyakazi wa hospitali walioidhinishwa pekee. Kuingia na mabadiliko hurekodiwa kwenye kumbukumbu za ukaguzi.",
     "signInWithoutRole": "Ingia bila kuchagua jukumu",
     "chooseHint": "Chagua jukumu unalofanyia kazi leo. Utaingia kwa akaunti yako ya mfanyakazi.",
@@ -427,7 +427,8 @@
           "text": "Badilisha lugha wakati wowote kutoka upau wa juu."
         }
       }
-    }
+    },
+    "bookOnline": "Weka miadi mtandaoni"
   },
   "roleInfo": {
     "receptionist": "Usajili, ukaguzi wa SHA, miadi na foleni.",
@@ -1399,6 +1400,172 @@
       "tooMany": "Chagua vipimo visivyozidi {max}.",
       "refused": "Agizo la maabara halikukubaliwa.",
       "notesPlaceholder": "mfano Homa siku 3, chunguza malaria"
+    }
+  },
+  "publicBooking": {
+    "shell": {
+      "subtitle": "Miadi ya wagonjwa",
+      "nav": "Menyu ya wagonjwa",
+      "book": "Weka miadi",
+      "manage": "Dhibiti miadi yangu",
+      "call": "Unahitaji msaada? Piga {phone}",
+      "email": "Barua pepe: {email}",
+      "staff": "Kuingia kwa wafanyakazi",
+      "emergency": "Katika dharura, usiweke miadi mtandaoni: nenda idara ya dharura iliyo karibu au piga simu ya huduma za dharura."
+    },
+    "closed": {
+      "heading": "Kuweka miadi mtandaoni hakupatikani",
+      "call": "Tafadhali piga {phone} kuweka miadi.",
+      "callHospital": "Tafadhali piga simu hospitalini kuweka miadi."
+    },
+    "steps": {
+      "label": "Hatua za kuweka miadi",
+      "stepOf": "Hatua {n} kati ya {total}",
+      "clinic": "Kliniki",
+      "time": "Tarehe na saa",
+      "details": "Maelezo yako",
+      "review": "Thibitisha"
+    },
+    "book": {
+      "heading": "Weka miadi",
+      "intro": "Chagua kliniki na saa, kisha tuambie miadi ni ya nani. Huhitaji akaunti.",
+      "next": "Endelea",
+      "back": "Rudi",
+      "submit": "Weka miadi",
+      "submitting": "Inaweka miadi…",
+      "loading": "Inapakia kliniki…"
+    },
+    "clinic": {
+      "department": "Kliniki",
+      "choose": "Chagua kliniki",
+      "none": "Hakuna kliniki inayopokea miadi mtandaoni kwa sasa. Tafadhali piga simu hospitalini.",
+      "doctor": "Daktari",
+      "anyDoctor": "Daktari yeyote aliye wazi",
+      "loadingDoctors": "Inapakia madaktari…",
+      "visitType": "Aina ya ziara"
+    },
+    "time": {
+      "heading": "Chagua tarehe na saa",
+      "taken": "Saa hiyo haipatikani tena. Tafadhali chagua saa nyingine.",
+      "fee": "Ada ya kumwona daktari: {amount}",
+      "free": "Hakuna ada ya kuweka miadi hii mtandaoni.",
+      "selected": "Umechagua: {when}"
+    },
+    "details": {
+      "heading": "Miadi ni ya nani?",
+      "firstName": "Jina la kwanza",
+      "lastName": "Jina la mwisho",
+      "otherNames": "Majina mengine (si lazima)",
+      "gender": "Jinsia (si lazima)",
+      "genderChoose": "Sipendi kusema",
+      "genders": {
+        "male": "Mwanamume",
+        "female": "Mwanamke",
+        "other": "Nyingine"
+      },
+      "dob": "Tarehe ya kuzaliwa",
+      "dobHint": "Hutusaidia kupata rekodi yako iliyopo hospitalini.",
+      "phone": "Nambari ya simu",
+      "phoneHint": "Kwa mfano 0712345678. Ikiwa kuna ada, ombi la M-Pesa litatumwa kwa nambari hii.",
+      "email": "Barua pepe (si lazima)",
+      "emailHint": "Tutakutumia barua pepe kuhusu miadi hii.",
+      "reason": "Sababu ya ziara (si lazima)",
+      "reasonHint": "Maelezo mafupi kwa kliniki, kwa mfano \"maumivu ya jino kwa siku mbili\".",
+      "consent": "Ninakubali kwamba Hospitali ya Guru Nanak inaweza kutumia maelezo haya kusimamia miadi yangu na kuwasiliana nami kuihusu.",
+      "honeypot": "Acha sehemu hii tupu"
+    },
+    "review": {
+      "heading": "Kagua miadi yako",
+      "patient": "Mgonjwa",
+      "when": "Tarehe na saa",
+      "clinic": "Kliniki",
+      "doctor": "Daktari",
+      "visitType": "Aina ya ziara",
+      "fee": "Ada",
+      "phone": "Nambari ya simu",
+      "approvalNote": "Hospitali itathibitisha ombi lako. Utaona hali yake ukitafuta miadi yako.",
+      "paymentNote": "Baada ya kuweka miadi, utapokea ombi la M-Pesa kwenye simu yako ili ulipe na kuhifadhi nafasi yako."
+    },
+    "confirmation": {
+      "heading": "Miadi imepokelewa",
+      "referenceLabel": "Nambari ya kumbukumbu ya miadi yako",
+      "keep": "Andika nambari hii ya kumbukumbu. Utaihitaji pamoja na nambari yako ya simu ili kuona, kubadilisha au kughairi miadi hii.",
+      "manage": "Ona au badilisha miadi hii",
+      "another": "Weka miadi nyingine"
+    },
+    "summary": {
+      "reference": "Kumbukumbu",
+      "status": "Hali",
+      "rejectionReason": "Sababu: {reason}",
+      "cancellationReason": "Sababu ya kughairi: {reason}"
+    },
+    "status": {
+      "pending_payment": "Kamilisha malipo ya M-Pesa ili kuhifadhi nafasi yako.",
+      "pending": "Ombi limepokelewa. Tutathibitisha hivi karibuni.",
+      "approved": "Imethibitishwa. Tafadhali fika dakika 15 mapema.",
+      "checked_in": "Umesajiliwa kuwasili.",
+      "in_progress": "Miadi yako inaendelea.",
+      "completed": "Miadi hii imekamilika.",
+      "cancelled": "Miadi hii ilighairiwa.",
+      "rejected": "Hatukuweza kuthibitisha ombi hili.",
+      "no_show": "Miadi hii ilikosekana.",
+      "expired": "Nafasi hii imeisha muda kwa sababu malipo hayakupokelewa."
+    },
+    "manage": {
+      "heading": "Dhibiti miadi yangu",
+      "intro": "Weka nambari ya kumbukumbu ya miadi na nambari ya simu uliyotumia kuweka miadi.",
+      "reference": "Nambari ya kumbukumbu",
+      "referenceHint": "Kwa mfano APT-7K3QX9",
+      "phone": "Nambari ya simu",
+      "find": "Tafuta miadi yangu",
+      "finding": "Inatafuta…",
+      "notFound": "Hatukupata miadi yenye maelezo hayo. Kagua nambari ya kumbukumbu na nambari ya simu.",
+      "expired": "Kwa usalama wako, ukurasa huu umeisha muda. Tafadhali tafuta miadi yako tena.",
+      "another": "Tafuta miadi nyingine",
+      "refresh": "Onyesha upya",
+      "cancel": "Ghairi miadi",
+      "cancelConfirm": "Ghairi miadi hii? Nafasi itapewa mtu mwingine.",
+      "cancelReason": "Sababu (si lazima)",
+      "cancelYes": "Ndiyo, ighairi",
+      "cancelNo": "Baki na miadi yangu",
+      "cancelling": "Inaghairi…",
+      "cancelled": "Miadi yako imeghairiwa.",
+      "reschedule": "Badilisha tarehe au saa",
+      "rescheduleHeading": "Chagua saa mpya",
+      "rescheduleSave": "Thibitisha saa mpya",
+      "rescheduleSaving": "Inahifadhi…",
+      "rescheduleCancel": "Baki na saa ya sasa",
+      "rescheduled": "Miadi yako imehamishwa hadi saa mpya.",
+      "rescheduleUnavailable": "Kubadilisha miadi mtandaoni hakupatikani kwa kliniki hii. Tafadhali piga simu hospitalini kubadilisha miadi yako."
+    },
+    "payment": {
+      "heading": "Lipa kwa M-Pesa",
+      "prompt": "Angalia simu yako na uweke PIN yako ya M-Pesa ili kulipa {amount}.",
+      "countdown": "Muda uliobaki wa kulipa: {time}",
+      "checking": "Inasubiri malipo…",
+      "paid": "Malipo yamepokelewa. Risiti ya M-Pesa {receipt}.",
+      "paidNoReceipt": "Malipo yamepokelewa.",
+      "failed": "Malipo hayakukamilika.",
+      "retry": "Tuma ombi la M-Pesa tena",
+      "otherPhone": "Lipa kutoka nambari nyingine ya Safaricom (si lazima)",
+      "sending": "Inatuma…",
+      "sent": "Ombi jipya la M-Pesa limetumwa.",
+      "expired": "Muda wa kulipa umeisha na nafasi imeachiliwa.",
+      "bookAgain": "Weka miadi tena"
+    },
+    "errors": {
+      "required": "Sehemu hii inahitajika.",
+      "tooLong": "Hii ni ndefu mno.",
+      "date": "Weka tarehe sahihi.",
+      "dobFuture": "Tarehe ya kuzaliwa haiwezi kuwa siku zijazo.",
+      "phone": "Weka nambari ya simu ya Kenya, kwa mfano 0712345678.",
+      "email": "Weka barua pepe sahihi.",
+      "consent": "Tafadhali weka alama kwenye kisanduku kukubali kabla ya kuweka miadi.",
+      "department": "Tafadhali chagua kliniki.",
+      "slot": "Tafadhali chagua saa.",
+      "fix": "Tafadhali sahihisha sehemu zilizoangaziwa.",
+      "rateLimited": "Majaribio mengi mno kutoka mtandao huu. Tafadhali subiri dakika moja kisha ujaribu tena.",
+      "closed": "Kuweka miadi mtandaoni hakupatikani kwa sasa. Tafadhali piga simu hospitalini."
     }
   }
 }

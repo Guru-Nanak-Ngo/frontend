@@ -35,6 +35,7 @@ describe('WelcomeView', () => {
       routes: [
         { path: '/', name: 'welcome', component: WelcomeView },
         { path: '/login', name: 'login', component: { template: '<div />' } },
+        { path: '/book', name: 'public-book', component: { template: '<div />' } },
       ],
     })
     await router.push('/')
@@ -43,7 +44,8 @@ describe('WelcomeView', () => {
     expect(tiles).toHaveLength(STAFF_ROLES.length)
     expect(tiles.map((a) => a.attributes('href'))).toContain('/login?role=nurse')
     expect(wrapper.text()).toContain('Nurse')
-    expect(wrapper.text()).toContain('Patients: please use')
+    expect(wrapper.text()).toContain('Patients: book online')
+    expect(wrapper.find('a.book-online').attributes('href')).toBe('/book')
     // Side panel: about text, and a decorative pulse hidden from screen readers.
     expect(wrapper.find('aside').attributes('aria-label')).toBe('About the system')
     expect(wrapper.text()).toContain('Right patient, right record')

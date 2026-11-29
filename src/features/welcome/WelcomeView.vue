@@ -65,7 +65,10 @@ const groups = computed(() =>
       </section>
 
       <footer class="notes">
-        <p class="patients">{{ t('welcome.patients') }}</p>
+        <p class="patients">
+          {{ t('welcome.patients') }}
+          <RouterLink class="book-online" :to="{ name: 'public-book' }">{{ t('welcome.bookOnline') }} →</RouterLink>
+        </p>
         <p class="muted">{{ t('welcome.staffOnly') }}</p>
         <p class="muted">
           <RouterLink :to="{ name: 'login' }">{{ t('welcome.signInWithoutRole') }}</RouterLink>
@@ -335,6 +338,11 @@ const groups = computed(() =>
 
 .notes p {
   margin: var(--space-2) 0;
+}
+
+.book-online {
+  margin-left: var(--space-2);
+  font-weight: 700;
 }
 
 .patients {

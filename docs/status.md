@@ -18,6 +18,7 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 | **Pass-card inventory and printing** | Generate QR cards in batches, register RFID cards, inventory with counts and history, print A4 card sheets, stickers or thermal labels (QR drawn offline). **Link card** right after registration and after check-in, and **Open visit and link card** for walk-ins | Create and print: receptionist, admins. View: nurse too |
 | **Registration** | Today's provisional patients, duplicate check with scores and staff-confirmed merge, SHA verification by OTP, manual KYC | Receptionist, nurse, admins (merge: receptionist, admins) |
 | Reception board | Day board per doctor (now serving, queue), one-click approve, check in, start, complete | All staff with appointments |
+| **Public booking site** | Patients book without an account (`/book`): clinic, any or chosen doctor, time, details, confirm, reference. **Manage my booking** (`/my-booking`): look up, cancel, reschedule. M-Pesa payment with countdown and retry when fees are on | Patients (no sign-in) |
 | Appointments | Booking with slot picker ("any doctor" or a chosen doctor), appointment page with timeline, reschedule, decline, cancel, no-show | Booking: receptionist, doctor, admins |
 | Patients | Register list and search, new patient, record page (banner, masked ID, insurance cover, card, history), edit, archive | View: most staff. Archive: admins |
 | Staff accounts | List, create, edit, roles, suspend, delete | Admins |
@@ -27,7 +28,7 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 
 Shared pieces: `PatientBanner`, `StatusBadge`, `ProgressStepper`, `QrScanInput`, `SlotPicker`, the reason-required confirm panels, and English and Kiswahili for all our own text.
 
-Quality: **275 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
+Quality: **322 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
 
 ## 2. Production
 

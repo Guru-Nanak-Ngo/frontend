@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import { computed, watchEffect } from 'vue'
-import { RouterLink, RouterView, useRouter } from 'vue-router'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { visibleNavItems } from '@/app/navigation'
 import BrandLogo from '@/components/BrandLogo.vue'
 import ScanResultDialog from '@/components/ScanResultDialog.vue'
+import PatientShell from '@/features/public-booking/PatientShell.vue'
 import { useScanDialog } from '@/composables/useScanDialog'
 import { locale, locales, setLocale, t, type Locale } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
 const router = useRouter()
+const route = useRoute()
+/** Public patient pages get their own shell, never the staff header. */
+const patientLayout = computed(() => route.meta.layout === 'patient')
 
 const signedIn = computed(() => auth.isAuthenticated && auth.isWebUser)
 /** Every station scans cards from the same button and dialog. */
@@ -42,55 +46,58 @@ async function signOut() {
 </script>
 
 <template>
-  <a class="visually-hidden skip-link" href="#main">{{ t('app.skipToContent') }}</a>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="header-top">
-        <RouterLink class="brand" :to="signedIn ? { name: 'home' } : { name: 'welcome' }">
-          <BrandLogo variant="emblem" />
-          <span class="brand-text">
-            <span class="brand-name">{{ t('app.title') }}</span>
-            <span class="brand-sub">{{ t('app.subtitle') }}</span>
-          </span>
-        </RouterLink>
-
-        <div class="header-end">
-          <button v-if="canScan" type="button" class="scan-card" @click="openScanDialog">
-            <span aria-hidden="true">▣</span> {{ t('cards.scan.button') }}
-          </button>
-          <RouterLink v-if="signedIn && auth.user" class="user" :to="{ name: 'account' }" :title="t('nav.account')">
-            <span class="avatar" aria-hidden="true">{{ auth.user.name.trim().charAt(0).toUpperCase() }}</span>
-            <span class="user-text">
-              <span class="user-name">{{ auth.user.name }}</span>
-              <span v-if="headerRole" class="user-role">{{ headerRole }}</span>
+  <PatientShell v-if="patientLayout" />
+  <template v-else>
+    <a class="visually-hidden skip-link" href="#main">{{ t('app.skipToContent') }}</a>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <RouterLink class="brand" :to="signedIn ? { name: 'home' } : { name: 'welcome' }">
+            <BrandLogo variant="emblem" />
+            <span class="brand-text">
+              <span class="brand-name">{{ t('app.title') }}</span>
+              <span class="brand-sub">{{ t('app.subtitle') }}</span>
             </span>
-            <span class="visually-hidden">{{ t('nav.account') }}</span>
           </RouterLink>
-          <button v-if="auth.isAuthenticated" type="button" class="sign-out" @click="signOut">
-            {{ t('auth.signOut') }}
-          </button>
-          <label class="locale">
-            <span class="visually-hidden">{{ t('app.language') }}</span>
-            <select :value="locale" :aria-label="t('app.language')" @change="onLocaleChange">
-              <option v-for="code in locales" :key="code" :value="code">{{ t(`app.languages.${code}`) }}</option>
-            </select>
-          </label>
-        </div>
-      </div>
 
-      <nav v-if="menu.length" class="menu" :aria-label="t('app.mainNav')">
-        <RouterLink :to="{ name: 'home' }" exact-active-class="active">{{ t('nav.home') }}</RouterLink>
-        <RouterLink v-for="item in menu" :key="item.to" :to="item.to" active-class="active">
-          {{ t(item.labelKey) }}
-        </RouterLink>
-      </nav>
-    </div>
-    <div class="accent-bar" aria-hidden="true"></div>
-  </header>
-  <main id="main" tabindex="-1">
-    <RouterView />
-  </main>
-  <ScanResultDialog v-if="canScan" :open="scanOpen" @close="closeScanDialog" />
+          <div class="header-end">
+            <button v-if="canScan" type="button" class="scan-card" @click="openScanDialog">
+              <span aria-hidden="true">▣</span> {{ t('cards.scan.button') }}
+            </button>
+            <RouterLink v-if="signedIn && auth.user" class="user" :to="{ name: 'account' }" :title="t('nav.account')">
+              <span class="avatar" aria-hidden="true">{{ auth.user.name.trim().charAt(0).toUpperCase() }}</span>
+              <span class="user-text">
+                <span class="user-name">{{ auth.user.name }}</span>
+                <span v-if="headerRole" class="user-role">{{ headerRole }}</span>
+              </span>
+              <span class="visually-hidden">{{ t('nav.account') }}</span>
+            </RouterLink>
+            <button v-if="auth.isAuthenticated" type="button" class="sign-out" @click="signOut">
+              {{ t('auth.signOut') }}
+            </button>
+            <label class="locale">
+              <span class="visually-hidden">{{ t('app.language') }}</span>
+              <select :value="locale" :aria-label="t('app.language')" @change="onLocaleChange">
+                <option v-for="code in locales" :key="code" :value="code">{{ t(`app.languages.${code}`) }}</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <nav v-if="menu.length" class="menu" :aria-label="t('app.mainNav')">
+          <RouterLink :to="{ name: 'home' }" exact-active-class="active">{{ t('nav.home') }}</RouterLink>
+          <RouterLink v-for="item in menu" :key="item.to" :to="item.to" active-class="active">
+            {{ t(item.labelKey) }}
+          </RouterLink>
+        </nav>
+      </div>
+      <div class="accent-bar" aria-hidden="true"></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <RouterView />
+    </main>
+    <ScanResultDialog v-if="canScan" :open="scanOpen" @close="closeScanDialog" />
+  </template>
 </template>
 
 <style scoped>
