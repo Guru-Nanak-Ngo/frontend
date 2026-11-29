@@ -22,7 +22,8 @@
     "settings": "Settings",
     "triage": "Triage",
     "tags": "Pass cards",
-    "lab": "Lab"
+    "lab": "Lab",
+    "doctor": "Doctor queue"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -42,7 +43,8 @@
       "settings": "Hospital details, booking rules, registration, triage, billing and M-Pesa.",
       "triage": "Patients waiting for triage: record vital signs and set the priority.",
       "tags": "Create, print and manage patient pass cards (QR and RFID).",
-      "lab": "Lab worklist: collect samples, print specimen labels and enter results."
+      "lab": "Lab worklist: collect samples, print specimen labels and enter results.",
+      "doctor": "Your patients for today: triage priority, lab results ready, and consultations."
     }
   },
   "notFound": {
@@ -1566,6 +1568,200 @@
       "fix": "Please correct the highlighted fields.",
       "rateLimited": "Too many attempts from this network. Please wait a minute and try again.",
       "closed": "Online booking is currently unavailable. Please call the hospital."
+    }
+  },
+  "pharmacy": {
+    "status": {
+      "pending": "At the pharmacy",
+      "awaiting_payment": "Awaiting payment",
+      "dispensed": "Dispensed",
+      "partially_dispensed": "Partly dispensed",
+      "cancelled": "Cancelled"
+    }
+  },
+  "doctor": {
+    "queue": {
+      "heading": "Doctor queue",
+      "intro": "In consultation first, then lab results ready, then emergency, urgent and standard. Refreshes every 30 seconds.",
+      "date": "Date",
+      "mine": "Only my patients",
+      "refresh": "Refresh",
+      "ready": "Ready for the doctor ({n})",
+      "empty": "No triaged patients are waiting.",
+      "number": "Queue number",
+      "age": "{age} yrs",
+      "checkedIn": "checked in {time}",
+      "inConsultation": "In consultation",
+      "labReady": "Lab results ready",
+      "labCritical": "Lab: CRITICAL result",
+      "labPartial": "Lab: {ready} of {total} ready",
+      "labOpen": "At the lab ({n})",
+      "start": "Start consultation",
+      "continue": "Open consultation",
+      "awaitingTriage": "Checked in, awaiting triage ({n})",
+      "noneAwaiting": "Nobody is waiting for the nurse.",
+      "waitingNurse": "waiting for vital signs"
+    },
+    "consultation": {
+      "back": "Back to the doctor queue",
+      "heading": "Consultation",
+      "forbidden": "Only the doctor running this consultation can open it.",
+      "status": {
+        "awaiting_consent": "Waiting for consent",
+        "recording": "Recording",
+        "paused": "Paused",
+        "processing": "Writing the draft",
+        "draft_ready": "Draft ready to review",
+        "failed": "Draft failed",
+        "signed": "Signed",
+        "cancelled": "Cancelled"
+      },
+      "vitals": {
+        "temperature": "Temperature",
+        "pulse": "Pulse",
+        "bp": "Blood pressure",
+        "rr": "Breathing rate",
+        "spo2": "SpO₂",
+        "weight": "Weight"
+      },
+      "sessionHeading": "Consultation in progress",
+      "sessionHint": "Record on the Take Notes app, or type observations here. Stop the consultation when you're ready to write and sign the notes.",
+      "consentQuestion": "Has the patient agreed to this consultation being recorded?",
+      "consentPrivacy": "Audio is never stored. Speech is transcribed by Microsoft Azure and the draft notes are written by Anthropic Claude.",
+      "language": "Language",
+      "consentYes": "Yes, the patient agrees",
+      "transcript": "Transcript so far",
+      "typeNote": "Type an observation",
+      "addNote": "Add to the notes",
+      "pause": "Pause",
+      "resume": "Resume",
+      "draftNow": "Draft the notes now",
+      "stop": "Stop consultation",
+      "processing": "Claude is writing the draft notes…",
+      "processingHint": "This usually takes 10 to 60 seconds. The page updates by itself.",
+      "regenerateConfirm": "Write a new draft? Your unsaved edits will be replaced.",
+      "signConfirm": "Sign these notes? Signed notes become part of the medical record and can't be changed.",
+      "done": {
+        "consent": "Consent recorded.",
+        "pause": "Recording paused.",
+        "resume": "Recording resumed.",
+        "stop": "Consultation stopped.",
+        "draft": "Drafting the notes…",
+        "saved": "Notes saved.",
+        "signed": "Notes signed."
+      }
+    },
+    "notes": {
+      "heading": "Review and sign the notes",
+      "aiDraft": "AI draft",
+      "aiHint": "Written by AI from the transcript and vitals. Check every line: you are signing it.",
+      "aiFailed": "The AI draft failed:",
+      "redFlags": "Red flags",
+      "missing": "Missing information",
+      "fields": {
+        "chief_complaint": "Chief complaint",
+        "history_of_present_illness": "History of present illness",
+        "examination": "Examination",
+        "assessment": "Assessment",
+        "diagnoses": "Diagnoses",
+        "plan": "Plan",
+        "medications": "Medications",
+        "investigations": "Investigations",
+        "follow_up": "Follow-up",
+        "patient_advice": "Advice to the patient"
+      },
+      "diagnosesHint": "Add an ICD-10 code when you know it, e.g. J02.9.",
+      "diagnosis": "Diagnosis",
+      "icd10": "ICD-10",
+      "certainty": "Certainty",
+      "certainties": {
+        "provisional": "Provisional",
+        "confirmed": "Confirmed",
+        "differential": "Differential"
+      },
+      "addDiagnosis": "Add a diagnosis",
+      "medicationsHint": "What you plan to give. Send it to the pharmacy with Prescribe below.",
+      "medication": "Drug",
+      "dose": "Dose",
+      "route": "Route",
+      "frequency": "Frequency",
+      "duration": "Duration",
+      "addMedication": "Add a medication",
+      "removeRow": "Remove this row",
+      "onePerLine": "One per line.",
+      "completeAppointment": "Also complete the appointment when I sign",
+      "save": "Save draft",
+      "regenerate": "Write a new AI draft",
+      "sign": "Sign notes",
+      "signedHeading": "Signed notes",
+      "signedBy": "Signed by {name}, {time}",
+      "errors": {
+        "diagnosis": "Describe the diagnosis, or remove the row.",
+        "icd10": "This doesn't look like an ICD-10 code (e.g. J02.9).",
+        "medication": "Name the drug, or remove the row.",
+        "sign": "Add at least an assessment or a plan before signing."
+      }
+    },
+    "prescribe": {
+      "sectionTitle": "Prescriptions",
+      "open": "Prescribe",
+      "noVisit": "The patient has no open visit, so a prescription can't be written.",
+      "none": "No prescriptions on this visit yet.",
+      "heading": "New prescription",
+      "search": "Find a drug",
+      "searchPlaceholder": "Name or code, at least 2 letters",
+      "useNotes": "Use the consultation notes",
+      "noMedications": "The notes have no medications to copy.",
+      "prefilled": "{n} drugs copied from the notes. Check each one.",
+      "inStock": "{n} in stock",
+      "outOfStock": "Out of stock",
+      "notStocked": "Not stocked here: add \"{name}\" by name",
+      "empty": "Search for a drug to add it.",
+      "unnamed": "Unnamed drug",
+      "freeText": "Buy outside",
+      "remove": "Remove this drug",
+      "drugName": "Drug name",
+      "dose": "Dose",
+      "doseUnits": "Units per dose",
+      "route": "Route",
+      "routes": {
+        "oral": "Oral",
+        "topical": "Topical",
+        "inhaled": "Inhaled",
+        "iv": "IV",
+        "im": "IM",
+        "sc": "Subcutaneous",
+        "rectal": "Rectal",
+        "eye": "Eye",
+        "ear": "Ear",
+        "nasal": "Nasal"
+      },
+      "frequency": "Frequency",
+      "choose": "Choose…",
+      "frequencies": {
+        "od": "Once daily",
+        "bd": "Twice daily",
+        "tds": "Three times daily",
+        "qid": "Four times daily",
+        "nocte": "At night",
+        "stat": "Once, now",
+        "weekly": "Weekly",
+        "prn": "When needed"
+      },
+      "days": "Days",
+      "quantity": "Quantity",
+      "quantityHint": "Leave empty to work it out (needed for \"when needed\").",
+      "instructions": "Instructions",
+      "notes": "Note for the pharmacy (e.g. diagnosis)",
+      "send": "Send to the pharmacy",
+      "sent": "Prescription {no} sent to the pharmacy.",
+      "errors": {
+        "drug": "Choose a drug or type its name.",
+        "frequency": "Choose how often.",
+        "duration": "At most 365 days.",
+        "quantity": "Enter the quantity (needed when there's no duration or it's \"when needed\").",
+        "number": "Units, days and quantity must be whole numbers."
+      }
     }
   }
 }

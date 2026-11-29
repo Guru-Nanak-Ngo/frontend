@@ -60,6 +60,18 @@ const router = createRouter({
       meta: { permission: 'appointments.view' },
     },
     {
+      path: '/doctor',
+      name: 'doctor-queue',
+      component: () => import('@/features/doctor/DoctorQueueView.vue'),
+      meta: { permission: 'consultations.view' },
+    },
+    {
+      path: '/consultations/:id',
+      name: 'consultation',
+      component: () => import('@/features/doctor/ConsultationView.vue'),
+      meta: { permission: 'consultations.view' },
+    },
+    {
       path: '/triage',
       name: 'triage-queue',
       component: () => import('@/features/triage/TriageQueueView.vue'),

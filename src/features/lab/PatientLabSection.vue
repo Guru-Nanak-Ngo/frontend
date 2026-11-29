@@ -16,7 +16,8 @@ import { formatDateTime } from '@/i18n/format'
 import { useAuthStore } from '@/stores/auth'
 import LabOrderForm from './LabOrderForm.vue'
 
-const props = defineProps<{ patientId: string }>()
+/** `consultationId` links new orders to the doctor's consultation. */
+const props = defineProps<{ patientId: string; consultationId?: string }>()
 
 const auth = useAuthStore()
 const orders = ref<LabOrder[]>([])
@@ -63,7 +64,13 @@ onMounted(load)
     <p v-if="canOrder && !loading && !activeVisit && !error" class="hint">{{ t('lab.orderForm.noVisit') }}</p>
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
 
-    <LabOrderForm v-if="ordering && activeVisit" :visit-id="activeVisit.id" @done="onOrdered" @cancel="ordering = false" />
+    <LabOrderForm
+      v-if="ordering && activeVisit"
+      :visit-id="activeVisit.id"
+      :consultation-id="props.consultationId"
+      @done="onOrdered"
+      @cancel="ordering = false"
+    />
 
     <p v-if="loading" class="state-message" role="status">{{ t('common.loading') }}</p>
     <ApiErrorMessage v-else-if="error" :error="error">

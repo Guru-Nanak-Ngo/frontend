@@ -22,7 +22,8 @@
     "settings": "Mipangilio",
     "triage": "Uchunguzi wa awali",
     "tags": "Kadi za wagonjwa",
-    "lab": "Maabara"
+    "lab": "Maabara",
+    "doctor": "Foleni ya daktari"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -42,7 +43,8 @@
       "settings": "Taarifa za hospitali, sheria za miadi, usajili, uchunguzi wa awali, malipo na M-Pesa.",
       "triage": "Wagonjwa wanaosubiri uchunguzi wa awali: rekodi vipimo muhimu na weka kipaumbele.",
       "tags": "Unda, chapisha na simamia kadi za wagonjwa (QR na RFID).",
-      "lab": "Orodha ya maabara: chukua sampuli, chapisha lebo za sampuli na weka matokeo."
+      "lab": "Orodha ya maabara: chukua sampuli, chapisha lebo za sampuli na weka matokeo.",
+      "doctor": "Wagonjwa wako wa leo: kipaumbele cha triage, majibu ya maabara, na mashauriano."
     }
   },
   "notFound": {
@@ -1566,6 +1568,200 @@
       "fix": "Tafadhali sahihisha sehemu zilizoangaziwa.",
       "rateLimited": "Majaribio mengi mno kutoka mtandao huu. Tafadhali subiri dakika moja kisha ujaribu tena.",
       "closed": "Kuweka miadi mtandaoni hakupatikani kwa sasa. Tafadhali piga simu hospitalini."
+    }
+  },
+  "pharmacy": {
+    "status": {
+      "pending": "Katika duka la dawa",
+      "awaiting_payment": "Inasubiri malipo",
+      "dispensed": "Imetolewa",
+      "partially_dispensed": "Imetolewa sehemu",
+      "cancelled": "Imeghairiwa"
+    }
+  },
+  "doctor": {
+    "queue": {
+      "heading": "Foleni ya daktari",
+      "intro": "Aliye kwenye mashauriano kwanza, kisha majibu ya maabara yaliyo tayari, kisha dharura, haraka na kawaida. Inasasishwa kila sekunde 30.",
+      "date": "Tarehe",
+      "mine": "Wagonjwa wangu tu",
+      "refresh": "Onyesha upya",
+      "ready": "Tayari kwa daktari ({n})",
+      "empty": "Hakuna mgonjwa aliyepitia triage anayesubiri.",
+      "number": "Nambari ya foleni",
+      "age": "Miaka {age}",
+      "checkedIn": "aliwasili {time}",
+      "inConsultation": "Kwenye mashauriano",
+      "labReady": "Majibu ya maabara tayari",
+      "labCritical": "Maabara: jibu HATARI",
+      "labPartial": "Maabara: {ready} kati ya {total} tayari",
+      "labOpen": "Yuko maabara ({n})",
+      "start": "Anza mashauriano",
+      "continue": "Fungua mashauriano",
+      "awaitingTriage": "Wamewasili, wanasubiri triage ({n})",
+      "noneAwaiting": "Hakuna anayesubiri muuguzi.",
+      "waitingNurse": "anasubiri vipimo vya mwili"
+    },
+    "consultation": {
+      "back": "Rudi kwenye foleni ya daktari",
+      "heading": "Mashauriano",
+      "forbidden": "Ni daktari anayeendesha mashauriano haya pekee anayeweza kuyafungua.",
+      "status": {
+        "awaiting_consent": "Inasubiri ridhaa",
+        "recording": "Inarekodi",
+        "paused": "Imesitishwa",
+        "processing": "Inaandika rasimu",
+        "draft_ready": "Rasimu tayari kukaguliwa",
+        "failed": "Rasimu imeshindwa",
+        "signed": "Imetiwa sahihi",
+        "cancelled": "Imeghairiwa"
+      },
+      "vitals": {
+        "temperature": "Joto",
+        "pulse": "Mapigo ya moyo",
+        "bp": "Shinikizo la damu",
+        "rr": "Kasi ya kupumua",
+        "spo2": "SpO₂",
+        "weight": "Uzito"
+      },
+      "sessionHeading": "Mashauriano yanaendelea",
+      "sessionHint": "Rekodi kwenye programu ya Take Notes, au andika uchunguzi hapa. Simamisha mashauriano ukiwa tayari kuandika na kutia sahihi maelezo.",
+      "consentQuestion": "Je, mgonjwa amekubali mashauriano haya yarekodiwe?",
+      "consentPrivacy": "Sauti haihifadhiwi kamwe. Maneno yanaandikwa na Microsoft Azure na rasimu ya maelezo inaandikwa na Anthropic Claude.",
+      "language": "Lugha",
+      "consentYes": "Ndiyo, mgonjwa amekubali",
+      "transcript": "Nakala hadi sasa",
+      "typeNote": "Andika uchunguzi",
+      "addNote": "Ongeza kwenye maelezo",
+      "pause": "Sitisha",
+      "resume": "Endelea",
+      "draftNow": "Andika rasimu sasa",
+      "stop": "Simamisha mashauriano",
+      "processing": "Claude anaandika rasimu ya maelezo…",
+      "processingHint": "Kwa kawaida huchukua sekunde 10 hadi 60. Ukurasa utajisasisha wenyewe.",
+      "regenerateConfirm": "Andika rasimu mpya? Mabadiliko yako ambayo hayajahifadhiwa yatafutwa.",
+      "signConfirm": "Tia sahihi maelezo haya? Maelezo yaliyotiwa sahihi yanakuwa sehemu ya rekodi ya matibabu na hayawezi kubadilishwa.",
+      "done": {
+        "consent": "Ridhaa imerekodiwa.",
+        "pause": "Kurekodi kumesitishwa.",
+        "resume": "Kurekodi kumeendelea.",
+        "stop": "Mashauriano yamesimamishwa.",
+        "draft": "Inaandika maelezo…",
+        "saved": "Maelezo yamehifadhiwa.",
+        "signed": "Maelezo yametiwa sahihi."
+      }
+    },
+    "notes": {
+      "heading": "Kagua na utie sahihi maelezo",
+      "aiDraft": "Rasimu ya AI",
+      "aiHint": "Imeandikwa na AI kutoka kwenye nakala na vipimo. Kagua kila mstari: wewe ndiye unayetia sahihi.",
+      "aiFailed": "Rasimu ya AI imeshindwa:",
+      "redFlags": "Ishara za hatari",
+      "missing": "Taarifa zinazokosekana",
+      "fields": {
+        "chief_complaint": "Malalamiko makuu",
+        "history_of_present_illness": "Historia ya ugonjwa wa sasa",
+        "examination": "Uchunguzi",
+        "assessment": "Tathmini",
+        "diagnoses": "Utambuzi",
+        "plan": "Mpango",
+        "medications": "Dawa",
+        "investigations": "Vipimo",
+        "follow_up": "Ufuatiliaji",
+        "patient_advice": "Ushauri kwa mgonjwa"
+      },
+      "diagnosesHint": "Ongeza msimbo wa ICD-10 ukiujua, kwa mfano J02.9.",
+      "diagnosis": "Utambuzi",
+      "icd10": "ICD-10",
+      "certainty": "Uhakika",
+      "certainties": {
+        "provisional": "Wa muda",
+        "confirmed": "Umethibitishwa",
+        "differential": "Tofauti"
+      },
+      "addDiagnosis": "Ongeza utambuzi",
+      "medicationsHint": "Unachopanga kutoa. Kipeleke kwenye duka la dawa kwa Andika dawa hapa chini.",
+      "medication": "Dawa",
+      "dose": "Kipimo",
+      "route": "Njia",
+      "frequency": "Mara ngapi",
+      "duration": "Muda",
+      "addMedication": "Ongeza dawa",
+      "removeRow": "Ondoa mstari huu",
+      "onePerLine": "Kimoja kwa kila mstari.",
+      "completeAppointment": "Pia kamilisha miadi nikitia sahihi",
+      "save": "Hifadhi rasimu",
+      "regenerate": "Andika rasimu mpya ya AI",
+      "sign": "Tia sahihi maelezo",
+      "signedHeading": "Maelezo yaliyotiwa sahihi",
+      "signedBy": "Yametiwa sahihi na {name}, {time}",
+      "errors": {
+        "diagnosis": "Eleza utambuzi, au ondoa mstari.",
+        "icd10": "Huu hauonekani kama msimbo wa ICD-10 (kwa mfano J02.9).",
+        "medication": "Taja dawa, au ondoa mstari.",
+        "sign": "Ongeza angalau tathmini au mpango kabla ya kutia sahihi."
+      }
+    },
+    "prescribe": {
+      "sectionTitle": "Maagizo ya dawa",
+      "open": "Andika dawa",
+      "noVisit": "Mgonjwa hana ziara iliyo wazi, kwa hiyo agizo la dawa haliwezi kuandikwa.",
+      "none": "Bado hakuna maagizo ya dawa kwenye ziara hii.",
+      "heading": "Agizo jipya la dawa",
+      "search": "Tafuta dawa",
+      "searchPlaceholder": "Jina au msimbo, angalau herufi 2",
+      "useNotes": "Tumia maelezo ya mashauriano",
+      "noMedications": "Maelezo hayana dawa za kunakili.",
+      "prefilled": "Dawa {n} zimenakiliwa kutoka kwenye maelezo. Kagua kila moja.",
+      "inStock": "{n} zipo",
+      "outOfStock": "Hazipo",
+      "notStocked": "Haipatikani hapa: ongeza \"{name}\" kwa jina",
+      "empty": "Tafuta dawa ili kuiongeza.",
+      "unnamed": "Dawa isiyo na jina",
+      "freeText": "Inunuliwe nje",
+      "remove": "Ondoa dawa hii",
+      "drugName": "Jina la dawa",
+      "dose": "Kipimo",
+      "doseUnits": "Vipande kwa kila dozi",
+      "route": "Njia",
+      "routes": {
+        "oral": "Kwa mdomo",
+        "topical": "Ya kupaka",
+        "inhaled": "Ya kuvuta",
+        "iv": "Mshipani (IV)",
+        "im": "Msuli (IM)",
+        "sc": "Chini ya ngozi",
+        "rectal": "Njia ya haja kubwa",
+        "eye": "Jicho",
+        "ear": "Sikio",
+        "nasal": "Pua"
+      },
+      "frequency": "Mara ngapi",
+      "choose": "Chagua…",
+      "frequencies": {
+        "od": "Mara moja kwa siku",
+        "bd": "Mara mbili kwa siku",
+        "tds": "Mara tatu kwa siku",
+        "qid": "Mara nne kwa siku",
+        "nocte": "Usiku",
+        "stat": "Mara moja, sasa",
+        "weekly": "Kila wiki",
+        "prn": "Inapohitajika"
+      },
+      "days": "Siku",
+      "quantity": "Idadi",
+      "quantityHint": "Acha tupu ili ihesabiwe (inahitajika kwa \"inapohitajika\").",
+      "instructions": "Maelekezo",
+      "notes": "Ujumbe kwa duka la dawa (kwa mfano utambuzi)",
+      "send": "Tuma kwenye duka la dawa",
+      "sent": "Agizo {no} limetumwa kwenye duka la dawa.",
+      "errors": {
+        "drug": "Chagua dawa au andika jina lake.",
+        "frequency": "Chagua mara ngapi.",
+        "duration": "Siku 365 zaidi.",
+        "quantity": "Weka idadi (inahitajika bila muda au ikiwa ni \"inapohitajika\").",
+        "number": "Vipande, siku na idadi lazima ziwe nambari kamili."
+      }
     }
   }
 }
