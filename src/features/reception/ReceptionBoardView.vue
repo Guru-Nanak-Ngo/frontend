@@ -11,6 +11,7 @@ import { getBoard, runAppointmentAction, type Appointment, type Board } from '@/
 import { listDepartments, type Department } from '@/api/departments'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import LinkCardPanel from '@/components/LinkCardPanel.vue'
+import OnlineBookingsPanel from './OnlineBookingsPanel.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
 import { BOARD_TOTALS, needsRegistration, needsTriage, quickActions, supportedActions } from '@/domain/appointments'
 import { useOpenTriage } from '@/composables/useOpenTriage'
@@ -156,6 +157,8 @@ onBeforeUnmount(() => {
         {{ t('reception.backToToday') }}
       </button>
     </form>
+
+    <OnlineBookingsPanel @changed="load(true)" />
 
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
     <ApiErrorMessage v-if="actionError" :error="actionError" />

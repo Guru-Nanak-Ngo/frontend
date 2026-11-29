@@ -197,8 +197,10 @@ Patients booked online or in the app arrive with a **provisional** record. Recep
 
 | Route | Permission | Endpoints |
 | --- | --- | --- |
-| `/reception` | `appointments.view` | `GET /appointments/board?date=&department=`, `GET /departments?active_only=1` (filter, `departments.view`), `POST /appointments/{id}/{action}` |
+| `/reception` | `appointments.view` | `GET /appointments/board?date=&department=`, `GET /appointments?status=pending\|approved&from=today&per_page=100` (online bookings), `GET /departments?active_only=1` (filter, `departments.view`), `POST /appointments/{id}/{action}` |
 
+- **Online bookings inbox** (top of the page, with a count): every booking request still **waiting for approval**, from any day onwards (website, patient app or AI phone agent), with patient, reference, time, clinic, doctor or "any doctor", visit type and the patient's reason. **Approve** in one click, **Decline** with a reason the patient sees, **Register patient** for a new (provisional) patient, or open it. Below: **approved** self-service bookings whose patient is **still provisional**, so reception registers them before the visit. Refreshes every minute; an approve or decline reloads the board.
+- If online bookings are confirmed straight away (Settings → Appointments, approval for online bookings off), they skip "waiting for approval" and appear only in the "still to register" list.
 - One day's clinic board, defaulting to **today in Nairobi time**, with a date picker, "Back to today", and a department filter. All times show in Nairobi time (`formatTime`, `hospitalToday`), whatever the PC's own time zone.
 - **Totals strip:** counts per status (awaiting payment, awaiting approval, confirmed, checked in, in consultation, completed, did not attend, cancelled).
 - **One column per doctor:** **Now serving** (queue number and patient), **Waiting** (checked-in patients in queue-number order), then that doctor's appointments by time, with status badges.

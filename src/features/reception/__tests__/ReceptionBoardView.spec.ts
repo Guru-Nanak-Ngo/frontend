@@ -9,6 +9,7 @@ import ReceptionBoardView from '../ReceptionBoardView.vue'
 vi.mock('@/api/appointments', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/api/appointments')>()),
   getBoard: vi.fn<typeof import('@/api/appointments').getBoard>(),
+  listAppointments: vi.fn<typeof import('@/api/appointments').listAppointments>(async () => ({ data: [], pagination: null })),
   runAppointmentAction: vi.fn<typeof import('@/api/appointments').runAppointmentAction>(),
 }))
 vi.mock('@/api/departments', () => ({

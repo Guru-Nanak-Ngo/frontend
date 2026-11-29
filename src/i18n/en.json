@@ -663,6 +663,29 @@
       "reject": "Declined: {name}.",
       "cancel": "Cancelled: {name}.",
       "reschedule": "Rescheduled: {name}, now {date} at {time}."
+    },
+    "online": {
+      "title": "Online bookings",
+      "show": "Show",
+      "hide": "Hide",
+      "pending": "Waiting for approval ({n})",
+      "nonePending": "No booking requests are waiting.",
+      "toRegister": "Approved, patient still to register ({n})",
+      "noneToRegister": "Every upcoming online patient is registered.",
+      "newPatient": "New patient: register",
+      "anyDoctor": "any doctor",
+      "open": "Open",
+      "approved": "Approved {ref} for {name}. The patient is told by email if they gave one.",
+      "declined": "Declined {ref}. The patient sees the reason.",
+      "declineReason": "Reason (the patient sees this)",
+      "confirmDecline": "Decline request",
+      "channels": {
+        "public_web": "Website",
+        "patient_app": "Patient app",
+        "ai_agent": "AI phone agent",
+        "staff": "Staff",
+        "walk_in": "Walk-in"
+      }
     }
   },
   "appointments": {

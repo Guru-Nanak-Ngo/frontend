@@ -663,6 +663,29 @@
       "reject": "Imekataliwa: {name}.",
       "cancel": "Imeghairiwa: {name}.",
       "reschedule": "Muda umebadilishwa: {name}, sasa {date} saa {time}."
+    },
+    "online": {
+      "title": "Miadi ya mtandaoni",
+      "show": "Onyesha",
+      "hide": "Ficha",
+      "pending": "Inasubiri kuidhinishwa ({n})",
+      "nonePending": "Hakuna maombi ya miadi yanayosubiri.",
+      "toRegister": "Imeidhinishwa, mgonjwa bado kusajiliwa ({n})",
+      "noneToRegister": "Kila mgonjwa wa mtandaoni anayekuja amesajiliwa.",
+      "newPatient": "Mgonjwa mpya: sajili",
+      "anyDoctor": "daktari yeyote",
+      "open": "Fungua",
+      "approved": "{ref} ya {name} imeidhinishwa. Mgonjwa anaarifiwa kwa barua pepe ikiwa aliitoa.",
+      "declined": "{ref} imekataliwa. Mgonjwa ataona sababu.",
+      "declineReason": "Sababu (mgonjwa ataiona)",
+      "confirmDecline": "Kataa ombi",
+      "channels": {
+        "public_web": "Tovuti",
+        "patient_app": "Programu ya mgonjwa",
+        "ai_agent": "Wakala wa simu wa AI",
+        "staff": "Wafanyakazi",
+        "walk_in": "Aliyekuja moja kwa moja"
+      }
     }
   },
   "appointments": {

@@ -17,7 +17,7 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 | **Laboratory** | Lab worklist (STAT first), card check before collecting, specimen QR labels, results forms from the catalogue with flags and critical alerts, cancel with reason; **Lab** section on the patient record with **Order lab tests** | Lab technician; nurses and doctors view; doctors order |
 | **Pass-card inventory and printing** | Generate QR cards in batches, register RFID cards, inventory with counts and history, print A4 card sheets, stickers or thermal labels (QR drawn offline). **Link card** right after registration and after check-in, and **Open visit and link card** for walk-ins | Create and print: receptionist, admins. View: nurse too |
 | **Registration** | Today's provisional patients, duplicate check with scores and staff-confirmed merge, SHA verification by OTP, manual KYC | Receptionist, nurse, admins (merge: receptionist, admins) |
-| Reception board | Day board per doctor (now serving, queue), one-click approve, check in, start, complete | All staff with appointments |
+| Reception board | **Online bookings inbox** (approve, decline with reason, register new patients), day board per doctor (now serving, queue), one-click approve, check in, start, complete | All staff with appointments |
 | **Public booking site** | Patients book without an account (`/book`): clinic, any or chosen doctor, time, details, confirm, reference. **Manage my booking** (`/my-booking`): look up, cancel, reschedule. M-Pesa payment with countdown and retry when fees are on | Patients (no sign-in) |
 | **Doctor queue and consultation** | Own queue by priority with lab-results and critical markers; consultation with consent, typed notes, AI draft review (red flags, missing information), diagnoses, sign; order lab tests; prescribe from the catalogue or the notes | Doctors (admins and nurses view) |
 | **Pharmacy** | Queue with amount due and blocks; counter with card check, dispensing plan (quantities, substitutes, not given), charge, payment, dispense, labels; catalogue and stock (restock, adjust, ledger, reorder list) | Pharmacist (catalogue: admins view) |
@@ -33,7 +33,7 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 
 Shared pieces: `PatientBanner`, `StatusBadge`, `ProgressStepper`, `QrScanInput`, `SlotPicker`, the reason-required confirm panels, and English and Kiswahili for all our own text.
 
-Quality: **385 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
+Quality: **389 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
 
 ## 2. Production
 

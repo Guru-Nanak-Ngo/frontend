@@ -3,7 +3,7 @@
  * Buttons come from `allowed_actions`; the server checks every action.
  */
 import type { PaymentRecord } from './billing'
-import { requestData } from './client'
+import { request, requestData, type Pagination } from './client'
 import { APPOINTMENT_ACTIONS } from '@/domain/appointments'
 
 export interface AppointmentPatient {
@@ -13,6 +13,8 @@ export interface AppointmentPatient {
   phone: string
   gender: string | null
   age: number | null
+  /** `provisional` for patients created by a booking until reception registers them. */
+  registration_status?: 'provisional' | 'registered' | (string & {})
 }
 
 export interface TimelineEntry {
@@ -89,6 +91,35 @@ const appointmentPath = (id: string) => `/appointments/${encodeURIComponent(id)}
 /** One day's reception board. Rejected and expired bookings are left out by the backend. */
 export function getBoard(date: string, department?: string, signal?: AbortSignal): Promise<Board> {
   return requestData<Board>(`/appointments/board${query({ date, department })}`, { signal })
+}
+
+export interface AppointmentListParams {
+  /** One or more, comma separated, e.g. `pending` or `pending,approved`. */
+  status?: string
+  from?: string
+  to?: string
+  date?: string
+  department?: string
+  /** `staff` | `walk_in` | `public_web` | `patient_app` | `ai_agent`. */
+  channel?: string
+  /** Booking reference, patient name, phone or patient number. */
+  q?: string
+  direction?: 'asc' | 'desc'
+  page?: number
+  /** Up to 100. */
+  per_page?: number
+}
+
+/** Appointments list, sorted by start time. The approval queue is `status=pending&from=today`. */
+export async function listAppointments(
+  params: AppointmentListParams = {},
+  signal?: AbortSignal,
+): Promise<{ data: Appointment[]; pagination: Pagination | null }> {
+  const q = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== '') q.set(key, String(value))
+  const text = q.toString()
+  const result = await request<Appointment[]>(`/appointments${text ? `?${text}` : ''}`, { signal })
+  return { data: result.data, pagination: result.meta.pagination ?? null }
 }
 
 export function getAppointment(id: string): Promise<Appointment> {
