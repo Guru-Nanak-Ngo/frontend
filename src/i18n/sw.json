@@ -23,7 +23,8 @@
     "triage": "Uchunguzi wa awali",
     "tags": "Kadi za wagonjwa",
     "lab": "Maabara",
-    "doctor": "Foleni ya daktari"
+    "doctor": "Foleni ya daktari",
+    "pharmacy": "Duka la dawa"
   },
   "home": {
     "greeting": "Karibu, {name}",
@@ -44,7 +45,8 @@
       "triage": "Wagonjwa wanaosubiri uchunguzi wa awali: rekodi vipimo muhimu na weka kipaumbele.",
       "tags": "Unda, chapisha na simamia kadi za wagonjwa (QR na RFID).",
       "lab": "Orodha ya maabara: chukua sampuli, chapisha lebo za sampuli na weka matokeo.",
-      "doctor": "Wagonjwa wako wa leo: kipaumbele cha triage, majibu ya maabara, na mashauriano."
+      "doctor": "Wagonjwa wako wa leo: kipaumbele cha triage, majibu ya maabara, na mashauriano.",
+      "pharmacy": "Maagizo ya dawa yanayosubiri: kagua kadi, toza, toa dawa na chapisha lebo."
     }
   },
   "notFound": {
@@ -1577,6 +1579,69 @@
       "dispensed": "Imetolewa",
       "partially_dispensed": "Imetolewa sehemu",
       "cancelled": "Imeghairiwa"
+    },
+    "itemStatus": {
+      "pending": "Ya kutoa",
+      "dispensed": "Imetolewa",
+      "not_dispensed": "Haikutolewa",
+      "cancelled": "Imeghairiwa"
+    },
+    "check": {
+      "scanLabel": "Changanua kadi ya mgonjwa",
+      "notFound": "Kadi hii haijasajiliwa. Kagua kadi au uliza mapokezi.",
+      "forbidden": "Huwezi kuchanganua kadi kwa akaunti hii.",
+      "stop": "Simama: usitoe dawa",
+      "wrongPatient": "Kadi hii ni ya mgonjwa tofauti na wa agizo hili.",
+      "notLinked": "Kadi hii haijaunganishwa na mgonjwa mwenye ziara iliyo wazi.",
+      "mismatch": "Maelezo hayalingani na mgonjwa aliye mbele yako. Usitoe dawa; uliza mapokezi.",
+      "again": "Changanua tena"
+    },
+    "queue": {
+      "heading": "Duka la dawa",
+      "intro": "Maagizo yaliyo wazi, ya zamani kwanza. Inasasishwa kila sekunde 20.",
+      "scan": "Changanua kadi",
+      "noneForPatient": "Mgonjwa huyu hana agizo lililo wazi kwenye foleni.",
+      "status": "Onyesha",
+      "open": "Yaliyo wazi (ya kutoa au yanasubiri malipo)",
+      "search": "Tafuta: mgonjwa au nambari ya RX",
+      "empty": "Hakuna maagizo hapa.",
+      "by": "{name}, {time}"
+    },
+    "counter": {
+      "back": "Rudi kwenye foleni ya duka la dawa",
+      "identity": "1. Thibitisha mgonjwa",
+      "noCard": "Mgonjwa hana kadi",
+      "manualCheck": "Muulize mgonjwa jina lake kamili na tarehe ya kuzaliwa kisha ulinganishe na maelezo yaliyo juu.",
+      "items": "2. Dawa za kutoa",
+      "planHint": "Badilisha idadi, toa mbadala, au weka 0 ili usitoe dawa. Ongeza ujumbe kwa kila mabadiliko.",
+      "planLocked": "Agizo hili limetozwa. Idadi iliyotozwa ndiyo itakayotolewa.",
+      "days": "Siku {n}",
+      "qty": "Idadi {n}",
+      "substitutedWith": "Mbadala: {name}",
+      "given": "Zilizotolewa: {n}",
+      "giveQty": "Idadi ya kutoa",
+      "note": "Ujumbe (utaonyeshwa kwa mgonjwa)",
+      "substitute": "Mbadala",
+      "changeSubstitute": "Badilisha mbadala",
+      "substituteSearch": "Tafuta mbadala",
+      "willGive": "Itatolewa {name} badala yake.",
+      "undoSubstitute": "Tendua",
+      "amountDue": "Kiasi kinachodaiwa: {amount}",
+      "identityFirst": "Thibitisha mgonjwa kabla ya kutoza au kutoa dawa.",
+      "charge": "Toza kwenye bili",
+      "dispense": "Toa dawa",
+      "cancel": "Ghairi agizo",
+      "cancelReason": "Sababu ya kughairi",
+      "confirmCancel": "Ghairi agizo",
+      "charged": "Imeongezwa kwenye bili. Pokea malipo, kisha toa dawa.",
+      "paid": "Imelipwa. Unaweza kutoa dawa sasa.",
+      "dispensed": "Dawa zimetolewa.",
+      "cancelled": "Agizo limeghairiwa.",
+      "printLabels": "Chapisha lebo",
+      "errors": {
+        "quantity": "Weka nambari kamili, 0 au zaidi.",
+        "note": "Ongeza ujumbe unaoeleza mabadiliko."
+      }
     }
   },
   "doctor": {
@@ -1762,6 +1827,62 @@
         "quantity": "Weka idadi (inahitajika bila muda au ikiwa ni \"inapohitajika\").",
         "number": "Vipande, siku na idadi lazima ziwe nambari kamili."
       }
+    }
+  },
+  "billing": {
+    "status": {
+      "open": "Haijalipwa",
+      "settled": "Imelipwa",
+      "void": "Batili"
+    },
+    "method": {
+      "mpesa": "M-Pesa",
+      "cash": "Pesa taslimu",
+      "waiver": "Msamaha"
+    },
+    "paymentStatus": {
+      "pending": "inasubiri",
+      "success": "imepokelewa",
+      "failed": "imeshindwa",
+      "cancelled": "imeghairiwa",
+      "timeout": "muda umeisha"
+    },
+    "category": {
+      "pharmacy": "Duka la dawa",
+      "lab": "Maabara",
+      "consultation": "Mashauriano"
+    },
+    "panel": {
+      "title": "Bili {no}",
+      "item": "Kitu",
+      "qty": "Idadi",
+      "price": "Bei",
+      "amount": "Kiasi",
+      "paidLine": "imelipwa",
+      "total": "Jumla",
+      "paid": "Kilicholipwa",
+      "waivedAmount": "Kilichosamehewa",
+      "balance": "Salio",
+      "settled": "Bili imelipwa kikamilifu.",
+      "mpesaInProgress": "Malipo ya M-Pesa ya bili hii yanaendelea. Subiri yakamilike.",
+      "waitingMpesa": "Inasubiri mgonjwa aweke PIN yake ya M-Pesa ({amount})…",
+      "waitingHint": "Ombi hukaa wazi hadi dakika 5. Hii inajisasisha yenyewe.",
+      "mpesa": "M-Pesa",
+      "cash": "Pesa taslimu",
+      "waive": "Samehe",
+      "phone": "Nambari ya Safaricom",
+      "phoneInvalid": "Weka nambari ya simu ya Kenya, kwa mfano 0712345678.",
+      "sendPrompt": "Tuma ombi la M-Pesa la {amount}",
+      "reference": "Nambari ya risiti (si lazima)",
+      "recordCash": "Rekodi pesa taslimu {amount}",
+      "waiveReason": "Sababu ya msamaha",
+      "reasonRequired": "Toa sababu.",
+      "confirmWaive": "Samehe {amount}",
+      "mpesaSent": "Ombi la M-Pesa limetumwa kwenye simu ya mgonjwa.",
+      "cashDone": "Malipo ya pesa taslimu yamerekodiwa.",
+      "waived": "Bili imesamehewa.",
+      "cannotCollect": "Huwezi kupokea malipo kwa akaunti hii. Mpeleke mgonjwa kwa mhazili.",
+      "payments": "Malipo"
     }
   }
 }

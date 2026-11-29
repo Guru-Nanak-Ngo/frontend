@@ -1,7 +1,7 @@
 /** Patient-facing wording for statuses, errors and money on the public booking site. */
 import { ApiError, apiErrorMessageKey } from '@/api/client'
 import type { PublicAppointmentStatus } from '@/api/publicBooking'
-import { locale, t } from '@/i18n'
+import { t } from '@/i18n'
 
 export const PUBLIC_STATUSES: readonly PublicAppointmentStatus[] = [
   'pending_payment',
@@ -46,14 +46,4 @@ export function publicErrorText(error: unknown): string {
   return t(apiErrorMessageKey[error.kind])
 }
 
-export function formatMoney(amount: number, currency: string): string {
-  try {
-    return new Intl.NumberFormat(locale.value === 'sw' ? 'sw-KE' : 'en-KE', {
-      style: 'currency',
-      currency,
-      maximumFractionDigits: 2,
-    }).format(amount)
-  } catch {
-    return `${currency} ${amount}`
-  }
-}
+export { formatMoney } from '@/i18n/format'

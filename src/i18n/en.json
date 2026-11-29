@@ -23,7 +23,8 @@
     "triage": "Triage",
     "tags": "Pass cards",
     "lab": "Lab",
-    "doctor": "Doctor queue"
+    "doctor": "Doctor queue",
+    "pharmacy": "Pharmacy"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -44,7 +45,8 @@
       "triage": "Patients waiting for triage: record vital signs and set the priority.",
       "tags": "Create, print and manage patient pass cards (QR and RFID).",
       "lab": "Lab worklist: collect samples, print specimen labels and enter results.",
-      "doctor": "Your patients for today: triage priority, lab results ready, and consultations."
+      "doctor": "Your patients for today: triage priority, lab results ready, and consultations.",
+      "pharmacy": "Prescriptions waiting at the counter: check the card, charge, dispense and print labels."
     }
   },
   "notFound": {
@@ -1577,6 +1579,69 @@
       "dispensed": "Dispensed",
       "partially_dispensed": "Partly dispensed",
       "cancelled": "Cancelled"
+    },
+    "itemStatus": {
+      "pending": "To give",
+      "dispensed": "Given",
+      "not_dispensed": "Not given",
+      "cancelled": "Cancelled"
+    },
+    "check": {
+      "scanLabel": "Scan the patient's card",
+      "notFound": "This card isn't registered. Check the card or ask reception.",
+      "forbidden": "You can't scan cards with this account.",
+      "stop": "Stop: don't hand over drugs",
+      "wrongPatient": "This card belongs to a different patient than the prescription.",
+      "notLinked": "This card isn't linked to a patient with an open visit.",
+      "mismatch": "The details don't match the patient in front of you. Don't hand over drugs; ask reception.",
+      "again": "Scan again"
+    },
+    "queue": {
+      "heading": "Pharmacy",
+      "intro": "Open prescriptions, oldest first. Refreshes every 20 seconds.",
+      "scan": "Scan a card",
+      "noneForPatient": "This patient has no open prescription in the queue.",
+      "status": "Show",
+      "open": "Open (to give or awaiting payment)",
+      "search": "Search: patient or RX number",
+      "empty": "No prescriptions here.",
+      "by": "{name}, {time}"
+    },
+    "counter": {
+      "back": "Back to the pharmacy queue",
+      "identity": "1. Confirm the patient",
+      "noCard": "The patient has no card",
+      "manualCheck": "Ask the patient their full name and date of birth and compare them with the banner above.",
+      "items": "2. Drugs to give",
+      "planHint": "Change the quantity, give a substitute, or enter 0 to not give an item. Add a note for any change.",
+      "planLocked": "This prescription is charged. The charged quantities are what will be handed over.",
+      "days": "{n} days",
+      "qty": "Qty {n}",
+      "substitutedWith": "Substitute: {name}",
+      "given": "Given: {n}",
+      "giveQty": "Quantity to give",
+      "note": "Note (shown to the patient)",
+      "substitute": "Substitute",
+      "changeSubstitute": "Change substitute",
+      "substituteSearch": "Find the substitute",
+      "willGive": "Will give {name} instead.",
+      "undoSubstitute": "Undo",
+      "amountDue": "Amount due: {amount}",
+      "identityFirst": "Confirm the patient before charging or dispensing.",
+      "charge": "Charge to the bill",
+      "dispense": "Dispense",
+      "cancel": "Cancel prescription",
+      "cancelReason": "Reason for cancelling",
+      "confirmCancel": "Cancel prescription",
+      "charged": "Added to the bill. Collect payment, then dispense.",
+      "paid": "Paid. You can dispense now.",
+      "dispensed": "Dispensed.",
+      "cancelled": "Prescription cancelled.",
+      "printLabels": "Print labels",
+      "errors": {
+        "quantity": "Enter a whole number, 0 or more.",
+        "note": "Add a note explaining the change."
+      }
     }
   },
   "doctor": {
@@ -1762,6 +1827,62 @@
         "quantity": "Enter the quantity (needed when there's no duration or it's \"when needed\").",
         "number": "Units, days and quantity must be whole numbers."
       }
+    }
+  },
+  "billing": {
+    "status": {
+      "open": "Unpaid",
+      "settled": "Paid",
+      "void": "Void"
+    },
+    "method": {
+      "mpesa": "M-Pesa",
+      "cash": "Cash",
+      "waiver": "Waiver"
+    },
+    "paymentStatus": {
+      "pending": "waiting",
+      "success": "received",
+      "failed": "failed",
+      "cancelled": "cancelled",
+      "timeout": "timed out"
+    },
+    "category": {
+      "pharmacy": "Pharmacy",
+      "lab": "Lab",
+      "consultation": "Consultation"
+    },
+    "panel": {
+      "title": "Bill {no}",
+      "item": "Item",
+      "qty": "Qty",
+      "price": "Price",
+      "amount": "Amount",
+      "paidLine": "paid",
+      "total": "Total",
+      "paid": "Paid",
+      "waivedAmount": "Waived",
+      "balance": "Balance",
+      "settled": "The bill is paid in full.",
+      "mpesaInProgress": "An M-Pesa payment for this bill is in progress. Wait for it to finish.",
+      "waitingMpesa": "Waiting for the patient to enter their M-Pesa PIN ({amount})…",
+      "waitingHint": "The prompt stays open for up to 5 minutes. This updates by itself.",
+      "mpesa": "M-Pesa",
+      "cash": "Cash",
+      "waive": "Waive",
+      "phone": "Safaricom number",
+      "phoneInvalid": "Enter a Kenyan mobile number, e.g. 0712345678.",
+      "sendPrompt": "Send M-Pesa prompt for {amount}",
+      "reference": "Receipt number (optional)",
+      "recordCash": "Record cash {amount}",
+      "waiveReason": "Reason for the waiver",
+      "reasonRequired": "Give a reason.",
+      "confirmWaive": "Waive {amount}",
+      "mpesaSent": "M-Pesa prompt sent to the patient's phone.",
+      "cashDone": "Cash payment recorded.",
+      "waived": "Bill waived.",
+      "cannotCollect": "You can't take payments with this account. Send the patient to the cashier.",
+      "payments": "Payments"
     }
   }
 }

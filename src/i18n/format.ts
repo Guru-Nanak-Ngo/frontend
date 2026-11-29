@@ -50,3 +50,12 @@ export function hospitalToday(now: Date = new Date()): string {
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
   return `${get('year')}-${get('month')}-${get('day')}`
 }
+
+/** "KES 1,500" in the user's language. Falls back to "KES 1500" if Intl lacks the currency. */
+export function formatMoney(amount: number, currency: string): string {
+  try {
+    return new Intl.NumberFormat(intlLocale[locale.value], { style: 'currency', currency, maximumFractionDigits: 2 }).format(amount)
+  } catch {
+    return `${currency} ${amount}`
+  }
+}
