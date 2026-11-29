@@ -2,6 +2,7 @@
  * Appointments (docs/api-contract.md → Appointments, backend docs/appointments.md).
  * Buttons come from `allowed_actions`; the server checks every action.
  */
+import type { PaymentRecord } from './billing'
 import { requestData } from './client'
 import { APPOINTMENT_ACTIONS } from '@/domain/appointments'
 
@@ -48,6 +49,8 @@ export interface Appointment {
   completed_at: string | null
   allowed_actions: string[]
   timeline?: TimelineEntry[]
+  /** On GET /appointments/{id}: the fee's payment history. */
+  payments?: PaymentRecord[]
   created_at: string | null
 }
 

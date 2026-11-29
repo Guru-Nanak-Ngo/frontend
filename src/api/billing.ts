@@ -96,3 +96,42 @@ export function payBillCash(id: string, reference?: string): Promise<PaymentResu
 export function waiveBill(id: string, reason: string): Promise<PaymentResult> {
   return requestData<PaymentResult>(billPath(id, '/payments/waive'), { method: 'POST', body: { reason } })
 }
+
+// ---------------------------------------------------------------- appointment fees
+
+/** A payment as the ledger shows it (backend PaymentResource). */
+export interface PaymentRecord {
+  id: string
+  method: 'mpesa' | 'cash' | 'waiver' | (string & {})
+  status: 'pending' | 'success' | 'failed' | 'cancelled' | 'timeout' | (string & {})
+  amount: number
+  currency?: string
+  phone?: string | null
+  mpesa_receipt: string | null
+  reference: string | null
+  result_desc: string | null
+  initiated_by?: { name: string } | null
+  paid_at: string | null
+  created_at: string | null
+}
+
+export interface AppointmentPaymentResult<A> {
+  payment: PaymentRecord
+  appointment: A
+}
+
+const feePath = (appointmentId: string, method: string) =>
+  `/appointments/${encodeURIComponent(appointmentId)}/payments/${method}`
+
+/** Appointment fee: STK push for the fee. Poll the appointment until it's paid. */
+export function payAppointmentMpesa<A>(appointmentId: string, phone?: string): Promise<AppointmentPaymentResult<A>> {
+  return requestData<AppointmentPaymentResult<A>>(feePath(appointmentId, 'mpesa'), { method: 'POST', body: phone ? { phone } : {} })
+}
+
+export function payAppointmentCash<A>(appointmentId: string, reference?: string): Promise<AppointmentPaymentResult<A>> {
+  return requestData<AppointmentPaymentResult<A>>(feePath(appointmentId, 'cash'), { method: 'POST', body: reference ? { reference } : {} })
+}
+
+export function waiveAppointmentFee<A>(appointmentId: string, reason: string): Promise<AppointmentPaymentResult<A>> {
+  return requestData<AppointmentPaymentResult<A>>(feePath(appointmentId, 'waive'), { method: 'POST', body: { reason } })
+}

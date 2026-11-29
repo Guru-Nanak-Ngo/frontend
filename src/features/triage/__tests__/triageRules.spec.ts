@@ -92,7 +92,7 @@ describe('priority rules', () => {
 
   it('treats record_vitals on an appointment as a link to triage, not an unsupported action', () => {
     expect(needsTriage(['record_vitals', 'cancel'])).toBe(true)
-    expect(unsupportedActions(['record_vitals', 'collect_payment'])).toEqual(['collect_payment'])
+    expect(unsupportedActions(['record_vitals', 'something_new'])).toEqual(['something_new'])
   })
 })
 

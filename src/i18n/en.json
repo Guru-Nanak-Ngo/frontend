@@ -24,7 +24,8 @@
     "tags": "Pass cards",
     "lab": "Lab",
     "doctor": "Doctor queue",
-    "pharmacy": "Pharmacy"
+    "pharmacy": "Pharmacy",
+    "billing": "Bills"
   },
   "home": {
     "greeting": "Welcome, {name}",
@@ -46,7 +47,8 @@
       "tags": "Create, print and manage patient pass cards (QR and RFID).",
       "lab": "Lab worklist: collect samples, print specimen labels and enter results.",
       "doctor": "Your patients for today: triage priority, lab results ready, and consultations.",
-      "pharmacy": "Prescriptions waiting at the counter: check the card, charge, dispense and print labels."
+      "pharmacy": "Prescriptions waiting at the counter: check the card, charge, dispense and print labels.",
+      "billing": "Visit bills at the counter: M-Pesa, cash or waiver, and receipts."
     }
   },
   "notFound": {
@@ -669,7 +671,7 @@
     "note": "Note (optional)",
     "reasonRequired": "Enter a reason.",
     "noFee": "No fee",
-    "notYetHere": "Some actions for this appointment (payments, vital signs) aren't available on this screen yet.",
+    "notYetHere": "Some actions for this appointment aren't available on this screen yet.",
     "status": {
       "pending_payment": "Awaiting payment",
       "pending": "Awaiting approval",
@@ -1969,6 +1971,30 @@
       "waived": "Bill waived.",
       "cannotCollect": "You can't take payments with this account. Send the patient to the cashier.",
       "payments": "Payments"
+    },
+    "fee": {
+      "paid": "Appointment fee paid.",
+      "waived": "Fee waived."
+    },
+    "list": {
+      "heading": "Bills",
+      "intro": "Visit bills, newest first. Open a bill to collect payment and print a receipt.",
+      "show": "Show",
+      "all": "All bills",
+      "search": "Search: bill number, patient name, phone or number",
+      "empty": "No bills here.",
+      "statusCol": "Status",
+      "back": "Back to bills"
+    },
+    "receipt": {
+      "print": "Print receipt",
+      "title": "Receipt",
+      "statement": "Statement",
+      "bill": "Bill",
+      "patient": "Patient",
+      "visit": "Visit",
+      "printed": "Printed",
+      "thanks": "Thank you. Keep this receipt."
     }
   }
 }

@@ -12,6 +12,7 @@ import { listPractitioners, type Practitioner } from '@/api/scheduling'
 import ApiErrorMessage from '@/components/ApiErrorMessage.vue'
 import AppointmentStatusBadge from '@/components/AppointmentStatusBadge.vue'
 import PatientBanner from '@/components/PatientBanner.vue'
+import AppointmentFeePanel from '@/features/billing/AppointmentFeePanel.vue'
 import SlotPicker from '@/components/SlotPicker.vue'
 import PatientCardSection from '@/components/PatientCardSection.vue'
 import type { CardState } from '@/domain/cards'
@@ -327,6 +328,11 @@ function statusLabel(value: string | null): string {
             <dt>{{ t('appointments.fields.paymentStatus') }}</dt>
             <dd>{{ t(`appointments.payment.${appointment.fee.payment_status}`) }}</dd>
           </dl>
+          <AppointmentFeePanel
+            v-if="appointment.fee.amount > 0"
+            :appointment="appointment"
+            @updated="(next: Appointment) => (appointment = next)"
+          />
         </section>
       </div>
 

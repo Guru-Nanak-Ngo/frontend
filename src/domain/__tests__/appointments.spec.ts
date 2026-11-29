@@ -17,7 +17,7 @@ describe('allowed_actions handling', () => {
   })
 
   it('reports actions this screen cannot do yet', () => {
-    expect(unsupportedActions(allowed)).toEqual(['collect_payment', 'something_new'])
+    expect(unsupportedActions(allowed)).toEqual(['something_new']) // payment actions have the fee panel
   })
 
   it('colours statuses', () => {

@@ -68,9 +68,9 @@ export interface ActionSpec {
 }
 
 /**
- * Actions the front end can perform. Others the API may list (`collect_payment`,
- * `waive_fee`) need the payment flow, which isn't built yet, so they're not
- * offered. Never shown unless in `allowed_actions`.
+ * Actions the front end runs through the generic action panel. Payment actions
+ * (`collect_payment`, `waive_fee`) have their own fee panel (PAYMENT_ACTIONS).
+ * Never shown unless in `allowed_actions`.
  */
 export const APPOINTMENT_ACTIONS: Record<string, ActionSpec> = {
   approve: { endpoint: 'approve', needsReason: false, allowsNote: true, quick: true },
@@ -102,6 +102,9 @@ export function quickActions(allowed: readonly string[]): string[] {
  */
 export const NAVIGATION_ACTIONS = ['register', 'record_vitals'] as const
 
+/** Handled by the appointment fee panel (features/billing/AppointmentFeePanel.vue). */
+export const PAYMENT_ACTIONS = ['collect_payment', 'waive_fee'] as const
+
 export function needsRegistration(allowed: readonly string[]): boolean {
   return allowed.includes('register')
 }
@@ -113,7 +116,10 @@ export function needsTriage(allowed: readonly string[]): boolean {
 /** Actions the API allows that this screen can't do yet (shown as a hint). */
 export function unsupportedActions(allowed: readonly string[]): string[] {
   return allowed.filter(
-    (action) => !(action in APPOINTMENT_ACTIONS) && !(NAVIGATION_ACTIONS as readonly string[]).includes(action),
+    (action) =>
+      !(action in APPOINTMENT_ACTIONS) &&
+      !(NAVIGATION_ACTIONS as readonly string[]).includes(action) &&
+      !(PAYMENT_ACTIONS as readonly string[]).includes(action),
   )
 }
 

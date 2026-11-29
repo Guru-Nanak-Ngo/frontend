@@ -26,6 +26,7 @@ import PatientBanner from '@/components/PatientBanner.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { prescriptionTone } from '@/domain/pharmacy'
 import BillPanel from '@/features/billing/BillPanel.vue'
+import ReceiptSlip from '@/features/billing/ReceiptSlip.vue'
 import { t } from '@/i18n'
 import { formatDateTime, formatMoney } from '@/i18n/format'
 import DrugPicker from './DrugPicker.vue'
@@ -306,7 +307,11 @@ onMounted(load)
       </div>
 
       <!-- 3. Payment -->
-      <BillPanel v-if="billId && (can('collect_payment') || rx.status === 'awaiting_payment')" class="no-print" :bill-id="billId" @settled="onSettled" />
+      <BillPanel v-if="billId && rx.billing?.enabled" class="no-print" :bill-id="billId" @settled="onSettled">
+        <template #receipt="{ bill }">
+          <ReceiptSlip v-if="bill.payments?.some((p) => p.status === 'success')" :bill="bill" />
+        </template>
+      </BillPanel>
 
       <!-- Actions -->
       <div v-if="open" class="no-print">

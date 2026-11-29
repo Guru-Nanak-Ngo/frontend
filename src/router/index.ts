@@ -90,6 +90,18 @@ const router = createRouter({
       meta: { permission: 'prescriptions.view' },
     },
     {
+      path: '/billing',
+      name: 'bills',
+      component: () => import('@/features/billing/BillListView.vue'),
+      meta: { permission: 'billing.view' },
+    },
+    {
+      path: '/billing/:id',
+      name: 'bill',
+      component: () => import('@/features/billing/BillDetailView.vue'),
+      meta: { permission: 'billing.view' },
+    },
+    {
       path: '/triage',
       name: 'triage-queue',
       component: () => import('@/features/triage/TriageQueueView.vue'),
