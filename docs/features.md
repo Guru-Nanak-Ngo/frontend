@@ -305,13 +305,80 @@ Rules (in `userRules.ts`, with unit tests):
 - Permission names show as translated "Module: Action" labels. Unknown modules or actions fall back to the raw name.
 - Warns before you leave with unsaved changes.
 
+## Doctor queue and consultation (`src/features/doctor/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/doctor` | `consultations.view` (menu: `consultations.conduct`) | `GET /appointments/doctor-queue?date&mine=1`, `POST /appointments/{id}/start`, `GET /appointments/{id}/consultation` |
+| `/consultations/:id` | `consultations.view` (actions only for the doctor running it) | `GET /consultations/{id}`, `POST …/consent\|transcript\|pause\|resume\|stop\|draft\|sign`, `PATCH …/notes`, `GET /patients/{id}/visits`, `POST /visits/{id}/lab-orders`, `POST/GET /visits/{id}/prescriptions`, `GET /consultations/{id}/prescription-draft`, `GET /drugs?q=` |
+
+- **Queue:** the doctor's own list by default (any date). The patient in consultation comes first, then lab results ready, then emergency → urgent → standard. Each entry shows queue number, patient, chief complaint, triage priority, NEWS2, flags and a lab marker: results ready, **red CRITICAL**, partly ready, or at the lab. Checked-in patients waiting for the nurse are listed below. **Start consultation** / **Open consultation** come from `allowed_actions`. Refreshes every 30 s.
+- **Consultation:** patient banner, triage and latest vitals. While live: confirm consent (with language), type observations, see the transcript (audio comes from the mobile Take Notes app), pause, resume, draft now, stop. While Claude drafts, the page polls every 3 s.
+- **Review and sign:** every notes field is editable, with **diagnoses** (description, ICD-10, certainty) and **medications** rows. The AI draft is labelled, and its **red flags** and **missing information** are shown prominently and never sent back. Save, write a new draft (asks first if there are unsaved edits), and **Sign** (needs an assessment or a plan, asks to confirm, optionally completes the appointment). Signed notes are read-only, with who signed and when. Unsaved-changes warning.
+- **Orders:** the patient's lab section (results and **Order lab tests**, linked to the consultation) and **Prescribe**: search the catalogue with stock shown, add a drug the hospital doesn't stock by name ("buy outside"), or **Use the consultation notes** to prefill. The backend works out quantities (needed for "when needed" or no duration). Server errors land on the drug row. The visit's prescriptions are listed with their status.
+- The consultation has no visit ID in its response, so the active visit comes from `GET /patients/{id}/visits` (team request B23).
+
+## Pharmacy (`src/features/pharmacy/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/pharmacy` | `prescriptions.view` (menu: `prescriptions.dispense`) | `GET /prescriptions?status&q`, `POST /tags/scan` |
+| `/pharmacy/prescriptions/:id` | `prescriptions.view` | `GET /prescriptions/{id}`, `POST …/charge\|dispense\|cancel`, `GET /visits/{id}/bill`, bill payments |
+| `/pharmacy/drugs` | `pharmacy.view` (edit: `pharmacy.create` / `pharmacy.update`) | `GET/POST /drugs`, `PATCH /drugs/{code}`, `POST /drugs/{code}/stock`, `GET /drugs/{code}/movements` |
+
+- **Queue:** open prescriptions, oldest first (or any status), search by patient or RX number, the amount due and `dispense_blocked_reason`. **Scan a card** finds the patient's prescriptions (opens straight away when there is one). Refreshes every 20 s.
+- **Counter:** 1. confirm the patient: scan the card (a card of another patient, or a lost, retired or unknown card, stops; a match still needs name and date of birth confirmed) or, without a card, confirm name and DOB by asking. Charge and dispense stay disabled until then. 2. The dispensing plan: change the quantity, substitute a catalogue drug, or 0 to not give an item, with a note for every change; only changed items are sent, and after a charge the plan is locked. 3. With pharmacy billing on: **Charge to the bill**, then the bill panel to take M-Pesa, cash or a waiver. 4. **Dispense**. 5. **Print labels** for what was given (drug, dose, frequency, instructions, patient, RX). A doctor can cancel with a reason.
+- **Catalogue and stock:** search, low-stock reorder list, inactive drugs; price per unit and stock (red out of stock, amber at or below the reorder level). Add (code in capitals, opening stock) and edit. Per drug: restock, return or adjustment (adjustments need a note; only they can remove stock) and the stock ledger.
+
+## Bills and payments (`src/features/billing/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/billing` | `billing.view` | `GET /bills?status&q` |
+| `/billing/:id` | `billing.view` (collect: `payments.collect`; waive: `payments.waive`) | `GET /bills/{id}`, `POST /bills/{id}/payments/mpesa\|cash\|waive` |
+| Appointment page → Fee | `payments.collect` / `payments.waive` (from `allowed_actions`) | `POST /appointments/{id}/payments/mpesa\|cash\|waive`, `GET /appointments/{id}` |
+
+- **Bill panel** (also used at the pharmacy counter and at checkout): lines with category, totals, balance. **M-Pesa** (number prefilled from the patient, editable) sends a prompt for the whole balance and polls every 4 s until the bill is settled; **cash** takes an optional receipt number; **waive** needs a reason. A 409 says another prompt is still open. Payments are listed with their status and M-Pesa receipt.
+- **Receipt slip:** hospital, bill, patient and visit numbers, lines, totals and successful payments (M-Pesa receipt or reference). It says "Statement" while a balance remains. Printing shows only the slip. No clinical details on it.
+- **Appointment fee:** on the appointment page, M-Pesa (polls the appointment until paid), cash, or waiver with a reason, plus the fee's payment history. Check-in needs the fee paid or waived.
+
+## Checkout (`src/features/checkout/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/checkout` | `visits.checkout` (and `tags.scan`) | `POST /visits/checkout/scan`, `GET /visits?status=active&q=`, `POST /visits/{id}/checkout`, `GET /visits/{id}/bill`, bill payments |
+
+- Scan the card to preview: red **blockers** (an unpaid bill, with **Take payment** opening the bill panel; the preview runs again once paid) and amber **warnings** (prescription not collected, lab still running, consultation not completed).
+- Staff confirm name and date of birth, then **Check out** with an optional reason. If something changed since the preview, the live state is shown instead.
+- Afterwards: **"Collect card … and return it to the card box"**. The backend has released the card.
+- No card (lost, forgotten): search the active visit, confirm, check out by visit. An unpaid-bill refusal loads the bill so it can be paid there.
+
+## Admission (`src/features/visits/AdmitPatientPanel.vue`)
+
+- Patient record → **Admit or open an emergency visit** (`visits.open`): type (inpatient or emergency), department, doctor, ward and bed (required for an admission), notes → `POST /visits`.
+- If the patient already has an active visit, the backend returns it (no duplicate). The panel says so and offers to change that visit's type and location (`PATCH /visits/{id}`).
+- Then **link a pass card** to the visit (same check as everywhere: only a blank card is paired), or show the card already linked.
+
+## Clinic setup (`src/features/admin-clinics/`)
+
+| Route | Permission | Endpoints |
+| --- | --- | --- |
+| `/admin/clinics` (`?tab=`) | tabs by permission: `departments.view`, `billing.view`, `schedules.view` (menu: `departments.manage`) | `/departments`, `/practitioners`, `/appointment-fees`, `/schedule-exceptions` |
+| `/admin/clinics/doctors/:id` | `departments.view` (profile: `departments.manage`; hours and leave: `schedules.manage` or own with `schedules.manage_own`) | `GET/PUT /practitioners/{id}`, `GET/POST /practitioners/{id}/schedules`, `PUT/DELETE /schedules/{id}`, `GET/POST /schedule-exceptions`, `DELETE /schedule-exceptions/{id}` |
+
+- **Departments:** add, edit (default slot length, display order, active, shown on the public booking page). Delete only when there are no doctors (otherwise deactivate).
+- **Doctors:** list by clinic; add a profile for an existing staff account (search by name or email) with clinic, title, specialty and online booking.
+- **Doctor page:** profile; **weekly hours** Monday first (slot length or clinic default, patients per slot, optional start and end dates, pause), with overlap refusals shown on the field; **leave and extra clinics** (all day or timed, date ranges). Reminder: leave doesn't cancel booked appointments.
+- **Hospital closures:** public holidays for everyone (`schedules.manage`).
+- **Appointment prices:** rules by clinic, doctor and visit type; the most specific active rule wins; 0 = free. A duplicate active rule is refused on the amount. Changing a price never touches existing appointments. Read-only without `settings.manage_payments`.
+
 ## Settings (`src/features/admin-settings/`)
 
 | Route | Permission | Endpoints |
 | --- | --- | --- |
 | `/admin/settings` (`?group=` selects the tab) | `settings.view` (super admin, hospital admin) | `GET /settings`, `GET/PUT /settings/{group}`, `POST /settings/mpesa/test`, `POST /settings/mpesa/rotate-callback-token`, `POST /settings/ai/test-claude`, `POST /settings/ai/test-speech` |
 
-- **One tab per group the user may view,** as returned by `GET /settings`: hospital, appointments, registration, triage, visits, **laboratory**, **AI notes**, billing, M-Pesa. Tab names are translated. The AI tab needs `settings.update` even to view. Arrow keys move between tabs.
+- **One tab per group the user may view,** as returned by `GET /settings`: hospital, appointments, registration, triage, visits, **laboratory**, **AI notes**, billing, M-Pesa, **pharmacy** (billing for drugs, payment timing, block checkout with a balance). Tab names are translated. The AI tab needs `settings.update` even to view. Arrow keys move between tabs.
 - **Forms are drawn from the backend's schema** (`bool`, `int`, `decimal`, `enum`, `string`, `email`, `url`, `text`, with min/max and options), so new backend settings appear without front-end changes. Field labels and option text come from the backend in English (Q6).
 - **Saves only the changed fields** (`PUT` is partial). It shows how many changes are unsaved, warns before leaving or switching tab, checks number ranges before sending, shows server 422 errors per field, and says "No changes to save" when nothing changed.
 - **Secrets** (M-Pesa key, secret, passkey) are never shown or pre-filled. A saved one shows as "Saved (••••7890). Leave blank to keep". Typing replaces it, and **Clear the saved value** sends `null`.
@@ -321,7 +388,7 @@ Rules (in `userRules.ts`, with unit tests):
   - **Rotate** needs a confirm, because the old token stops working at once and the agent disconnects until its `.env` is updated;
   - **Revoke** also needs a confirm.
 
-  The new token is shown **once**, with **Copy** (or select-all where the browser has no clipboard, as on plain http) and the `.env` lines for the agent. It's kept only in the panel's memory and cleared on "I have copied it" or when leaving: never stored, logged or put in a URL. The panel sits below the save bar, outside the settings form. The token gives the agent only booking permissions (role `ai_agent`, see [roles.md](roles.md)).
+  The new token is shown **once**, with **Copy** (or select-all where the browser has no clipboard, as on plain http), the variable the voice agent reads (`BACKEND_TOKEN`, team request V5) and the API base URL. It's kept only in the panel's memory and cleared on "I have copied it" or when leaving: never stored, logged or put in a URL. The panel sits below the save bar, outside the settings form. The token gives the agent only booking permissions (role `ai_agent`, see [roles.md](roles.md)).
 - **M-Pesa:** shows the callback URL. **Test connection** checks the saved credentials with Safaricom (save first). **Rotate callback URL** needs a confirm step, because the old URL stops working immediately.
 - **Laboratory:** "Require scanning the patient wristband before collecting samples" (backend `600859a`). Off by default. The lab screens that use it are not built yet.
 - **AI notes:** master switch, Anthropic key, Claude model, Azure Speech key and region, default language (all from the backend schema; keys are secrets). A warning says that switching it on sends consultation audio to Azure and transcripts to Anthropic, outside the hospital network, and needs privacy sign-off first (T1). **Test Claude connection** and **Test Azure Speech connection** check the saved keys through our backend (save first). Results are shown in our own words by status: 422 = key rejected or not set, 503 = server can't reach the service, other = try again. The front end never calls Anthropic or Azure itself.

@@ -1,6 +1,6 @@
 # Project Status (Front End)
 
-**As of:** 2026-11-29 · **Checked against:** backend `6f6e0e1`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `053df15`
+**As of:** 2026-11-29 · **Checked against:** backend `79390ae`, mobile `e7cd85e` (`feat/auth` `b2a7fa1`), voice-agent `053df15`
 
 A one-page summary for the team. Details live in [features.md](features.md) (screens), [api-contract.md](api-contract.md) (endpoints), [team-requests.md](team-requests.md) (what we need from others) and [deployment.md](deployment.md).
 
@@ -19,6 +19,11 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 | **Registration** | Today's provisional patients, duplicate check with scores and staff-confirmed merge, SHA verification by OTP, manual KYC | Receptionist, nurse, admins (merge: receptionist, admins) |
 | Reception board | Day board per doctor (now serving, queue), one-click approve, check in, start, complete | All staff with appointments |
 | **Public booking site** | Patients book without an account (`/book`): clinic, any or chosen doctor, time, details, confirm, reference. **Manage my booking** (`/my-booking`): look up, cancel, reschedule. M-Pesa payment with countdown and retry when fees are on | Patients (no sign-in) |
+| **Doctor queue and consultation** | Own queue by priority with lab-results and critical markers; consultation with consent, typed notes, AI draft review (red flags, missing information), diagnoses, sign; order lab tests; prescribe from the catalogue or the notes | Doctors (admins and nurses view) |
+| **Pharmacy** | Queue with amount due and blocks; counter with card check, dispensing plan (quantities, substitutes, not given), charge, payment, dispense, labels; catalogue and stock (restock, adjust, ledger, reorder list) | Pharmacist (catalogue: admins view) |
+| **Bills and payments** | Visit bills, M-Pesa with live status, cash, waiver with reason, printable receipt slip; appointment fees on the appointment page | Receptionist, accountant, pharmacist, admins |
+| **Checkout and admission** | Checkout by card scan (blockers, warnings, take payment, collect the card) or by visit search; admit or open an emergency visit with ward and bed, then link a card | Checkout: receptionist, nurse, admins. Admit: front office, nurse |
+| **Clinic setup** | Departments, doctors, weekly hours, leave and extra clinics, hospital closures, appointment prices | Admins (doctors: their own hours) |
 | Appointments | Booking with slot picker ("any doctor" or a chosen doctor), appointment page with timeline, reschedule, decline, cancel, no-show | Booking: receptionist, doctor, admins |
 | Patients | Register list and search, new patient, record page (banner, masked ID, insurance cover, card, history), edit, archive | View: most staff. Archive: admins |
 | Staff accounts | List, create, edit, roles, suspend, delete | Admins |
@@ -28,7 +33,7 @@ A one-page summary for the team. Details live in [features.md](features.md) (scr
 
 Shared pieces: `PatientBanner`, `StatusBadge`, `ProgressStepper`, `QrScanInput`, `SlotPicker`, the reason-required confirm panels, and English and Kiswahili for all our own text.
 
-Quality: **322 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
+Quality: **385 tests**, type-check and lint pass. The production build makes no outside calls. The camera QR library (`qr-scanner`) and the QR drawing library (`qrcode`) are bundled.
 
 ## 2. Production
 
@@ -46,11 +51,8 @@ Redeploy: push `main` the way you deployed before (for example `git push dokku m
 
 | Area | Status |
 | --- | --- |
-| Doctor queue and consultation | **Next candidate:** backend has `appointments/doctor-queue` (ordered by triage priority). Clinical notes, diagnoses and prescriptions APIs don't exist yet |
-| Payments at reception (M-Pesa, cash, waive) | **Backend ready.** Front end not built. Appointments list `collect_payment` / `waive_fee` when relevant |
-| Departments, practitioners, schedules, fees (admin) | **Backend ready.** Front end not built |
-| Consultation notes | **Backend ready** (`8c5c9cd`): mobile Take Notes app plus Claude drafts signed by the doctor. Web review and sign not built |
-| Imaging, pharmacy, theatre, ward | No backend APIs yet |
+| Imaging, theatre, ward rounds | No backend APIs yet |
+| Live audio recording on the web | The mobile Take Notes app records; the web consultation types notes and reviews the draft |
 | DHA records, diagnosis and medicine pickers | No backend APIs yet |
 | Card "expired" state, live card events, identity-confirmation log | Proposed to the backend (**B19**) |
 
@@ -66,8 +68,9 @@ Redeploy: push `main` the way you deployed before (for example `git push dokku m
 8. **T1 / Q13:** sign-off on call audio and transcripts going to ElevenLabs and Gemini. The voice-agent's new live console (`54c3cf5`) also shows patient speech, so keep it off, or restrict access, on shared servers (V4).
 9. **T3 / T4:** brand approval and a Kiswahili review.
 10. **B20 / Q23:** lab verification and release, a results inbox and critical-result notification.
-11. **B21 / Q22:** APIs for the rest of the agreed patient flow (fees by SHA, receipts, call next, pharmacy, release, admissions, ward, theatre, imaging).
+11. **B21 / Q22:** APIs for the rest of the agreed patient flow (fees by SHA, call next, ward, theatre, imaging). Pharmacy, bills, release and admissions are now live and built.
 12. **T6 / Q21:** the mobile app is becoming a receptionist front-desk app (`feat/auth`). Agree its scope next to web reception.
+13. **B23 / B24:** the visit ID on consultations and doctor-queue entries, and an audit record of the counter identity check.
 
 ## 5. Decisions made
 
