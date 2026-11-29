@@ -155,7 +155,9 @@ onBeforeUnmount(forget)
           <button type="button" @click="copy">{{ copied ? t('settings.agent.copied') : t('settings.agent.copy') }}</button>
         </div>
         <p v-if="created.usage" class="hint">
-          {{ t('settings.agent.usage') }} <code>HMS_API_BASE_URL={{ created.usage.base_url }}</code> · <code>HMS_API_TOKEN=…</code>
+          {{ t('settings.agent.usage') }} <code>BACKEND_TOKEN=…</code>
+          <br />
+          {{ t('settings.agent.baseUrl') }} <code>{{ created.usage.base_url }}</code>
         </p>
         <button type="button" class="secondary" @click="forget">{{ t('settings.agent.done') }}</button>
       </div>

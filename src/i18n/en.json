@@ -1009,7 +1009,8 @@
       "billing": "Billing",
       "mpesa": "M-Pesa",
       "lab": "Laboratory",
-      "ai": "AI notes"
+      "ai": "AI notes",
+      "pharmacy": "Pharmacy"
     },
     "save": "Save changes",
     "discard": "Discard changes",
@@ -1085,8 +1086,9 @@
       "token": "Access token",
       "copy": "Copy",
       "copied": "Copied",
-      "usage": "Put it in the agent's .env file (never in code or chat):",
-      "done": "I have copied it"
+      "usage": "Put it in the voice agent's .env file as BACKEND_TOKEN (never in code or chat):",
+      "done": "I have copied it",
+      "baseUrl": "API base URL for the agent:"
     }
   },
   "triage": {

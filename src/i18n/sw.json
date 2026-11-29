@@ -1009,7 +1009,8 @@
       "billing": "Malipo",
       "mpesa": "M-Pesa",
       "lab": "Maabara",
-      "ai": "Maelezo ya AI"
+      "ai": "Maelezo ya AI",
+      "pharmacy": "Duka la dawa"
     },
     "save": "Hifadhi mabadiliko",
     "discard": "Tupa mabadiliko",
@@ -1085,8 +1086,9 @@
       "token": "Tokeni ya kuingia",
       "copy": "Nakili",
       "copied": "Imenakiliwa",
-      "usage": "Iweke kwenye faili ya .env ya wakala (kamwe si kwenye msimbo au gumzo):",
-      "done": "Nimeinakili"
+      "usage": "Iweke kwenye faili ya .env ya wakala wa sauti kama BACKEND_TOKEN (kamwe si kwenye msimbo au gumzo):",
+      "done": "Nimeinakili",
+      "baseUrl": "Anwani ya msingi ya API kwa wakala:"
     }
   },
   "triage": {

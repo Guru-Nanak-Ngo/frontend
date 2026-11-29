@@ -43,6 +43,10 @@ describe('AiAgentTokenPanel', () => {
     await flushPromises()
     expect(api.generateAiAgentToken).toHaveBeenCalledWith(365)
     expect((wrapper.find('#agent-token').element as HTMLInputElement).value).toBe('12|demo-token')
+    // The hint names the env variable the voice agent reads (team request V5).
+    expect(wrapper.text()).toContain('BACKEND_TOKEN=…')
+    expect(wrapper.text()).toContain('https://hms.test/api/v1')
+    expect(wrapper.text()).not.toContain('HMS_API_TOKEN')
     await button(wrapper, 'Copy')!.trigger('click')
     await flushPromises()
     expect(writeText).toHaveBeenCalledWith('12|demo-token')

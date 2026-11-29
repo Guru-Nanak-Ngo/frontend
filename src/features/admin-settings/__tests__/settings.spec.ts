@@ -173,6 +173,16 @@ describe('SettingsView AI tab', () => {
     vi.mocked(api.getSettingsGroup).mockResolvedValue(ai)
   })
 
+  it('labels the Pharmacy tab in the user language, whatever the backend calls it', async () => {
+    vi.mocked(api.listSettingsGroups).mockResolvedValue({ pharmacy: { label: 'pharmacy', can_update: true } })
+    vi.mocked(api.getSettingsGroup).mockResolvedValue({ ...ai, group: 'pharmacy', label: 'pharmacy' })
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/admin/settings', component: SettingsView }] })
+    await router.push('/admin/settings')
+    const wrapper = mount(SettingsView, { global: { plugins: [router] } })
+    await flushPromises()
+    expect(wrapper.findAll('[role="tab"]').map((t) => t.text())).toEqual(['Pharmacy'])
+  })
+
   it('names the new tabs, warns about outside processors and tests both connections', async () => {
     vi.mocked(api.testClaude).mockResolvedValue({ connected: true, model: 'claude-opus-5-5' })
     vi.mocked(api.testSpeech).mockRejectedValue(new ApiError('validation', 422))
